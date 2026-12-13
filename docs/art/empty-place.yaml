@@ -1,0 +1,206 @@
+# The art spec for The Empty Place. .claude/skills/illustrate-story/scripts/paint.py builds every prompt from this file. Image paths are under drafts/empty-place/art/.
+# Facts marked [photo: x] were checked against refs/x.jpg (sources in refs/SOURCES.md). [story] comes from the text. [assumed] is a guess.
+# Word for word the blocks behind the pictures the author liked (13 December). Shortening them cost the pictures their character.
+style: |
+  Opaque matte gouache painting, hand-painted book illustration, Poland, early 1960s. Painted with a flat hog-hair brush and
+  a nearly dry small brush on blue-grey paper. Shapes are built from flat areas of mixed colour that meet edge to edge, with
+  NO outlines at all: no black lines, no ink, no contour drawing. Brush strokes are visible and go in different directions;
+  the paint is thick in some places and scrubbed thin in others, and slivers of the blue-grey paper show between shapes.
+  Edges wobble. Verticals lean a little. Perspective is naive and slightly tilted up, as in a folk painting.
+  Limited palette of seven mixed colours only: night teal-blue, dark spruce green-black, cold blue-grey snow, warm grey-brown
+  wood, brick red, straw ochre, and a pale buttery cream for lamplight. House walls may also be chalky pale blue or dull cream limewash. Snow is never white: it is blue-grey in
+  shadow and ochre where lamplight touches it. One light source in the picture, and everything away from it stays dark and
+  simple. Colours are muted and slightly chalky, with no gradients and no glow effects: light is painted as a flat patch of
+  warmer colour.
+  People are simplified: coats are bells, heads are eggs, hands are mittens or plain simple shapes. Faces have small dark
+  dots for eyes, one short stroke for a nose, a small closed mouth, and a single dab of brick red for the cold. Each person has
+  a different silhouette, height and nose. Expressions are small and private. Nobody poses, nobody looks at the viewer.
+  Composition is off-centre, with at least half the picture left as a quiet, nearly empty area of sky, snow or wall. Detail
+  is concentrated in one small place. Something important is partly cut off by the edge of the picture.
+avoid: |
+  Avoid: outlines, ink line, comic, cartoon or anime look, digital painting, airbrush, 3D, photorealism, smooth gradients, glow, bloom, spotlight, lens
+  effects, sparkles, floating particles, glitter, big expressive eyes, open laughing mouths, teeth, identical smiling faces, people in a
+  row facing the viewer, symmetry, centred composition, detail spread evenly everywhere, individually drawn hairs or
+  straws, decorative snowflakes, picture-postcard prettiness, golden sunset, aged or stained paper, vignette, border,
+  frame, torn edges, text, letters, numbers, signature, watermark. No crosses, churches, angels, halos or nativity scenes. No decorated Christmas trees.
+period: |
+  December 1962, rural Poland. Nothing newer may appear: no plastic, zips, printed logos, modern jackets, wristwatches, televisions, aerials, satellite
+  dishes, telephones, modern cars, street lamps, plastic windows or electric fairy lights. The village is lit by oil lamps. The only
+  electric bulb in the story is the one at the sheepfold.
+
+# Only style pictures go here, and only when the author says yes. This one: 13 December.
+approved: [hania]
+
+formats:
+  plate: {ratio: "16:9", folder: assets, rule: "A painter's reference plate. Show the whole subject clearly, with nothing important cut off, hidden or lost in the dark. No people."}
+  scene: {ratio: "16:9", rule: "Off-centre composition. At least half the picture is quiet, nearly empty sky, snow or wall. Figures are small, at most a third of the picture's height. Detail gathers in one place, and something is cut off by an edge."}
+  portrait: {ratio: "3:4", rule: "One subject from the waist up, seen at a three-quarter angle, looking at something outside the picture or at what their hands are doing. The ground is ONE flat scrubbed colour with nothing on it, evenly lit. One prop."}
+
+# height in cm. `asset` is the approved picture that scenes copy. `check` lists what must be counted on every picture. The script turns heights into a comparison line for every picture with two or more people.
+characters:
+  hania: {height: 163, age: 19, build: "small and sturdy", face: "round, freckled, snub nose", hair: "straight dark-blond fringe and ONE short plait over her left shoulder, bare-headed", wears: "long navy-teal post-office coat with two brass buttons, thick brick-red scarf wound twice, cream mittens, black boots", asset: hania, check: ["bare head, ONE plait"]}
+  tekla: {height: 178, age: 38, build: "a blacksmith's: thick neck, shoulders as wide as a door, the widest person in any picture", face: "large, SQUARE and weathered, heavy jaw, flat broad nose, thick straight eyebrows, ruddy all over", hair: "black, scraped straight back, no fringe", wears: "a stiff home-made bear suit of PLAITED STRAW bound in rows, like a corn dolly or a thatched roof, rope round the middle, a straw hood with two small round ears. Straw, not fur, not a coat. NO scarf", asset: tekla, check: ["two round ears on the hood", "plaited straw, not fur", "no scarf"]}
+  jasiek: {height: 134, age: 10, build: "thin, all knees and elbows", face: "narrow and pointed, big ears, gap where an eyebrow was singed", hair: "black like his mother's, cropped short", wears: "a grown-up's grey-white sheepskin turned inside out, sleeves far too long, a black cap with exactly TWO short paper horns, a cowbell on a cord. NO scarf", asset: jasiek, check: ["exactly TWO horns on the cap, and no other pointed or white piece on it", "no scarf"]}
+  kuba: {height: 160, age: 61, build: "short and completely round", face: "wide and flat as a loaf, small eyes far apart, big white walrus moustache, red bulb of a nose", hair: "bald", wears: "a heap of dark brown sacking and rough brown fur from neck to feet", prop: "the turoń [photo: turon-1937]: a long carved wooden beast's head with two curved horns and a hinged lower jaw, held on a pole so that it rises about 30 cm above his own head", asset: kuba, check: ["the beast's head has exactly TWO horns and one lower jaw"]}
+  leon: {height: 192, age: 58, build: "very tall, very thin, stooped from the shoulders", face: "long and narrow, long thin nose, round glasses, hollow cheeks", hair: "grey, short, under a black hat", wears: "long grey overcoat, black shoes", prop: "a small dark-red piano accordion strapped to the FRONT of his chest", asset: leon, check: ["the accordion has one keyboard and is on his chest"]}
+  grandmother: {height: 148, age: 72, build: "tiny and straight as a post", face: "small, brown, walnut-like, sharp chin, two or three plain strokes for wrinkles", hair: "hidden", wears: "green-black dress, grey apron, brick-red flowered headscarf tied under the chin", asset: grandmother, check: []}
+  guest: {height: 175, age: "can't be told", build: "a big soft shape", face: "NEVER shown: he is always seen from behind or hidden", hair: "grey-brown", wears: "big shapeless grey-brown overcoat and flat cap", asset: guest, check: ["his face can't be seen"]}
+  sowa: {height: 160, age: 77, build: "small, light, extremely neat", face: "fine-boned, clean shaven, high forehead, big ears", hair: "thin white, combed flat", wears: "dark suit, brick-red bow tie", prop: "a fiddle"}
+  wiktoria: {height: 160, age: 70, build: "solid and square as a cupboard", face: "broad, heavy eyelids, firm mouth, glasses low on a strong nose", hair: "steel-grey bun under a black felt hat", wears: "buttoned black coat, huge brown snow boots", prop: "a black leather midwife's bag"}
+  kulig: {height: 172, age: 39, build: "soft and round-shouldered", face: "pale, pudgy, boyish, thin unconvincing moustache", hair: "fair, under a peaked cap", wears: "stiff blue-grey greatcoat [assumed shade]"}
+  kania: {height: 176, age: 44, build: "tall, narrow, upright", face: "long oval, high cheekbones, bright red ears", hair: "brown, pinned up", wears: "good dark green dress with a small white collar"}
+  pyrkas: {height: 174, age: "68 and 66", build: "two lean, bony old brothers, the same height", face: "nearly identical: huge hooked nose, sunken cheeks, grey stubble", hair: "grey, under flat caps", wears: "one a brown jacket, the other blue-grey"}
+  gasiors: {height: 170, age: "50 and 45", build: "he is square and thick-armed; she is wide and soft", face: "his: flat, with enormous dusty eyebrows. Hers: round as a plate, double chin", hair: "his grey-brown, hers fair in a knot", wears: "he a brown carpenter's apron, she an ochre blouse"}
+  wilk: {height: 181, age: 33, build: "skinny, long-armed, hunched", face: "long jaw, unshaven, ears that stick out", hair: "dark and uncombed", wears: "an oversized quilted grey work jacket, a pencil behind one ear"}
+  galka: {height: 168, age: 66, build: "wiry", face: "brown as leather, deep creases, hooked nose", hair: "white, under a round black hat", wears: "long sheepskin coat"}
+  burek: {height: 75, age: "a dog", build: "a huge Tatra sheepdog [photo: dog-podhalan], the size of a sofa", face: "broad white head, small dark eyes, black nose, hanging ears", hair: "thick and WHITE, painted as blue-grey and cream", wears: "nothing"}
+  father: {height: 182, age: 45, build: "big-shouldered, a little stooped", face: "heavy, square, tired, clean shaven", hair: "dark grey, cut short", wears: "grey steelworker's jacket over a brown jumper, brown felt hat", asset: father, check: []}
+  mother: {height: 158, age: 43, build: "small and quick", face: "round and freckled like Hania's, older", hair: "dark blond under a blue headscarf", wears: "plain brown winter coat", asset: mother, check: []}
+  guzik: {height: 157, age: 50, build: "small and slight", face: "little and creased, kind, pointed nose", hair: "thin grey", wears: "thin light-brown town coat", prop: "a flat leather sample case"}
+objects:
+  star:
+    look: "the carolers' star: eight plain points of red and gold (ochre) paper on a thin lath frame, 70 cm across, home-made and slightly crooked, lit from inside by one candle, with a small iron crank at the hub, on a bare pole 210 cm long [story: item star]"
+    asset: star-plate
+    check: ["the star has exactly EIGHT points", "one pole, one crank"]
+  podlazniczka:
+    look: "the top of a spruce hung UPSIDE DOWN from the ceiling beam, with straw stars, red apples and a paper chain [photo: podlaznik-1932]"
+    asset: kitchen-plate
+    check: ["the spruce top hangs from the ceiling, point DOWN"]
+  bus:
+    look: "a Jelcz 043 coach [photo: bus-jelcz-043]: long rounded body, cream with a brick-red band, small oval grille, two-part windscreen"
+    check: ["four wheels, one windscreen in two parts"]
+
+places:
+  village:
+    asset: village-plate
+    check: ["no two houses the same", "every house has proper windows, a front door and a chimney", "no decorated trees"]
+    look: |
+      A cared-for village in the Polish Beskid mountains in 1962, in the valley and up its slopes. These are family homes, NOT barns, sheds, cabins or
+      shacks. They match the attached photographs of real houses in Szczyrk, and they differ from each other:
+      (1) a long timber home of dark squared logs on a stone footing, with a projecting glazed porch under its own little gable, a gabled attic room
+      above the porch, two small dormers, and carved window surrounds [photo: house-szczyrk-lipowa];
+      (2) a plastered cream or pale-blue house on a plinth of river stones, with a steep red clay-tile mansard roof, two upright dormer windows and
+      dark shutters [photo: house-szczyrk-067];
+      (3) a newer two-storey house of bare unplastered red brick with a plain gable roof [photo: house-szczyrk-033].
+      Every house has rows of proper casement windows with painted frames and net curtains, a panelled front door, a brick chimney smoking, a picket
+      fence with a gate, and a swept path. New bare wooden electric poles along the lane.
+      It is Christmas Eve: spruce branches tied with red paper ribbon over the front doors and on gateposts, straw stars hanging in the windows, an
+      oil lamp on the sill. No wreaths, no electric lights, no decorated trees.
+  kitchen:
+    asset: kitchen-plate
+    check: ["nothing on the walls but the nails and the window"]
+    look: |
+      A clean, lived-in village kitchen in 1962, not a hovel [photo: room-maurzyce, kitchen-tiled-stove]: pale limewashed walls, a ceiling of dark
+      beams, a scrubbed plank floor with striped rag rugs, a cooking range with a black iron hob on a base of honey-coloured glazed tiles, a casement
+      window with net curtains and a geranium, a wooden table with a white cloth and a little hay showing under it, an enamel soup pot, an oil lamp.
+      No pictures or ornaments on the walls.
+  fold:
+    asset: fold-plate
+    check: ["walls of planks, not logs or stone"]
+    look: |
+      An old sheepfold high in the Beskids [story: section 139; photo: sheepfold-majerz for the roof]: a long, low shed of old grey PLANKS with light in
+      the cracks between them, a steep roof of weathered shingles, and snow drifted up to its eaves. Plain and old, but solid.
+  fold-inside:
+    asset: fold-inside-plate
+    check: ["light only from one lantern (and the star, if it's there)"]
+    look: |
+      Inside the same old shed [story: sections 142-147]: one low room, grey plank walls with cracks, plank floor, loose hay, sixty sheep packed along the
+      back, one paraffin lantern on a hook, a cap on a nail by the far wall. Warm, crowded and plain.
+
+pictures:
+  # Stage 1: the look.
+  hania: {stage: style, format: portrait, people: [hania], objects: [star], ground: night teal-blue,
+    draw: "Her pole leans on her shoulder, with the star cut off by the top edge. She's pulling on one mitten with the other hand, chin tucked into the scarf, looking down at what she is doing."}
+
+  # Stage 2: the base assets. A character's asset is a living portrait, never a figure standing to attention.
+  jasiek: {stage: assets, format: portrait, people: [jasiek], refs: &paint {portraits/hania.png: "the PAINT only: the same hand, brush, colours, scrubbed ground and the same simple way of doing a face. This is a DIFFERENT person: not her face, fringe, plait, coat or red scarf"}, ground: spruce green,
+    draw: "He's listening to his own cowbell, held up against his ear. The cap has slipped a little."}
+  tekla: {stage: assets, format: portrait, people: [tekla], refs: *paint, ground: night teal-blue,
+    draw: "The straw hood is pushed back. She holds one big hand out to a fire we can't see, and looks sideways at it."}
+  kuba: {stage: assets, format: portrait, people: [kuba], refs: *paint, ground: warm grey-brown,
+    draw: "He holds the beast's head in the crook of one arm and feeds a bread roll into its wooden jaws, perfectly serious."}
+  leon: {stage: assets, format: portrait, people: [leon], refs: *paint, ground: cold blue-grey,
+    draw: "He stoops to fit into the picture, writing in a tiny notebook held very close to his nose."}
+  grandmother: {stage: assets, format: portrait, people: [grandmother], refs: *paint, ground: brick red,
+    draw: "She ties a cloth round a poppy-seed cake, pulling the knot tight, as if the cake might get away."}
+  guest: {stage: assets, format: portrait, people: [guest], refs: *paint, ground: cold blue-grey,
+    draw: "Seen from behind at a slight angle, he stands at a door, knocking snow off his cap against his sleeve. His face is turned away."}
+  father: {stage: assets, format: portrait, people: [father], refs: *paint, ground: warm grey-brown,
+    draw: "He turns his hat over in his big hands, as if the thing he meant to say were written inside it."}
+  mother: {stage: assets, format: portrait, people: [mother], refs: *paint, ground: spruce green,
+    draw: "She bites off a thread, with a coat and one loose button in her lap."}
+  star-plate: {stage: assets, format: plate, objects: [star], refs: {portraits/hania.png: "THE STAR, its colours, hub and crank, and the paint. Not the person"}, draw: "The star twice on a flat light grey ground: on the left seen from the front and lit, on the right from behind and unlit, so that the laths, the candle and the crank show. The upper part of the pole is in the picture."}
+  village-plate: {stage: assets, format: plate, places: [village],
+    refs: {boards/houses.png: "photographs of real houses. Copy their shapes, roofs, porches and windows, but NOT their modern parts: no signs, aerials, satellite dishes, skylights, cars or bus shelter", style/lane.png: "the brush, paint, snow and night colours ONLY, not its houses"},
+    draw: "The three house types side by side along a snowy lane at dusk, seen from across the lane at eye level, each one complete from its stone footing to its chimney."}
+  kitchen-plate: {stage: assets, format: plate, objects: [podlazniczka], places: [kitchen],
+    refs: {boards/kitchen.png: "a photograph of a real tiled range, and a museum drawing of the hanging spruce top. Not the modern tap or the framed prints", refs/room-maurzyce.jpg: "a real village room: the beams, plank floor and rugs. Not its wall pictures", style/lane.png: "the brush, paint and colours ONLY"},
+    draw: "The whole kitchen from the doorway in the evening, lit by the oil lamp, empty. The table is laid for three. There are three nails for coats on the wall."}
+  fold-plate: {stage: assets, format: plate, places: [fold],
+    refs: {refs/sheepfold-majerz.jpg: "a photograph of a real sheepfold: the length and the shingled roof only", style/lane.png: "the brush, paint and colours ONLY"},
+    draw: "The outside of the sheepfold at dusk, from a front corner, with its plank door shut. One new bare wooden electric pole stands beside it with a single plain light bulb."}
+  fold-inside-plate: {stage: assets, format: plate, places: [fold-inside],
+    refs: {assets/fold-plate.png: "the outside of the same building: its planks and size", style/lane.png: "the brush, paint and colours ONLY"},
+    draw: "The inside of the shed from the door, with the sheep along the back and no people."}
+
+  # Stage 3: the pictures in the story. The approved assets are attached by themselves; `refs` adds only what else is needed.
+  set-out:
+    stage: scenes
+    section: 17
+    format: scene
+    people: [hania, jasiek, tekla, kuba, leon]
+    objects: [star]
+    places: [village]
+    refs: {style/lane.png: "the viewpoint, composition and night light ONLY. Not its houses or people"}
+    draw: |
+      Night. A steep village lane from slightly above, behind the five carolers as they go uphill away from us, small, lower left: Hania first, holding up the lit
+      star; Jasiek running after her; then Tekla, Kuba with the turoń, and Leon last. The star makes one flat ochre patch on the snow. Up the left side the
+      lane climbs past four homes of different types, windows warm. Dark forest above. The whole upper right is empty night sky with one small star.
+  sowa: {stage: scenes, format: portrait, people: [sowa], refs: *paint, ground: straw ochre,
+    draw: "He's tuning the fiddle, with one ear laid against it and his eyes shut."}
+  wiktoria: {stage: scenes, format: portrait, people: [wiktoria], refs: *paint, ground: cold blue-grey,
+    draw: "She sits bolt upright in an armchair in her outdoor clothes, the black bag on her knees and both hands on top of it, looking over her glasses at somebody out of the picture."}
+  kulig: {stage: scenes, format: portrait, people: [kulig], refs: *paint, ground: night teal-blue,
+    draw: "At a desk, he cuts a dark poppy-seed cake with a wooden ruler, in enormous concentration."}
+  kania: {stage: scenes, format: portrait, people: [kania], refs: *paint, ground: spruce green,
+    draw: "She holds one orange in tissue paper, in both hands, as if it were an egg."}
+  gasiors: {stage: scenes, format: portrait, people: [gasiors], refs: *paint, ground: straw ochre,
+    draw: "She puts one more dumpling on a plate that's already full. Behind her, half cut off by the edge, he holds one loose curved rocker of a cradle, as long as his forearm, up to one eye, to see if it's true."}
+  pyrkas: {stage: scenes, format: portrait, people: [pyrkas], refs: *paint, ground: warm grey-brown,
+    draw: "The two brothers stand back to back with their arms folded, each half turning his head to hear what the other is up to."}
+  wilk: {stage: scenes, format: portrait, people: [wilk], refs: *paint, ground: night teal-blue,
+    draw: "He sits hunched, holding one unlit light bulb in both hands, and looks into it."}
+  galka: {stage: scenes, format: portrait, people: [galka, burek], refs: *paint, ground: cold blue-grey,
+    draw: "The shepherd scratches his dog's head. The dog fills more than half the picture."}
+  guzik: {stage: scenes, format: portrait, people: [guzik], refs: *paint, ground: brick red,
+    draw: "He turns a brown hat round by the brim, looking at something kind that's happening a little way off."}
+
+  # Scenes. `lane` is the approved set-out picture: it carries the paint, the houses and the figures into all the rest.
+  first-star: {stage: scenes, section: 1, format: scene, people: [hania], places: [kitchen, village],
+    wears: {hania: "a grey wool jumper. NO coat and NO scarf"},
+    draw: "Four in the afternoon, the last blue light. We stand indoors behind Hania's head and shoulder; she wears a grey wool jumper, NO coat and NO scarf. She looks out of a big casement window with net curtains, a straw star hanging in it and a geranium on the sill. Outside, a little below, the snowy village in its valley, roofs and smoke, cloud drawing back off a long ridge, and one small star. Behind her the table is laid with THREE soup plates and spoons. The snow in the yard is perfectly smooth: not one footprint."}
+  guest-in: {stage: scenes, section: 3, format: scene, people: [guest, grandmother, hania], objects: [podlazniczka], places: [kitchen],
+    wears: {hania: "a grey wool jumper. NO coat and NO scarf", guest: "a grey-brown jacket, bare-headed"},
+    draw: "Evening, one oil lamp. The guest sits with his broad back to us, bent over a soup bowl, bare-headed; his cap hangs on the last of three nails on the wall. Grandmother stands across the table with the ladle, watching him eat. Hania, in a grey jumper and no scarf, sits at the end, staring at him, her spoon forgotten. The spruce top hangs over the table. Much of the picture is plain wall and shadow."}
+  lane-seven: {stage: scenes, section: 77, format: scene, people: [hania, tekla, jasiek, kuba, leon], objects: [star], places: [village],
+    refs: {style/lane.png: "the five people's heights beside each other ONLY"},
+    draw: "Deep cold, dark. We look from inside somebody's garden, over a low picket fence. The five carolers pass along the lane from right to left, only their top halves showing above the fence, spread out unevenly and partly hidden, the lit star in front. At the right edge, cut off, a plastered pale-blue house with one warm window, and a child's face pressed to the glass."}
+  well: {stage: scenes, section: 84, format: scene, people: [leon, tekla, hania, kuba, jasiek], objects: [star],
+    refs: {style/lane.png: "the five people's heights beside each other ONLY"},
+    draw: "Nine at night. A stone-ringed village well with a small shingled roof on four posts. The five huddle close under it round a tiny notebook in Leon's hand; Hania holds the star low beside them, and it lights them from one side only. They are small, right of centre. All the rest is blue snow and darkness."}
+  sowa-house: {stage: scenes, section: 96, format: scene, people: [hania, leon, tekla, kuba, jasiek], objects: [star], places: [village],
+    draw: "The last house before the forest, only this one: small, old, beautifully kept, dark timber on a river-stone footing, one lamp lit in ONE window and all the other windows dark. A dead straight, freshly swept path runs from the gate to the door. Hania stands alone at the open gate with the star, seen from behind, small. The other four wait behind her in the lane, not quite daring. Black forest close behind the house."}
+  crowd: {stage: scenes, section: 115, format: scene, objects: [], places: [village],
+    draw: "Night, looking down into the village street from a roof. Thirty or so small villagers, all sizes and ages, in coats over nightshirts, each holding one odd thing: a ladder, a soup pot, a wooden cradle, a heap of grey blankets, a trombone, a coil of rope, a horse collar, a lantern. They stand in uneven knots. They've all just turned to look up at the same thing, high out of the picture to the right."}
+  forest: {stage: scenes, section: 117, format: scene,
+    refs: {style/lane.png: "the brush, paint, snow and night colours, and the size of the figures"},
+    draw: "A steep black spruce forest at night fills almost the whole picture, the trees leaning in the wind. Low down on the left, tiny and almost lost in the dark, a few people walk uphill in single file. There are exactly five of them, one a small boy in a horned cap. The first carries an eight-pointed paper star on a pole, and it has blown OUT: it's a dark shape, with no light in it. The only light is one small steady pale dot high up between two trees."}
+  procession: {stage: scenes, section: 128, format: scene, places: [village],
+    draw: "A whole dark mountainside at night from far away. A long winding line of forty tiny lamps climbs through black forest towards one steady pale light near the top. At the bottom the village lies with every window dark. Enormous sky. No figures bigger than a dot."}
+  fold: {stage: scenes, section: 139, format: scene, places: [fold],
+    draw: "The bare top of a hill at night. The sheepfold, deep in snow, light in its cracks, left of centre and small. Beside it stands one brand-new bare wooden electric pole with one plain light bulb on it, which lays a flat pale patch on trampled snow. Nobody is there yet. Huge empty sky."}
+  furnace: {stage: scenes, section: 143, format: scene, people: [father, mother, hania], objects: [star], places: [fold-inside],
+    draw: "Inside the old log sheepfold, by one lantern: hay, many sheep, a few people in town coats sitting in the shadows. Hania stands just inside the door with the star, seen from behind. Her mother, small and quick, does up the top button of Hania's coat. Her father has just got up out of the hay, with one hand half held out. His hat lies on the floor, and a sheep is looking at it."}
+  midnight: {stage: scenes, section: 153, format: scene, people: [hania, mother, father], objects: [star], places: [fold-inside],
+    refs: {scenes/furnace.png: "the same room and paint"},
+    draw: "The same shed, seen from the back over the dark backs of sheep and people's shoulders and hats. In the middle distance, small and off to the right, the star on its pole throws flat red and ochre patches on the plank wall. Under the light we see only the tops of heads bent together over something hidden by the sheep. NO baby, cradle, crib or manger can be seen. Nobody kneels, and nobody's hands are folded. Even the sheep have stopped chewing, and several look the same way."}

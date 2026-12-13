@@ -44,7 +44,8 @@ node tools/smoke.mjs http://127.0.0.1:8000/              # headless Chrome playt
 | `docs/adventure-format.md` | The YAML format |
 | `docs/story-craft.md` | How to write stories that hold together; the brief for every story skill and agent |
 | `docs/story-log.md` | Author decisions per story that the checks or the craft guide would otherwise flag |
-| `.claude/skills/` | `new-story`, `new-path`, `verify-story` |
+| `docs/art/` | The art spec per illustrated story: style, cast with heights, places, pictures |
+| `.claude/skills/` | `new-story`, `new-path`, `verify-story`, `illustrate-story` |
 | `.claude/agents/continuity-auditor.md` | Read-only, edge-by-edge continuity audit |
 | `.claude/rules/adventures.md` | Writing rules, loaded when touching adventures |
 
@@ -53,7 +54,9 @@ node tools/smoke.mjs http://127.0.0.1:8000/              # headless Chrome playt
 1. `/new-story`: interview, bible, section map, drafts, assemble, check. To grow an existing story, `/new-path`
    adds a side quest or a quick ending.
 2. `/verify-story`: automated checks, a two-pass continuity audit with fixes, a smoke test.
-3. A human playtest. Fix what it finds with `/verify-story` again.
+3. `/illustrate-story`, if the story gets pictures: research, art spec, a style test in Antigravity,
+   then a pack for the Flow tool.
+4. A human playtest. Fix what it finds with `/verify-story` again.
 
 ## Conventions
 
