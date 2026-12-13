@@ -10,8 +10,11 @@
 #   the bus       thirteen people, stuck at nine o'clock after digging all evening. Seven walk home by the stream (the
 #                 ones the Guest looked like) and arrive at midnight, meeting nobody. Six stay at the sheepfold: Hania's
 #                 parents, Basia, Staszek, Zenon Bąk and Mr Guzik.
-#   EVERYONE      set when the whole village turns out, along with CRADLE, BLANKETS, SLEIGH, MIDWIFE and LIGHT, because
-#                 the village brings all of that with it.
+#   EVERYONE      set when the whole village has been woken. Only the dozen who are needed climb the hill, with the CRADLE,
+#                 BLANKETS, SLEIGH, MIDWIFE and LIGHT. The rest keep the stoves in, and are up when the seven walk home.
+#   the light     the current comes from town over the pass, to a junction on a pole at the old sheepfold, and from there
+#                 down to the village. The junction is joined up backwards, so only the bulb on its pole is lit.
+#   the midwife   Wiktoria Mróz is always there for the birth: brought (MIDWIFE), or walking in by herself in 146.
 #   the Guest     every house saw somebody different. Nobody ever finds out who it was. Keep it that way.
 id: empty-place
 title: The Empty Place
@@ -35,7 +38,9 @@ on_death: 164
 on_madness: 165
 
 art:
-  set-out: {file: art/empty-place/set-out.webp, alt: "Five carolers climb a snowy village lane at night, behind a lit paper star on a pole"}
+  set-out: {file: art/empty-place/set-out.webp, alt: "Five carolers set out up a snowy village lane at night, behind a lit paper star on a pole"}
+  goat: {file: art/empty-place/goat.webp, alt: "A boy in a paper-horned cap holds a lit paper star beside a fence, and a real goat leans over it with her teeth showing"}
+  plates: {file: art/empty-place/plates.webp, alt: "Hania slumps beside a stack of empty plates as a woman brings her another full one. Four carolers wait at the door, unamused"}
   hania: {file: art/empty-place/hania.webp, alt: "A young woman in a post office coat and a red scarf, pulling on a mitten, with a paper star over her shoulder"}
   first-star: {file: art/empty-place/first-star.webp, alt: "A young woman beside a laid table at a kitchen window, looking out at a snowy village and one small star"}
   guest-in: {file: art/empty-place/guest-in.webp, alt: "A man seen from behind eats soup at a kitchen table, with an old woman and a young one watching him, and a decorated spruce top hanging over them"}
@@ -57,12 +62,18 @@ art:
   lane-seven: {file: art/empty-place/lane-seven.webp, alt: "The five carolers walk past a garden fence at night, with a child watching from a lit window"}
   well: {file: art/empty-place/well.webp, alt: "The carolers huddle round a small notebook under the roof of the village well, lit by the star"}
   sowa-house: {file: art/empty-place/sowa-house.webp, alt: "Hania stands with the star at the gate of a dark house with one lit window, with the others behind her"}
+  sowa-supper: {file: art/empty-place/sowa-supper.webp, alt: "A neat old man plays the fiddle by a table laid for two, while five carolers crowd against the wall and listen"}
+  gong: {file: art/empty-place/gong.webp, alt: "Tekla, in her straw bear suit, stands with her hands behind her back, beside a hanging piece of railway line and a hammer"}
   crowd: {file: art/empty-place/crowd.webp, alt: "Villagers in a snowy lane, carrying a ladder, a pot, blankets and lanterns, look up at something"}
   forest: {file: art/empty-place/forest.webp, alt: "Five small figures with an unlit star climb through a huge dark forest, towards one far light"}
-  procession: {file: art/empty-place/procession.webp, alt: "A long line of tiny lamps winds up a dark mountainside above the village"}
+  procession: {file: art/empty-place/procession.webp, alt: "A short line of tiny lamps climbs a dark mountainside above a village with all its windows lit"}
+  sleigh: {file: art/empty-place/sleigh.webp, alt: "Two old brothers on a horse-drawn sleigh point in opposite directions, with Hania and her star squeezed between them"}
   fold: {file: art/empty-place/fold.webp, alt: "An old shed on a snowy hilltop, beside a new wooden pole with one light bulb"}
-  furnace: {file: art/empty-place/furnace.webp, alt: "Among the sheep in a lantern-lit shed, a mother does up the top button of her daughter's coat"}
-  midnight: {file: art/empty-place/midnight.webp, alt: "Three people bend their heads together under the star, seen across the backs of many sheep"}
+  furnace: {file: art/empty-place/furnace.webp, alt: "In the dark, a mother does up the top button of her daughter's coat, and the father looks on over them"}
+  sledge: {file: art/empty-place/sledge.webp, alt: "Hania hurtles down a steep snowy slope on a wooden sledge, with broken fence rails across the front and the village far below"}
+  midnight: {file: art/empty-place/midnight.webp, alt: "Seen from the floor, three people and two sheep lean over and look down, and an old woman holds a raised hand"}
+  lights: {file: art/empty-place/lights.webp, alt: "A man on a ladder works at an iron box on a pole, a sergeant holds up a lantern, and the village's windows shine in the valley below"}
+  edge: {file: art/empty-place/edge.webp, alt: "A man in a big coat and a flat cap, seen from behind, looks down into a dark valley, with Hania and her star beside him"}
 cover: set-out
 
 labels:
@@ -168,7 +179,7 @@ journal:
   RODE: The Pyrka brothers drove you up the road in their sleigh.
   KULIG: Sergeant Kulig is inspecting the road. He's inspecting it on foot, beside you.
   LUGGAGE: There's a suitcase on the bus with your mother's knot in the string.
-  EVERYONE: The whole village is out of doors, and climbing.
+  EVERYONE: The whole village is awake. The ones who are needed are climbing the hill.
   GLIMPSE: There's a cap on a nail at the far end of the sheepfold, and nobody under it.
   KIN: Seven of the people he looked like were on the bus. They're walking home.
   FOURTEEN: The shepherd let in fourteen people. There were thirteen on the bus.
@@ -472,6 +483,7 @@ sections:
 
   18:
     title: The Goat and the Goat
+    image: goat
     text: |
       He runs. Of course he runs.
 
@@ -697,6 +709,7 @@ sections:
 
   30:
     title: The Fifth Plate
+    image: plates
     effects:
       - hp: "+3"
     text: |
@@ -1469,7 +1482,7 @@ sections:
 
       At midnight an old lady walks in out of the snow, sits down in the spare chair, and tells the Sergeant that he's thin. Pages seven and eight are rather blotted.
 
-      An hour or two later the whole village goes by the window, singing. It's coming down the hill in a long line of lamps, behind a horse and sleigh. Somebody in the sleigh is holding something small.
+      An hour or two later there's singing. A line of lamps is coming down the hill, behind a horse and sleigh, and all along the lane people are running out to meet it. Somebody in the sleigh is holding something small.
 
       "Shall we go and see?" says the Sergeant.
 
@@ -1488,7 +1501,7 @@ sections:
     text: |
       LIGHT FOR THE VILLAGE BY 1 JANUARY, says the banner on the engineers' wagon. The crew has gone home. Only Engineer Wilk stayed, to look after the switch. He's got two mess tins on the table, and he looks like a man who's broken something.
 
-      "I had a guest," he says. "First star. For a moment I thought it was Krysia." That's his fiancée, in Kraków. "He said, *Why not try it tonight?* So I did. A week early. The whole valley." He waves at the dark. "Not one bulb."
+      "I had a guest," he says. "First star. For a moment I thought it was Krysia." That's his fiancée, in Kraków. "He said, *Why not try it tonight?* So I did. A week early." He points out of the window, up into the dark. "The current comes from town, over the pass. There's a junction on top of the hill, and then it's all the way down to you. Well, it's left town. It never got here. Not one bulb."
     extra:
       - text: |
           "First star," says Pan Leon. His voice has gone up a little.
@@ -1508,11 +1521,11 @@ sections:
     text: |
       He lets Jasiek do it. *Clunk.*
 
-      For a moment there's nothing. Then, very low, the wire over your heads begins to hum.
+      For a moment there's nothing. Then, very low, and a very long way up, a wire begins to hum.
 
-      "It's live," whispers Wilk. "It's *going* somewhere."
+      "It's live," whispers Wilk. "Only not *here*. It's going somewhere *else*."
 
-      You all follow it with your eyes, pole by pole. It goes past the last roof, and over the forest. High on the black hill, where there's never been a light, there's one small light.
+      You all follow the poles with your eyes, back the way the current ought to come. It goes past the last roof, and over the forest. High on the black hill, where there's never been a light, there's one small light.
     choices:
       - text: "Leave him staring at it, and go on."
         requires: {any: [{no_note: BOOTS}, {no_note: LOG}]}
@@ -1549,9 +1562,9 @@ sections:
     text: |
       You know this valley, because you deliver to all of it. So you can see what's wrong before he's got the lamp over the paper.
 
-      "That isn't us," you say. "The main line doesn't go to the village. Somebody's read the map the wrong way up. It goes over the forest, to here."
+      "That isn't us," you say. "It gets to the junction, up here, and then it ought to turn left, for the village. It turns right. Somebody's read the map the wrong way up."
 
-      It ends at a small square on the open hill. The square is marked SHEEP.
+      Turning right, it goes a few steps, and ends at a small square. The square is marked SHEEP.
 
       You all go outside. High on the black hill, where there's never been a light, there's one small light.
 
@@ -2059,7 +2072,7 @@ sections:
       - text: "Keep going, up towards the light."
         requires: {no_note: EVERYONE}
         to: 117
-      - text: "Keep going, with the village behind you."
+      - text: "Keep going, with the others behind you."
         requires: {note: EVERYONE}
         to: 128
 
@@ -2082,7 +2095,7 @@ sections:
           "*Not yet*, she says to me," he tells the others. "I've had my eye on the clock."
       - requires: {note: EVERYONE}
         text: |
-          Then he looks past you, at forty-one houses' worth of people standing in his lane. He puts a hand on the doorpost.
+          Then he looks past you, at a dozen of his neighbours, standing in his lane with their lamps. He puts a hand on the doorpost.
     choices:
       - text: "Ask him who had the other bowl."
         to: 99
@@ -2148,6 +2161,7 @@ sections:
 
   102:
     title: Forty-Two
+    image: sowa-supper
     effects:
       - note: LIST
     text: |
@@ -2237,7 +2251,7 @@ sections:
 
       "They'll come by," you say.
 
-      They do. They come down the hill at two in the morning, the whole village of them, with your mother and father in front, and somebody's new baby in a sleigh. This time nobody goes past on tiptoe. They all knock.
+      They do. They come down the hill at two in the morning, with your mother and father in front, and somebody's new baby in a sleigh, and more people coming out to them at every gate. This time nobody goes past on tiptoe. They all knock.
     extra:
       - requires: {note: COUNTED}
         text: |
@@ -2263,7 +2277,7 @@ sections:
           "He hasn't *got* any company," says Tekla. "He has now," says Ignacy Sowa.
       - requires: {note: EVERYONE}
         text: |
-          He looks at the crowd in his lane. "I hope he's got cups," says Ignacy Sowa.
+          He looks at the dozen people in his lane, and the ladder, and the trombone. "I hope he's got cups," says Ignacy Sowa.
       - requires: {note: CRADLE}
         text: |
           Then he sees the cradle. He finds the maker's mark with his thumb, without looking, like a man finding his own pocket. "Fifty-one years," he says. "I used to wonder who'd got it."
@@ -2280,7 +2294,7 @@ sections:
         requires: {no_note: EVERYONE}
         effects: [{note: LIGHT}]
         to: 108
-      - text: "Go up, with the whole village behind you."
+      - text: "Go up, all of you together."
         requires: {note: EVERYONE}
         to: 128
 
@@ -2288,6 +2302,7 @@ sections:
 
   108:
     title: The Fire Gong
+    image: gong
     text: |
       It's a length of railway line, hung outside the engine shed, with a hammer on a chain. It's for fire and flood. Ringing it for anything else is two hundred złoty.
 
@@ -2444,9 +2459,9 @@ sections:
 
       "I thought it was only me," says somebody at the back.
 
-      Wiktoria Mróz shuts her bag with a snap. "A cradle," she says. "Blankets. Hot water. *Really*, you people." She points with her chin.
+      Wiktoria Mróz shuts her bag with a snap, and points with her chin. High on the black hill, by the old sheepfold, there's one small light.
 
-      High on the black hill, by the old sheepfold, there's one small light. The whole village turns to face it.
+      "That's a shed, not a ballroom," she says. "Cradle. Blankets. Sleigh. You with the ladder, you with the spanner, and the law. The rest of you, keep your stoves in and your lamps lit, and lay that place again." She looks at the trombone. "Oh, very well."
     choices:
       - text: "Lead them up by the road, with the sleigh in front."
         to: 130
@@ -2679,18 +2694,18 @@ sections:
       - hp: "-1"
       - san: "+2"
     text: |
-      You go first, with the star, and the whole village comes after you with its lamps. They go winding up through the black trees like a necklace being pulled out of a pocket.
+      You go first, with the star. A dozen lamps come after you, winding up through the black trees like a necklace being pulled out of a pocket.
 
-      Somebody has begun the first verse, a long way back. It takes a while to reach you. By the time it does, the tail's on the second.
+      Somebody at the back has begun the first verse. Somebody in the middle has begun the second.
 
-      Your grandmother is about halfway down the line, in Grandfather's boots.
+      Your grandmother is about halfway down the line, in Grandfather's boots. Nobody picked her. Nobody has mentioned it.
     extra:
       - requires: {note: SOWA}
         text: |
-          There's a lamp for every house. You count. Forty-two. Up near the front there's a fiddle.
+          Behind you every window in the village is lit. You count. Forty-two. Up near the front there's a fiddle.
       - requires: {no_note: SOWA}
         text: |
-          There's a lamp for every house but one. You try not to count.
+          Behind you every window in the village is lit. You count. Forty-two. So he's still up, in the last house.
     choices:
       - text: "Drop back, and walk with Grandmother."
         to: 129
@@ -2718,6 +2733,7 @@ sections:
 
   130:
     title: Share and Share Alike
+    image: sleigh
     effects:
       - note: RODE
       - hp: "-1"
@@ -2732,7 +2748,7 @@ sections:
     extra:
       - requires: {note: EVERYONE}
         text: |
-          Behind you comes everybody else, on foot, with lamps. You can hear them singing at the bend below.
+          Behind you come the ones who wouldn't fit, on foot, with lamps. You can hear them singing at the bend below.
       - requires: [{note: MIDWIFE}, {no_note: EVERYONE}]
         text: |
           Wiktoria Mróz sits up behind with her bag, and tells the horse to bear down.
@@ -2876,7 +2892,7 @@ sections:
 
       It goes down the valley, and round it, and comes back. There isn't a house in Zimna Wola that hasn't been listening for that horn since twenty past four. Across the hill a door opens, and shuts again. They'll think it's the driver.
 
-      Far below you a door opens, and then another. You see the lamps come together at the well, and start to climb. It takes them the best part of an hour. You stamp, and flash the headlamps, to show them the way.
+      Far below you a door opens, and then another. You see the lamps come together at the well. Most of them stay there. A dozen start to climb, and it takes them the best part of an hour. You stamp, and flash the headlamps, to show them the way.
     extra:
       - requires: {note: RODE}
         text: |
@@ -2904,7 +2920,9 @@ sections:
     title: The Light on the Hill
     image: fold
     text: |
-      So this is it. It's a long, low shed of old planks, with snow up to its eaves. In front of it stands a brand-new electric pole, and on the pole there's one bare bulb. It shines down on a trampled patch of snow, as if something were about to begin there.
+      So this is it. It's a long, low shed of old planks, with snow up to its eaves. In front of it stands a brand-new electric pole, with wires coming in from the pass, an iron box round the back, and one bare bulb. It shines down on a trampled patch of snow, as if something were about to begin there.
+
+      "The junction," says Pan Leon. "So *that's* how far it got."
 
       Warmth is coming out through the cracks, and the smell of sheep, and voices.
     extra:
@@ -2916,7 +2934,7 @@ sections:
           Three pairs of skis are standing in the drift by the door. Their owners are round the back, measuring the shadow of the pole.
       - requires: {note: EVERYONE}
         text: |
-          Behind you the whole village has stopped singing. They're all holding what they brought, and nobody wants to be the one to knock.
+          Behind you the singing has stopped. A dozen people are holding what they brought, and nobody wants to be the one to knock.
       - text: |
           A broad trodden trail leads away from the door, the long way down, by the stream. "Seven of them," says Jasiek, who's a goat, and reads the ground. "One's got very small feet."
       - text: |
@@ -2982,7 +3000,7 @@ sections:
       - hp: "+3"
       - san: "+3"
     text: |
-      It's as warm as bread in there, with sixty sheep breathing, and at first that's all you can see: sheep. Then a man in a steelworker's jacket gets up from among them, so fast that his hat falls off.
+      It's as warm as bread in there, with sixty sheep breathing. At first that's all you can see: sheep. Then a man in a steelworker's jacket gets up from among them, so fast that his hat falls off.
 
       "Hania?" says your father.
 
@@ -2992,7 +3010,7 @@ sections:
         text: |
           You've had ten minutes to get ready for this, ever since you saw the knot. It hasn't helped at all.
       - text: |
-          There's nobody else to be seen. She's put the men in the shepherd's cubbyhole, and told them to boil water. "It keeps them out of it," she says. "Except for him. The sheep like him."
+          At the far end the sheep are standing very close together, in a ring, like people with a secret. Through a little door you can see a stove, and men's backs. Your mother's put them all in the shepherd's cubbyhole, and told them to boil water. "It keeps them out of it," she says. "Except for him. The sheep like him."
     choices:
       - text: "Hold on to both of them, and ask who the rest were."
         to: 144
@@ -3007,7 +3025,7 @@ sections:
       - note: KIN
       - san: "+2"
     text: |
-      "Seven," says your father, counting on his fingers. "They took the long way, by the stream, because of the old lady. She's in front. There's a soldier, with eyebrows. There's a big fellow off the dam. There's a lady from Gdynia in a good hat, and a Krysia, who's worried about somebody's light bulbs. There's a girl who corrected my sums. And there's a thin one, who's only come to pay a man four złoty."
+      "Seven of them," says your father, counting on his fingers. "They took the long way, by the stream, because of old Mrs Kulig. She's in front. Wojtek Gąsior's got one of her arms, and your Marcin's got the other, Tekla. Then there's Rozalia Pyrka, in a good hat, after fourteen years. Your girl, Leon, correcting my sums. And there's two I don't know. There's a Krysia, who's worried about somebody's light bulbs, and a thin one called Emil, who's only come to pay a man four złoty."
 
       Nobody in the doorway says anything.
     extra:
@@ -3019,10 +3037,12 @@ sections:
           "She *walked*?" says Franek Pyrka. "*Again?*" says Stach. They're halfway to the sleigh before your father can tell them that it won't go down by the stream.
       - requires: [{no_note: EVERYONE}, {note: KULIG}]
         text: |
-          "An old lady," says Sergeant Kulig. "In front." He has to go and inspect the electric pole.
+          "In front," says Sergeant Kulig. "She would be." He has to go and inspect the electric pole.
       - requires: {note: EVERYONE}
         text: |
-          It goes back through the crowd outside, from lamp to lamp. Half of them want to run. "You'd never catch them," says your mother. "They'll be in by midnight, and sitting down. Did you leave a light on? And a place laid?" Nobody needs to answer that.
+          Out in the snow a cradle is put down, very carefully. Both the Pyrkas have turned round. "You'd never catch them," says your mother. "They'll be in by midnight, and sitting down. Is anybody up, down there? Is there a place laid?"
+
+          "Everybody's up," says Antoni Gąsior slowly. "And they've all got the soup on."
       - text: |
           "It's *them*," says Jasiek. "It's the ones he looked like."
     choices:
@@ -3079,10 +3099,10 @@ sections:
     extra:
       - requires: {note: MIDWIFE}
         text: |
-          Wiktoria Mróz has her sleeves rolled up already. Now, at last, she takes her boots off. "Good evening, dear," she says. "I've been expecting you."
+          Wiktoria Mróz has her sleeves rolled up already. Now, at last, she takes her boots off. "Good evening, dear," she says. "I've been expecting you." Your mother lets out a long breath. She's only had the one herself, and you came feet first.
       - requires: {no_note: MIDWIFE}
         text: |
-          "I've only had the one," says your mother, rolling up her sleeves, "and she came feet first. How hard can it be?"
+          The shed door bangs. It's Wiktoria Mróz, in her snow boots, with her black bag. "He *told* me to keep them on," she says. "I got tired of waiting to be asked, so I followed the light." Now, at last, she takes them off. "Good evening, dear."
       - requires: {item: orange}
         text: |
           "I've wanted an orange for nine months," says Basia, through her teeth. Jasiek nudges you. You put it in her hand, and she laughs until she has to stop.
@@ -3091,25 +3111,25 @@ sections:
           You hang up the Sergeant's lantern, on the Sergeant's rope. It helps. It isn't enough.
       - requires: {note: EVERYONE}
         text: |
-          Outside there's a whole village with lamps, and not one of them is allowed past the sheep.
+          Outside there's a dozen people with lamps, and not one of them is allowed past the sheep.
       - text: |
-          "I can't see my own hands back here," says the one with her sleeves rolled up. "Is there *no* light?"
+          "I can't see my own hands back here," says Wiktoria Mróz. "Is there *no* light?"
     choices:
       - text: "Hold the star over them. The long candle has hours in it."
         requires: {item: long-candle}
-        effects: [{lose: orange}]
+        effects: [{lose: orange}, {note: MIDWIFE}]
         to: 147
       - text: "Hold the star over them, for as long as your arms will last."
         requires: [{item: star}, {no_item: long-candle}]
-        effects: [{lose: orange}]
+        effects: [{lose: orange}, {note: MIDWIFE}]
         roll: {skill: [STR, CON], success: 147, failure: 148}
       - text: "Hang the star on a beam, and take Staszek and the other useless people outside."
         requires: {item: star}
-        effects: [{lose: orange}]
+        effects: [{lose: orange}, {note: MIDWIFE}]
         to: 149
-      - text: "Leave them the star, borrow the shepherd's sledge, and fetch the village."
+      - text: "Leave them the star, borrow the shepherd's sledge, and fetch what's needed from the village."
         requires: {no_note: EVERYONE}
-        effects: [{lose: orange}]
+        effects: [{lose: orange}, {note: MIDWIFE}]
         to: 152
 
   147:
@@ -3158,7 +3178,7 @@ sections:
     extra:
       - requires: {note: EVERYONE}
         text: |
-          The whole village is out here too, with its lamps and its ladder. You've never heard it so quiet.
+          The others are out here too, with the lamps and the ladder. Even the Pyrkas are whispering.
       - requires: {note: SKIERS}
         text: |
           The three astronomers are measuring the bulb. "Forty watts," whispers Docent Paluch. "*Exactly* forty."
@@ -3250,6 +3270,7 @@ sections:
 
   152:
     title: Three Kilometres in Four Minutes
+    image: sledge
     effects:
       - note: EVERYONE
       - note: CRADLE
@@ -3264,27 +3285,23 @@ sections:
 
       They had.
 
-      It's an hour back up, with lamps, at the head of everybody. They've brought whatever he asked them for. Behind you somebody's carrying a soup pot, and somebody else a trombone.
+      There isn't room up there for all of them. You take the ones who were asked for something useful, and the man with the trombone, who won't be left. It's an hour back up, with a dozen lamps behind you, and somebody's soup pot.
     extra:
       - requires: {no_note: SOWA}
         text: |
           The last house was the first you came to. A window went up. "Is it the carolers?" called an old voice. "*Yes!*" you shouted, going by on one runner. "Bring your fiddle!"
       - requires: {note: KIN}
         text: |
-          "And leave a light on!" you'd shouted, at seven of the doors. "And the place laid! Don't ask!"
-      - requires: {no_note: MIDWIFE}
-        text: |
-          Wiktoria Mróz comes up at your elbow, in her boots. A first one always takes its time, she says, and walks faster.
+          "Keep a lamp lit in there, somebody!" you'd shouted, at seven of the gates. "And a place laid! Don't ask!"
       - text: |
           You get to the shed at five to twelve.
     choices:
       - text: "Go in, with everybody."
         requires: {note: SOWA}
-        effects: [{note: MIDWIFE}]
         to: 153
       - text: "Go in, with old Ignacy Sowa holding your arm."
         requires: {no_note: SOWA}
-        effects: [{note: SOWA}, {note: MIDWIFE}]
+        effects: [{note: SOWA}]
         to: 153
 
   153:
@@ -3297,7 +3314,7 @@ sections:
 
       Then there's a small, furious cry, and sixty sheep answer it all together.
 
-      "It's a girl," says your mother. "Three kilos ten. I'd know that weight anywhere."
+      "A girl," says Wiktoria Mróz. "Three kilos ten." She's never needed the scales. She hands her over the sheep to her father, who's forgotten how to use his arms.
     extra:
       - requires: {note: CRADLE}
         text: |
@@ -3397,10 +3414,10 @@ sections:
       - text: "Start the carol with Ignacy Sowa, and see if the last verse comes."
         requires: [{no_note: HUSHED}, {no_note: VERSE}, {note: SOWA}, {no_note: EVERYONE}]
         roll: {skill: Singing, success: 158, failure: 163, bonus: 1}
-      - text: "Start the carol, with the whole village."
+      - text: "Start the carol, with all of them."
         requires: [{no_note: SOWA}, {note: EVERYONE}]
         to: 159
-      - text: "Go out to Engineer Wilk, who's standing under his bulb with a spanner."
+      - text: "Go out to Engineer Wilk, who's standing under the junction with a spanner."
         requires: [{note: SWITCH}, {note: EVERYONE}]
         to: 160
       - text: "Find Mr Guzik, and tell him it's time for supper."
@@ -3440,10 +3457,10 @@ sections:
 
       *Who's that sitting in the chair? / You, my dear. We kept it there.*
 
-      They go down at one in the morning, a good deal faster than they came up. Every lamp's burning, just as they left it. And at seven tables somebody's already sitting at the empty place, in their socks, as if they'd never been away.
+      You go down at one in the morning, with the baby in the sleigh. Every window's lit. Nobody in Zimna Wola has been to bed. They've been keeping the soup hot, and at midnight seven people walked in that they weren't expecting.
     extra:
       - text: |
-          A soldier goes down under six small Gąsiors. A man off the dam lifts the Bear clean off the ground. "You *walked*?" say two old brothers to a lady from Gdynia. "You're thin," says an old lady at the militia post.
+          Wojtek Gąsior is under six small Gąsiors. A man off the dam lifts the Bear clean off the ground. "You *walked*?" say two old brothers to a lady in a good hat. "You're thin," says old Mrs Kulig, at the militia post.
       - requires: {note: COUNTED}
         text: |
           You write it in Grandfather's notebook. *1962. All.*
@@ -3489,9 +3506,9 @@ sections:
     title: All the Way Up, All the Way Down
     ending: joy
     text: |
-      You sing the first verse, and the second, which is about soup. Then somebody remembers that there *is* soup, and a whole village sings with its mouth full.
+      You sing the first verse, and the second, which is about soup. Then somebody remembers that there *is* soup, and a whole shedful of people sings with its mouth full.
 
-      They go down at one in the morning, with the baby in the sleigh and the star in front. Every lamp's burning, just as they left it. And at seven tables somebody's already sitting at the empty place, in their socks, as if they'd never been away. Zuzia Gąsior, who's six, looks hers over. "It's the same one," she says. "Only now he's Wojtek."
+      You go down at one in the morning, with the baby in the sleigh and the star in front. Every window's lit. They've been keeping the stoves in for you, and at midnight seven people walked in that nobody was expecting. Zuzia Gąsior, who's six, is looking hers over. "It's the same one," she says. "Only now he's Wojtek."
     extra:
       - requires: {note: SPOONS}
         text: |
@@ -3504,10 +3521,10 @@ sections:
           You'd tried the Sergeant's two lines on them. "And then what?" said everybody.
       - requires: {no_note: SOWA}
         text: |
-          On the way down, before any of the tables, there's the last house, with its lamp still lit. The whole line stops. This time you go up the swept path, and you knock. "You're late," says Ignacy Sowa, in his bow tie, and opens the door as wide as it'll go.
+          On the way down, before any of that, there's the last house, with its lamp still lit. The whole line stops. This time you go up the swept path, and you knock. "You're late," says Ignacy Sowa, in his bow tie, and opens the door as wide as it'll go.
       - requires: {note: SOWA}
         text: |
-          "It'll come," says Ignacy Sowa, about the last verse, with somebody's child asleep on each arm. "What's your hurry? We've got next year."
+          "It'll come," says Ignacy Sowa, about the last verse, with Jasiek asleep on his shoulder. "What's your hurry? We've got next year."
       - requires: {note: COUNTED}
         text: |
           You write it in Grandfather's notebook. *1962. All.*
@@ -3519,9 +3536,12 @@ sections:
 
   160:
     title: The Plan of the Right Village
+    image: lights
     ending: joy
     text: |
-      The Sergeant's holding the lantern for him. "It's the junction," says Wilk, up the pole. "They joined us up backwards. If I just move *this* to *here*..."
+      He has borrowed the forester's ladder. The Sergeant holds the lantern.
+
+      "Everything from town comes through this box," says Wilk, at the top of the pole. "One wire's for the village, and one's for our own lamp. Somebody's joined them up backwards, so the sheep have got a power station. If I just move *this* to *here*..."
 
       "It isn't supposed to be until the first of January," says the Sergeant.
 
@@ -3529,7 +3549,7 @@ sections:
 
       The bulb over your head goes out. For a moment there's nothing but stars.
 
-      Then, at the bottom of the valley, the bridge lights up. Then it's the co-op, and the smithy, and the school. It comes up the lane towards you, house by house, window by window, until the whole of Zimna Wola is lying in the snow like something spilled out of a jewel box. And at seven of the doors somebody runs out, to look up.
+      Then, at the bottom of the valley, the bridge lights up, and then the co-op, and the school. It comes up the lane towards you, house by house, window by window, until the whole of Zimna Wola is lying in the snow like something spilled out of a jewel box. And all the doors open, and very small people run out to look up.
     extra:
       - text: |
           One of them's by the engineers' wagon, jumping up and down. "That's *Krysia*," says Wilk, and comes down the pole a good deal faster than he went up.
@@ -3537,7 +3557,7 @@ sections:
         text: |
           "Put your pencil away, Kos," says Docent Paluch softly. "Just look."
       - text: |
-          In the dark behind you a match is struck, and somebody lights your candle again. "We'll still want that one," says your grandmother.
+          In the dark behind you a match is struck, and somebody lights your candle again. "We'll still want that one," says your grandmother, in Grandfather's boots.
 
   161:
     title: A Place for Mr Guzik
@@ -3559,6 +3579,7 @@ sections:
 
   162:
     title: The Edge of the Light
+    image: edge
     ending: wonder
     text: |
       He's standing just where the light stops, with his cap on and his collar up, looking down into the next valley. It's dark down there. There are a great many chimneys.
@@ -3590,7 +3611,7 @@ sections:
           Far behind you, up the hill, a fiddle is playing for somebody called Jadwiga, who's three hours old, and won't sleep without it.
       - requires: {note: EVERYONE}
         text: |
-          Your grandmother's gone ahead in the sleigh. She said she'd left something on the stove.
+          Your grandmother came up in Grandfather's boots. She's gone ahead in the sleigh, because she's left something on the stove.
       - requires: {note: GUZIK}
         text: |
           Mr Guzik comes behind you, saying that he couldn't possibly.

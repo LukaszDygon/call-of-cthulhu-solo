@@ -35,6 +35,14 @@ were settled in the `/new-story` interview. Leave them alone unless the author a
   like, then took the long way home by the stream and got in at midnight. Nobody meets them on the hill. Six stayed:
   Hania's parents, Basia, Staszek, Zenon Bąk and Mr Guzik. Hania's mother screens Basia with the sheep and keeps the
   other men in the shepherd's cubbyhole, which is why the pictures show only the parents.
+- **Who climbs the hill (author, after playing):** the gong, the horn or the sledge wakes the whole village, but only the
+  dozen or so who are needed go up: Antoni Gąsior, Mrs Kania, the Pyrkas with the sleigh, Sergeant Kulig, Engineer Wilk,
+  the forester with his ladder, the man with the trombone, Wiktoria Mróz and, uninvited, Grandmother. The rest keep the
+  stoves in, so somebody is up when the seven walk in at midnight.
+- **The current** comes from town, over the pass, to a junction on the pole at the sheepfold, and then down to the
+  village. The junction is joined up backwards. 71, 74 and 139 say so, so that 160 isn't a surprise.
+- **The midwife** is always there for the birth. If nobody fetched her, she walks up by herself (146). Hania's parents
+  look after Basia until then, but they don't deliver the baby.
 - **Ignacy Sowa and the baby:** he and Grandfather made the cradle in 1911 for a child of Ignacy's who never came. That's
   why he is the one who weeps. He never names the child: her parents choose his wife's name, and ask him for it.
 - **The six plates:** eating six suppers at the Gąsiors' is silly on purpose, and the author likes it. It stays Hania's
@@ -48,7 +56,7 @@ were settled in the `/new-story` interview. Leave them alone unless the author a
   words. Other real lines come from "Mości gospodarzu", "Północ już była", "Dobry wam dzień, gospodarzu" and "Za kolędę
   dziękujemy". The no-allusions rule holds for the story's own words. Two quoted words ("w niebie") come with the carol.
 
-Numbers on 2026-12-13, after the rework above: 167 sections, about 12,500 words of main text, an average of about 81 seen
+Numbers on 2026-12-13, after the rework above: 167 sections, about 12,750 words of main text, an average of about 83 seen
 words per screen, an average playthrough of about 30 sections, 104 decisions (0 cosmetic) and 18 endings. All `targets:`
 were met. Random runs end at the stove about 4% of the time, and go home early about 2%.
 

@@ -120,6 +120,9 @@ How to write stage 2 and 3 pictures:
 - Attach the approved hero to every other portrait for "the paint and the way of doing a face only", and list what not
   to take. A scene with tiny figures isn't enough to go by: it gave us an anime face.
 - A place or prop gets a plate: the whole thing, with nothing hidden.
+- **The paint leaks too.** One slick, outlined picture among the references turns the whole result plasticky, and so does a
+  prompt twice as long as the one that made the approved portrait. Attach only pictures that have the right paint, and cut
+  the scene down. A dark `closeup` of two or three faces beats a wide room full of people.
 - **References leak.** An attached person passes on face, hair and scarf. That's why assets work, and why a style
   reference must say what to leave out.
 - List everyone who is visible under `people`, even from behind. Hania grew a second plait in the one scene that didn't

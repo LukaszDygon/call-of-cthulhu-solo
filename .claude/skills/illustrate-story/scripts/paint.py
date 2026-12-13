@@ -83,8 +83,8 @@ def build(spec: dict, pid: str) -> str:
         out.append(f"GROUND: flat scrubbed {pic['ground']}.")
     for name, c in cast.items():
         line = f"{name.upper()} (age {c['age']}): build {c['build']}; face {c['face']}; hair {c['hair']}; wears {c['wears']}."
-        out.append(tidy(line + (f" Carries {c['prop']}." if c.get("prop") else "")))
-    if len(cast) > 1:
+        out.append(tidy(line + (f" Carries {c['prop']}." if c.get("prop") and not fmt.get("heads") else "")))
+    if len(cast) > 1 and not fmt.get("heads"):  # a close-up of faces has no use for props or heights
         order = sorted(cast, key=lambda n: -cast[n]["height"])
         top = cast[order[0]]["height"]
         shares = ", ".join(f"{n} {round(100 * cast[n]['height'] / top)}%" for n in order)
