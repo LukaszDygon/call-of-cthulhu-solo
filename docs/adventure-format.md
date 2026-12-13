@@ -16,6 +16,8 @@ Keep this document, the engine and `gamebook/simulate.py` in step: they describe
 | `on_death`, `on_madness` | Ending sections the engine jumps to when HP or Sanity reaches 0 |
 | `bouts` | Short lines picked at random for a bout of madness (losing 5+ Sanity at once) |
 | `fates` | Optional wording for each companion's fate at an ending, by status (below) |
+| `labels` | Optional wording for the sheet and its messages (below) |
+| `art`, `cover` | Optional pictures, and which one the cover shows (below) |
 | `skills` | Base chance for every skill the story rolls (untrained value) |
 | `investigators` | The playable characters (below) |
 | `companions` | Non-player party members with their own Sanity (below). Optional: leave it out for a solo story |
@@ -84,6 +86,37 @@ your story with a top-level `fates:` map, keyed by status:
 fates:
   lost: lost on the island
 ```
+
+### Labels
+
+A story whose tone doesn't suit *Hit points* and *Sanity* can rename them. Only the words change, not the rules.
+All four keys are optional:
+
+```yaml
+labels:
+  hp: Warmth                 # sheet, and "You lose 2 Warmth." in place of "You take 2 damage."
+  san: Cheer
+  investigator: Caroler      # sheet heading, cover and picker ("Meet your caroler" when there is only one)
+  farewell: Every other path is still out there in the snow.   # the closing line at an ending
+```
+
+### Pictures
+
+Optional. Files live beside the adventures, in `site/adventures/art/<id>/`, as WebP.
+
+```yaml
+art:
+  set-out: {file: art/empty-place/set-out.webp, alt: Five carolers climbing a snowy lane at night}
+  tekla: {file: art/empty-place/tekla.webp, name: Tekla, alt: A broad woman in a straw bear costume}
+cover: set-out            # shown on the cover screen
+```
+
+- `alt` is required: it's what a reader who can't see the picture gets. `name` is an optional caption.
+- An investigator can have `portrait: <id>`.
+- A section can have `image: <id>` (16:9, across the page, under the title) and `portraits: [<id>, ...]` (3:4, beside
+  the text). Give a place its picture, and a character their portrait, the first time the reader meets them.
+
+`gamebook check` reports missing files, missing `alt` text, unknown ids and pictures that are never shown.
 
 ## Sections
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from gamebook import adventure as A
-from gamebook.checks import check, errors
+from gamebook.checks import check, errors, missing_art
 from gamebook.simulate import simulate
 
 TINY = Path(__file__).parent / "fixtures" / "tiny.yaml"
@@ -110,6 +110,30 @@ def test_fates_must_name_companion_statuses(tiny):
     found = messages(tiny, "error")
     assert "top level: `fates` has unknown companion status 'eaten'" in found
     assert not any("fates.lost" in m for m in found)
+
+
+def test_labels_must_be_known_and_worded(tiny):
+    tiny["labels"] = {"hp": "Warmth", "san": " ", "mood": "Cheer"}
+    found = messages(tiny, "error")
+    assert "top level: `labels` has unknown key 'mood'" in found
+    assert "top level: `labels.san` must be some text" in found
+    assert not any("labels.hp" in m for m in found)
+
+
+def test_pictures_need_files_alt_text_and_a_place(tiny, tmp_path):
+    (tmp_path / "hall.webp").write_bytes(b"")
+    tiny["art"] = {
+        "hall": {"file": "hall.webp", "alt": "A dark hall"},
+        "ghost": {"file": "ghost.webp", "alt": "A ghost"},
+        "mute": {"file": "hall.webp"},
+    }
+    sec = next(iter(tiny["sections"].values()))
+    sec["image"], sec["portraits"] = "hall", ["ghost", "nobody"]
+    found = messages(tiny, "error")
+    assert "art: mute: needs `alt`" in found
+    assert any("no picture 'nobody'" in m for m in found)
+    assert "art: mute is never shown" in messages(tiny, "warning")
+    assert [f.message for f in missing_art(tiny, tmp_path)] == ["ghost: no file ghost.webp"]
 
 
 def test_a_solo_story_needs_no_companions(tiny):

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 
 from gamebook.adventure import (
     TRAINED,
@@ -26,6 +27,7 @@ from gamebook.adventure import (
 
 DIFFICULTIES = {"regular", "hard", "extreme"}
 STATUSES = {"with", "broken", "lost", "dead"}
+LABELS = {"hp", "san", "investigator", "farewell"}
 
 
 @dataclass(frozen=True)
@@ -41,9 +43,28 @@ class Finding:
 def check(adv: Adventure) -> list[Finding]:
     """All findings for one adventure, errors first."""
     found: list[Finding] = []
-    for rule in (_top_level, _links, _shape, _reachability, _state, _self_conditions, _rolls, _investigators):
+    for rule in (
+        _top_level,
+        _links,
+        _shape,
+        _reachability,
+        _state,
+        _self_conditions,
+        _rolls,
+        _investigators,
+        _art,
+    ):
         found.extend(rule(adv))
     return sorted(found, key=lambda f: f.level != "error")
+
+
+def missing_art(adv: Adventure, folder: Path) -> list[Finding]:
+    """Pictures the adventure lists that aren't on disk. `folder` is where the adventure file lives."""
+    return [
+        _err("art", f"{aid}: no file {art['file']}")
+        for aid, art in (adv.get("art") or {}).items()
+        if isinstance(art, dict) and art.get("file") and not (folder / art["file"]).is_file()
+    ]
 
 
 def errors(adv: Adventure) -> list[Finding]:
@@ -66,6 +87,36 @@ def _top_level(adv: Adventure) -> list[Finding]:
             found.append(_err("top level", f"`fates` has unknown companion status {status!r}"))
         elif not isinstance(label, str) or not label.strip():
             found.append(_err("top level", f"`fates.{status}` must be some text"))
+    for key, label in (adv.get("labels") or {}).items():
+        if key not in LABELS:
+            found.append(_err("top level", f"`labels` has unknown key {key!r}"))
+        elif not isinstance(label, str) or not label.strip():
+            found.append(_err("top level", f"`labels.{key}` must be some text"))
+    return found
+
+
+def _art(adv: Adventure) -> list[Finding]:
+    """Pictures: every one has a file and alt text, every reference exists, and none is left unused."""
+    art = adv.get("art") or {}
+    found = [
+        _err("art", f"{aid}: needs `{key}`")
+        for aid, a in art.items()
+        for key in ("file", "alt")
+        if not (isinstance(a, dict) and str(a.get(key) or "").strip())
+    ]
+    used: list[tuple[str, str]] = [("top level", adv["cover"])] if adv.get("cover") else []
+    for inv in adv.get("investigators") or []:
+        if inv.get("portrait"):
+            used.append((f"investigator {inv.get('id')}", inv["portrait"]))
+    for sid, sec in sections(adv).items():
+        if sec.get("image"):
+            used.append((f"section {sid}", sec["image"]))
+        if not isinstance(sec.get("portraits") or [], list):
+            found.append(_err(f"section {sid}", "`portraits` must be a list"))
+            continue
+        used.extend((f"section {sid}", aid) for aid in sec.get("portraits") or [])
+    found += [_err(where, f"no picture {aid!r} in `art`") for where, aid in used if aid not in art]
+    found += [_warn("art", f"{aid} is never shown") for aid in art if aid not in {a for _, a in used}]
     return found
 
 

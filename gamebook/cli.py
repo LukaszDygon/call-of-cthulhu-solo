@@ -11,7 +11,7 @@ import yaml
 
 from gamebook import adventure as A
 from gamebook.assemble import AssembleError, assemble, draft_parts
-from gamebook.checks import check
+from gamebook.checks import check, missing_art
 from gamebook.simulate import simulate, target_failures, word_profile
 from gamebook.variety import KINDS, analyse
 
@@ -39,7 +39,7 @@ def cmd_check(args: argparse.Namespace) -> int:
             print(f"{path}: cannot load: {exc}")
             failed = True
             continue
-        findings = check(adv)
+        findings = check(adv) + missing_art(adv, path.parent)
         errors = [f for f in findings if f.level == "error"]
         warnings = [f for f in findings if f.level == "warning"]
         print(f"{path}: {len(errors)} error(s), {len(warnings)} warning(s)")

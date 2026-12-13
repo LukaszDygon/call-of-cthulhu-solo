@@ -80,6 +80,17 @@ body.gb {
 .gb-howto h3 { font-size: 1.5rem; margin: 0 0 0.5rem; color: var(--gb-oxblood); }
 .gb-howto p { margin: 0 0 0.75rem; }
 
+/* ---------- pictures (optional: see `art:` in docs/adventure-format.md) ---------- */
+.gb-pic { margin: 0; }
+.gb-pic img { display: block; width: 100%; object-fit: cover; border: 3px solid var(--gb-ink); background: var(--gb-paper-3); }
+.gb-pic figcaption { font-family: var(--gb-type); font-size: 0.85rem; text-align: center; padding-top: 0.3rem; }
+.gb-pic-scene { margin-bottom: 1.25rem; }
+.gb-pic-scene img { aspect-ratio: 16 / 9; }
+.gb-pic-portrait img { aspect-ratio: 3 / 4; }
+.gb-portraits { float: right; width: clamp(110px, 26%, 190px); margin: 0.3rem 0 1rem 1.25rem; display: grid; gap: 0.75rem; }
+.gb-portraits-many { width: clamp(160px, 38%, 290px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gb-portraits ~ .gb-ledger, .gb-portraits ~ .gb-choices, .gb-portraits ~ .gb-roll, .gb-portraits ~ .gb-ending { clear: right; }
+
 /* ---------- investigator picker ---------- */
 .gb-pick-head { display: grid; gap: 0.5rem; margin-bottom: 1.25rem; justify-items: start; }
 .gb-pick-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0; }
@@ -310,6 +321,7 @@ html.gb-lock, html.gb-lock body { overflow: hidden; }
   .gb-btn-small { min-height: 2.75rem; }
   .gb-sec-num { min-width: 3.2rem; height: 3.2rem; font-size: 1.7rem; }
   .gb-prose { font-size: 1.02rem; }
+  .gb-portraits-many figcaption { font-size: 0.7rem; }
 }
 
 /* Phones in full screen: the story fills the screen, the sheet is a bar along the bottom that opens upward. */

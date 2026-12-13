@@ -18,6 +18,8 @@
   };
   // Companion fates shown at an ending; an adventure can reword them with a top-level `fates:` map.
   const FATES = { with: 'came through', broken: 'broken in mind', lost: 'lost', dead: 'dead' };
+  // Words on the sheet and in messages; an adventure can reword them with a top-level `labels:` map.
+  const LABELS = { hp: 'Hit points', san: 'Sanity', investigator: 'Investigator', farewell: 'Every other path is still out there in the fog.' };
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let catalogue = [];   // [{file, adventure, source}]
@@ -34,6 +36,19 @@
   const paragraphs = (text) => String(text ?? '').trim().split(/\n\s*\n/).filter(Boolean)
     .map((p) => `<p>${inline(p.replace(/\s*\n\s*/g, ' '))}</p>`).join('');
   const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+  const label = (key, a = adv) => a?.labels?.[key] ?? LABELS[key];
+  const shortLabel = (key, a = adv) => a?.labels?.[key] ?? { hp: 'HP', san: 'SAN' }[key]; // where space is tight
+  const investigatorWord = (a = adv) => label('investigator', a).toLowerCase();
+  const pickLabel = (a = adv) => `${a.investigators.length === 1 ? 'Meet' : 'Choose'} your ${investigatorWord(a)}`;
+
+  /** A picture from the adventure's optional `art:` map; files live beside the adventures. Empty when there is none. */
+  const picture = (id, cls, a = adv) => {
+    const art = a?.art?.[id];
+    if (!art) return '';
+    const caption = art.name ? `<figcaption>${esc(art.name)}</figcaption>` : '';
+    return `<figure class="gb-pic ${cls}"><img src="${esc(BASE + art.file)}" alt="${esc(art.alt)}" decoding="async">${caption}</figure>`;
+  };
 
   const store = {
     load() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch { return null; } },
@@ -142,7 +157,7 @@
         if (String(e.san).includes('/')) {
           const r = sanityLoss(e.san, state.san);
           state.san = clamp(state.san - r.loss, 0, max);
-          out.push(`Sanity roll (${e.san}): ${r.roll} against ${state.san + r.loss}, ${r.ok ? 'passed' : 'failed'}. ${r.loss ? `You lose ${r.loss} Sanity.` : 'Your mind holds.'}`);
+          out.push(`${label('san')} roll (${e.san}): ${r.roll} against ${state.san + r.loss}, ${r.ok ? 'passed' : 'failed'}. ${r.loss ? `You lose ${r.loss} ${label('san')}.` : adv.labels?.san ? 'You hold steady.' : 'Your mind holds.'}`);
           if (r.loss >= 5 && state.san > 0) {
             state.penalty = 1;
             const bout = adv.bouts?.length ? adv.bouts[rand(adv.bouts.length)] : 'The world tilts.';
@@ -151,13 +166,14 @@
         } else {
           const d = rollExpr(e.san);
           state.san = clamp(state.san + d, 0, max);
-          out.push(d >= 0 ? `You regain ${d} Sanity.` : `You lose ${-d} Sanity.`);
+          out.push(d >= 0 ? `You regain ${d} ${label('san')}.` : `You lose ${-d} ${label('san')}.`);
         }
       }
       if (e.hp !== undefined) {
         const d = rollExpr(e.hp);
         state.hp = clamp(state.hp + d, 0, investigator().hp);
-        out.push(d >= 0 ? `You recover ${d} hit point${d === 1 ? '' : 's'}.` : `You take ${-d} damage.`);
+        if (adv.labels?.hp) out.push(d >= 0 ? `You regain ${d} ${label('hp')}.` : `You lose ${-d} ${label('hp')}.`);
+        else out.push(d >= 0 ? `You recover ${d} hit point${d === 1 ? '' : 's'}.` : `You take ${-d} damage.`);
       }
       if (e.luck !== undefined) {
         const d = rollExpr(e.luck);
@@ -300,18 +316,19 @@
       const canContinue = saved && saved.adventure === entry.file && a.sections[saved.section];
       const card = el(`
         <article class="gb-card gb-cover">
+          ${picture(a.cover, 'gb-pic-scene', a)}
           <p class="gb-kicker">${esc(a.series ?? 'A solo adventure')}</p>
           <h2 class="gb-deco gb-cover-title" tabindex="-1">${esc(a.title)}</h2>
           <p class="gb-cover-sub">${esc(a.subtitle ?? '')}</p>
           <div class="gb-prose">${paragraphs(a.blurb)}</div>
           <ul class="gb-facts" role="list">
             <li><strong>${Object.keys(a.sections).length}</strong> sections</li>
-            <li><strong>${a.investigators.length}</strong> investigators</li>
+            <li><strong>${a.investigators.length}</strong> ${esc(investigatorWord(a))}${a.investigators.length === 1 ? '' : 's'}</li>
             <li><strong>${Object.values(a.sections).filter((s) => s.ending).length}</strong> endings</li>
           </ul>
           <div class="gb-actions">
             ${canContinue ? `<button type="button" class="gb-btn gb-btn-primary" data-act="continue">Continue at section ${esc(saved.section)}</button>` : ''}
-            <button type="button" class="gb-btn ${canContinue ? '' : 'gb-btn-primary'}" data-act="begin">${canContinue ? 'Start afresh' : 'Choose your investigator'}</button>
+            <button type="button" class="gb-btn ${canContinue ? '' : 'gb-btn-primary'}" data-act="begin">${canContinue ? 'Start afresh' : esc(pickLabel(a))}</button>
             <button type="button" class="gb-btn" data-act="source">Read the adventure file</button>
           </div>
         </article>`);
@@ -341,7 +358,7 @@
     const screen = el(`<div class="gb-pick">
       <div class="gb-pick-head">
         <button type="button" class="gb-btn gb-btn-small" data-act="back">Back</button>
-        <h2 class="gb-deco" tabindex="-1">Choose your investigator</h2>
+        <h2 class="gb-deco" tabindex="-1">${esc(pickLabel())}</h2>
         <p>${esc(adv.investigator_intro ?? '')}</p>
       </div>
       <div class="gb-pick-grid"></div>
@@ -352,11 +369,12 @@
       const top = Object.entries(inv.skills || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const card = el(`
         <article class="gb-card gb-inv">
+          ${picture(inv.portrait, 'gb-pic-portrait')}
           <p class="gb-kicker">${esc(inv.occupation)}</p>
           <h3 class="gb-inv-name">${esc(inv.name)}<span>, ${esc(inv.age)}</span></h3>
           <p class="gb-inv-bio">${inline(inv.bio)}</p>
           <dl class="gb-inv-stats">
-            <div><dt>HP</dt><dd>${inv.hp}</dd></div><div><dt>SAN</dt><dd>${inv.san}</dd></div><div><dt>Luck</dt><dd>${inv.luck}</dd></div>
+            <div><dt>${esc(shortLabel('hp'))}</dt><dd>${inv.hp}</dd></div><div><dt>${esc(shortLabel('san'))}</dt><dd>${inv.san}</dd></div><div><dt>Luck</dt><dd>${inv.luck}</dd></div>
           </dl>
           <ul class="gb-inv-skills" role="list">${top.map(([k, v]) => `<li><span>${esc(k)}</span><b>${v}%</b></li>`).join('')}</ul>
           <p class="gb-inv-kit"><strong>Kit:</strong> ${(inv.kit || []).map((i) => esc(itemName(i))).join(', ') || 'the clothes on their back'}</p>
@@ -385,7 +403,7 @@
         </div>
         <article class="gb-page" aria-labelledby="gb-sec-heading"></article>
       </div>
-      <aside class="gb-sheet" aria-label="Investigator sheet"></aside>
+      <aside class="gb-sheet" aria-label="${esc(label('investigator'))} sheet"></aside>
     </div>`);
     layout.querySelector('[data-act="immersive"]').addEventListener('click', () => setImmersive(!immersive));
     layout.querySelector('[data-act="source"]').addEventListener('click', openSource);
@@ -458,7 +476,9 @@
           <h2 id="gb-sec-heading" class="gb-deco gb-sec-title" tabindex="-1">${esc(sec.title ?? `Section ${state.section}`)}</h2>
         </div>
       </header>
+      ${picture(sec.image, 'gb-pic-scene')}
       ${ledger(state.entry, 'What just happened')}
+      ${sec.portraits ? `<div class="gb-portraits${sec.portraits.length > 1 ? ' gb-portraits-many' : ''}">${sec.portraits.map((id) => picture(id, 'gb-pic-portrait')).join('')}</div>` : ''}
       <div class="gb-prose">${extras(true)}${paragraphs(sec.text)}${extras(false)}</div>
       ${ledger(state.after ?? [], 'What it costs you', 'gb-ledger-after')}`;
     if (sec.ending) page.append(renderEnding(sec));
@@ -547,7 +567,7 @@
     const box = el(`<div class="gb-ending">
       <p class="gb-ending-stamp">The End</p>
       ${fates ? `<ul class="gb-fates" role="list">${fates}</ul>` : ''}
-      <p class="gb-ending-count">You read ${state.log.length} of ${Object.keys(adv.sections).length} sections. Every other path is still out there in the fog.</p>
+      <p class="gb-ending-count">You read ${state.log.length} of ${Object.keys(adv.sections).length} sections. ${esc(label('farewell'))}</p>
       <div class="gb-actions">
         <button type="button" class="gb-btn gb-btn-primary" data-act="again">Play again</button>
         <button type="button" class="gb-btn" data-act="title">Back to the cover</button>
@@ -583,13 +603,13 @@
     sheet.innerHTML = `
       <details class="gb-sheet-inner"${sheetOpen ? ' open' : ''}>
         <summary>
-          <span class="gb-kicker">Investigator</span> <span class="gb-sheet-name">${esc(inv.name)}</span> <span class="gb-sheet-occ">${esc(inv.occupation)}</span>
-          <span class="gb-sheet-quick">HP ${state.hp}/${inv.hp} · SAN ${state.san}/${inv.san} · Luck ${state.luck}</span>
+          <span class="gb-kicker">${esc(label('investigator'))}</span> <span class="gb-sheet-name">${esc(inv.name)}</span> <span class="gb-sheet-occ">${esc(inv.occupation)}</span>
+          <span class="gb-sheet-quick">${esc(shortLabel('hp'))} ${state.hp}/${inv.hp} · ${esc(shortLabel('san'))} ${state.san}/${inv.san} · Luck ${state.luck}</span>
         </summary>
         <div class="gb-sheet-body">
           <div class="gb-sheet-a">
-            ${block('gb-block-vitals', '', `${bar('Hit points', state.hp, inv.hp, 'gb-bar-hp')}
-              ${bar('Sanity', state.san, inv.san, 'gb-bar-san')}
+            ${block('gb-block-vitals', '', `${bar(esc(label('hp')), state.hp, inv.hp, 'gb-bar-hp')}
+              ${bar(esc(label('san')), state.san, inv.san, 'gb-bar-san')}
               ${bar('Luck', state.luck, 99, 'gb-bar-luck')}
               ${state.penalty ? '<p class="gb-warn">Shaken: your next roll takes a penalty die.</p>' : ''}`)}
             ${block('gb-block-chars', 'Characteristics', `<dl class="gb-chars">${CHARACTERISTICS.map((c) => `<div><dt>${c}</dt><dd>${inv.characteristics[c]}</dd></div>`).join('')}</dl>`)}
