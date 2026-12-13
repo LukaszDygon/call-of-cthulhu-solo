@@ -3,6 +3,34 @@
 Decisions about published stories that the checks or `docs/story-craft.md` would otherwise flag. Read the entry for
 a story before you "fix" one of these during `/verify-story` or a rework. Newest entries first.
 
+## The Empty Place (`site/adventures/empty-place.yaml`)
+
+**2026-12-13: a comfort story for Christmas Eve, written to the author's brief.** These departures from story-craft
+were settled in the `/new-story` interview. Leave them alone unless the author asks again.
+
+- **Pure comfort (story-craft §7):** there is no villain, no horror and no death. The obstacles are weather, pride and
+  closed doors. `on_death` and `on_madness` are soft endings: tucked up by a stove, and sung to at your own door.
+- **One fixed hero (§3), no companions:** Hania Wrona is the only investigator. The troupe (Tekla, Jasiek, Kuba, Pan
+  Leon) are story characters and are always with her. Ignacy Sowa and Wiktoria Mróz are journal words (SOWA, MIDWIFE).
+- **Warmth and Cheer:** the author approved the `labels:` setting for this story. Both scores are small (11 and 8), and
+  losses are flat numbers, never Sanity rolls.
+- **Parallels, never allusions:** the story mirrors a birth on a cold night, a light to follow, animals, strangers
+  needing a place, and three gift-bearing visitors. The author asked for no reference to the Bible or Christianity. Keep
+  out church, prayer, angels, devils, the wafer, "inn", "manger", "miracle" and names that point at the nativity.
+  The child is a girl, the star is a forty-watt bulb, and the three visitors are astronomers. Ordinary Polish names with
+  distant biblical roots (Hania, Kuba, Maciej) were kept as a drafting choice, which the author hasn't ruled on.
+- **The Guest is never explained.** The pattern is solved: in a year when every door would open to a stranger, somebody
+  knocks at all of them at once. Until tonight there was always one that stayed shut, so he had never come. Who he is
+  stays open. `ending-glimpse` ("The Edge of the Light") is wordless on purpose.
+- **Pictures:** 27, in gouache. The art spec is `docs/art/empty-place.yaml`. The author wants 1960s mountain homes (brick,
+  good timber, stone), never shacks, with spruce branches, ribbons and straw stars, and no decorated Christmas trees.
+  The guest's face is never shown. The midnight scene never shows the baby, a cradle or a feed box: the text varies there
+  by path, and the picture would be a nativity.
+
+Numbers on 2026-12-13, after a two-pass continuity audit: 165 sections, about 12,000 words of main text, an average of
+about 83 seen words per screen (longest 175), an average playthrough of about 25 sections, 102 decisions (0 cosmetic) and
+18 endings. All `targets:` were met. Random runs end at the stove about 3% of the time, and go home early well under 1%.
+
 ## A Very American Dream (`site/adventures/american-dream.yaml`)
 
 **2026-10-28, after the first playtest: no more than five choices on a screen, and every beat is followed

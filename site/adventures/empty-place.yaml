@@ -1,0 +1,3723 @@
+# The Empty Place: a solo gamebook for the engine in site/app.js. Full format: docs/adventure-format.md.
+#
+# A comfort story for Christmas Eve: one fixed hero, no companions with Sanity, and nobody dies.
+#   labels        the sheet says Warmth and Cheer instead of Hit points and Sanity. They start at 11 and 8, so the losses
+#                 are small and always straight changes ("-1"), never Sanity rolls.
+#   the clock     the evening has three visits. SEVEN and EIGHT are journal words set by the two lane sections. Every
+#                 house has three copies of its exit, gated on them, so a house can be visited at any hour.
+#   EVERYONE      set when the whole village turns out, along with CRADLE, BLANKETS, SLEIGH, MIDWIFE and LIGHT, because
+#                 the village brings all of that with it.
+#   the Guest     every house saw somebody different. Nobody ever finds out who it was. Keep it that way.
+id: empty-place
+title: The Empty Place
+series: A Christmas Eve caroling round, 1962
+subtitle: Five carolers, forty-two houses, and a guest who came to supper at every one of them.
+blurb: |
+  Christmas Eve, 1962, in Zimna Wola, a small village in the Beskid hills of Poland. It has snowed for two days. At every table there's one place too many, laid for a guest who might come. Nobody ever has.
+
+  Tonight somebody did. He came when the first star was out, and he was lovely, and he asked for one small odd thing. Every house will tell you so. It takes a band of carolers, going door to door with a paper star, to notice that he was in all of them at once.
+investigator_intro: There's only one of you for this. The star is heavy, the night is cold, and everybody is going to try to feed you.
+# Shape this story is held to by `gamebook stats` and the test suite.
+targets:
+  sections: [150, 175]
+  path_mean: [20, 30]
+  endings_reached: 15
+  cosmetic_choices: 0.1
+start: 1
+on_death: 164
+on_madness: 165
+
+art:
+  set-out: {file: art/empty-place/set-out.webp, alt: "Five carolers climb a snowy village lane at night, behind a lit paper star on a pole"}
+  hania: {file: art/empty-place/hania.webp, alt: "A young woman in a post office coat and a red scarf, pulling on a mitten, with a paper star over her shoulder"}
+  first-star: {file: art/empty-place/first-star.webp, alt: "A young woman at a kitchen window, looking out at a snowy village and one small star"}
+  grandmother: {file: art/empty-place/grandmother.webp, name: "Grandmother", alt: "A tiny old woman in a flowered red headscarf, tying a cloth tightly round a cake"}
+  guest: {file: art/empty-place/guest.webp, name: "The guest", alt: "A man in a big coat, seen from behind, knocking the snow off his cap at a door"}
+  tekla: {file: art/empty-place/tekla.webp, name: "Tekla, the Bear", alt: "A broad, dark-haired woman in a suit of plaited straw, holding out a hand to warm it"}
+  jasiek: {file: art/empty-place/jasiek.webp, name: "Jasiek, the Goat", alt: "A boy in a sheepskin and a cap with two paper horns, listening to a cowbell"}
+  kuba: {file: art/empty-place/kuba.webp, name: "Kuba, the turoń", alt: "A round old man with a white moustache, feeding a bread roll to a carved wooden beast"}
+  leon: {file: art/empty-place/leon.webp, name: "Pan Leon", alt: "A tall, thin man with an accordion on his chest, writing in a tiny notebook"}
+  gasiors: {file: art/empty-place/gasiors.webp, name: "The Gąsiors", alt: "A woman adds a dumpling to a full plate, while her husband squints at a wooden cradle"}
+  kania: {file: art/empty-place/kania.webp, name: "Lucyna Kania", alt: "A woman in a good green dress, holding an orange in tissue paper"}
+  pyrkas: {file: art/empty-place/pyrkas.webp, name: "Franek and Stach Pyrka", alt: "Two nearly identical old brothers with their arms folded, shoulder to shoulder"}
+  wiktoria: {file: art/empty-place/wiktoria.webp, name: "Wiktoria Mróz", alt: "An old woman in a coat and hat, upright in an armchair, with a black bag on her knees"}
+  kulig: {file: art/empty-place/kulig.webp, name: "Sergeant Kulig", alt: "A young-faced man with a thin moustache, cutting a dark cake with a ruler"}
+  wilk: {file: art/empty-place/wilk.webp, name: "Engineer Wilk", alt: "An unshaven young man, looking into an unlit light bulb"}
+  sowa: {file: art/empty-place/sowa.webp, name: "Ignacy Sowa", alt: "A neat old man in a bow tie, tuning a fiddle with his eyes shut"}
+  galka: {file: art/empty-place/galka.webp, name: "Maciej Gałka and Burek", alt: "An old shepherd with his hand on the head of an enormous white dog"}
+  guzik: {file: art/empty-place/guzik.webp, name: "Mr Guzik", alt: "A small man in a thin coat, turning his hat round by the brim"}
+  lane-seven: {file: art/empty-place/lane-seven.webp, alt: "The five carolers walk past a garden fence at night, with a child watching from a lit window"}
+  well: {file: art/empty-place/well.webp, alt: "The carolers huddle round a small notebook under the roof of the village well, lit by the star"}
+  sowa-house: {file: art/empty-place/sowa-house.webp, alt: "Hania stands with the star at the gate of the last house before the forest, with the others behind her"}
+  crowd: {file: art/empty-place/crowd.webp, alt: "Villagers in a snowy lane, carrying a ladder, a pot, blankets and lanterns, look up at something"}
+  forest: {file: art/empty-place/forest.webp, alt: "A few small figures with an unlit star climb through a huge dark forest, towards one far light"}
+  procession: {file: art/empty-place/procession.webp, alt: "A long line of tiny lamps winds up a dark mountainside above the village"}
+  fold: {file: art/empty-place/fold.webp, alt: "An old shed on a snowy hilltop, beside a new wooden pole with one light bulb"}
+  furnace: {file: art/empty-place/furnace.webp, alt: "Among the sheep in a lantern-lit shed, a mother does up the top button of her daughter's coat"}
+  midnight: {file: art/empty-place/midnight.webp, alt: "Three people bend their heads together under the star, seen across the backs of many sheep"}
+cover: set-out
+
+labels:
+  hp: Warmth
+  san: Cheer
+  investigator: Caroler
+  farewell: Every other door is still out there in the snow, with a light on.
+
+# Base chances for anyone without training (Call of Cthulhu 7th edition style).
+skills:
+  Singing: 15
+  Charm: 15
+  Persuade: 10
+  Psychology: 10
+  Listen: 20
+  Spot Hidden: 25
+  Navigate: 10
+  Drive Sleigh: 10
+
+investigators:
+  - id: hania
+    occupation: Post Girl and Star-Bearer
+    name: Hania Wrona
+    age: 19
+    bio: She delivers the post to all forty-two houses of Zimna Wola, so she knows every gate, every dog and most of the handwriting. Tonight she carries the carolers' star for the first time. It was her grandfather's for fifty years.
+    characteristics: {STR: 50, CON: 65, SIZ: 50, DEX: 60, APP: 55, INT: 65, POW: 65, EDU: 55}
+    hp: 11
+    san: 8
+    luck: 60
+    portrait: hania
+    skills:
+      Singing: 60
+      Navigate: 60
+      Listen: 55
+      Charm: 55
+      Psychology: 50
+      Spot Hidden: 50
+      Persuade: 45
+      Drive Sleigh: 40
+    kit: [star]
+
+items:
+  star:
+    name: The paper star
+    text: Eight points of red and gold paper on a lath frame, with a candle inside and a crank to turn it. Grandfather made it. It sticks at the quarter turn.
+  long-candle:
+    name: The long candle
+    text: Beeswax, as long as your forearm. Grandmother was saving it.
+  notebook:
+    name: Grandfather's notebook
+    text: It was rolled up inside the star's pole. One line for every Christmas Eve, in pencil.
+  poppy-cake:
+    name: Poppy-seed cake
+    text: Grandmother's, wrapped in a cloth. It could stop a train.
+  sausage:
+    name: A smoked sausage
+    text: The Goat earned it by dying.
+  orange:
+    name: An orange
+    text: In tissue paper. There's one in the village, and this is it.
+  letter:
+    name: Mrs Kania's letter
+    text: Addressed to Zenon Bąk, driver, the bus. Two lines long, after four drafts. It has a stamp on it.
+  bootees:
+    name: Yellow bootees
+    text: Wiktoria Mróz knits one pair for every baby. There's no baby for this pair.
+  lantern:
+    name: The Sergeant's lantern
+    text: State property, with a coil of rope. He would like it back. It helps you to find your way.
+    bonus: [Navigate]
+  buttons:
+    name: A case of buttons
+    text: A salesman's sample case. The label says GUZIK, ŁÓDŹ.
+
+journal:
+  SMOOTH: The guest came to your door across two days of snow, and left no footprints in it.
+  TRACKS: The same pair of boots went from your gate to every house in the village.
+  TUNING: Somebody is tuning a fiddle at old Ignacy Sowa's, the last house in the village.
+  WAITING: Ignacy Sowa asked through the door if it was the carolers. You said "not yet".
+  TOLD: You told the troupe about your guest. Each of them had one too.
+  FACES: The Guest looks like whoever you are missing.
+  SHAVINGS: You called at the Gąsiors', the carpenter's. Their guest was like their eldest, Wojtek, who is away in the army. He wanted the cradle mended.
+  BUCKETS: You called at the co-op. Mrs Kania's guest had the bus driver's ears. He wanted her to keep forty blankets.
+  WALL: You called at the Pyrkas'. The brothers' guest was like their sister Rozalia. He wanted the horse in harness and the sleigh greased.
+  BOOTS: You called on Wiktoria Mróz, the old midwife. Her guest asked her to keep her boots on.
+  LOG: You called at the militia post. Sergeant Kulig's guest was like his mother. 16:04, says the log.
+  SWITCH: You called at the engineers' wagon. Engineer Wilk's guest was like his fiancée. He wanted the electricity tried tonight.
+  CRADLE: The Gąsiors' cradle is mended, and it's coming with you.
+  BLANKETS: You have as many new wool blankets as anyone could want.
+  SLEIGH: The Pyrkas' horse and the Pyrkas' sleigh are on speaking terms.
+  FRIENDS: Ignacy Sowa was the troupe's fiddler for forty years, and your grandfather's best friend.
+  HUSHED: The last verse begins, "Now the snow has hushed the lane, now the star comes round again."
+  BUS: The last bus never came over the pass.
+  LIGHT: There's one small light high on the hill, where there's never been a light before.
+  SKIERS: Three astronomers on skis are on their way to look at the light on the hill.
+  SEVEN: It has gone seven o'clock.
+  EIGHT: It has gone eight o'clock.
+  COUNTED: You read Grandfather's notebook. He was counting the doors that would open to a stranger.
+  LIST: The Guest was at every table at the same minute.
+  BABY: Put all the odd jobs together, and somebody is having a baby tonight.
+  MIDWIFE: Wiktoria Mróz has come out, in her boots, with her bag.
+  SOWA: Ignacy Sowa opened his door. It makes forty-two.
+  VERSE: You know the last verse of the carol.
+  SPOONS: Mr Dudek of the hill hostel is coming with you. So are two hundred spoons.
+  RODE: The Pyrka brothers drove you up the road in their sleigh.
+  KULIG: Sergeant Kulig is inspecting the road. He's inspecting it on foot, beside you.
+  LUGGAGE: There's a suitcase on the bus with your mother's knot in the string.
+  EVERYONE: The whole village is out of doors, and climbing.
+  GLIMPSE: There's a cap on a nail at the far end of the sheepfold, and nobody under it.
+  KIN: Everybody he looked like was on the bus.
+  FOURTEEN: The shepherd let in fourteen people. There are thirteen.
+  OUTSIDE: You're out under the light bulb, with the other useless people.
+  ZENON: You delivered the letter.
+  HATS: You've met Mr Guzik, the small man with the hat. He's in buttons.
+  GUZIK: Mr Guzik, who sells buttons, has nobody expecting him. You told him that he does now.
+  JADWIGA: The baby is called Jadwiga.
+
+sections:
+  # ---------------------------------------------------------------------------------------------------------------
+  # ACT ONE: THE FIRST STAR. Zimna Wola, Monday 24 December 1962, from four o'clock
+  # ---------------------------------------------------------------------------------------------------------------
+
+  1:
+    title: The First Star
+    image: first-star
+    text: |
+      In Zimna Wola nobody eats on Christmas Eve until the first star is out. The name means Cold Will, which is unfair to the people and accurate about the mornings.
+
+      So at four o'clock you're standing at your grandmother's kitchen window with your nose on the glass. It has snowed for two days, and it has only just stopped. The cloud slides off the ridge like a cloth off a table. There it is: one star, small, and very sure of itself.
+
+      "Star!" you say.
+
+      The table is laid for three, and there are two of you. The third place is for a guest who might come. In nineteen years, nobody ever has.
+
+      Somebody knocks.
+    choices:
+      - text: "Open the door."
+        to: 3
+      - text: "Look out of the window first."
+        to: 2
+
+  2:
+    title: The Step
+    effects:
+      - note: SMOOTH
+    text: |
+      You squash your cheek against the glass. There's somebody on the step in a big coat and a cap, stamping the snow off their boots. It's a very polite sort of stamping.
+
+      Behind them lies the yard, with two days' snow on it, as smooth as a sheet. There isn't one footprint between the gate and the door.
+
+      "Is the window going to let them in?" says Grandmother.
+    choices:
+      - text: "Open the door."
+        to: 3
+
+  3:
+    title: The Guest
+    portraits: [grandmother, guest]
+    text: |
+      "There's a place," says Grandmother, before the stranger can open his mouth. "Sit."
+
+      He hangs his cap on the third nail. That was Grandfather's nail, until March. Nobody told him. Then he sits down at the empty place and blows on his beetroot soup.
+
+      You know that face. You'd know it anywhere. You just can't think where from.
+    choices:
+      - text: "Ask him his name."
+        to: 4
+      - text: "Ask him nothing, and fill his bowl again."
+        to: 5
+      - text: "Study his face until you place it."
+        roll: {skill: Psychology, success: 6, failure: 7}
+
+  4:
+    title: What You Don't Ask
+    effects:
+      - gain: notebook
+    text: |
+      Grandmother kicks you under the table. You don't ask a guest that.
+
+      "I'm only passing," he says, not at all offended. "You'll be the new star-bearer. Does it still stick at the quarter turn? Somebody should look inside."
+
+      The star is in the corner, eight paper points on a pole, waiting for tonight. You unscrew the hub. There's a notebook rolled up in the hollow of the pole. It's in Grandfather's hand: a column of years, all in pencil. It'll have to wait. The soup's getting cold.
+    choices:
+      - text: "Put it in your pocket, and eat."
+        to: 8
+
+  5:
+    title: Second Bowl
+    effects:
+      - gain: long-candle
+    text: |
+      He eats two bowls with great attention. Grandmother watches each spoonful go in. She has had nobody new to feed since March.
+
+      He nods at the corner, where Grandfather's paper star is waiting for tonight. "That's a short candle you've got in there," he says. "I'd take the long one."
+
+      There is a long one. It's beeswax, and it lives at the back of the drawer, and she's been saving it for years without saying what for. She gets up and fetches it.
+    choices:
+      - text: "Say thank you, and eat."
+        to: 8
+
+  6:
+    title: The Way He Blows on Soup
+    effects:
+      - note: FACES
+    text: |
+      He has your father's shoulders. He has your mother's way of blowing on a spoon, as if it were a candle she'd rather not put out.
+
+      He isn't either of them. He's nothing like them, when you look straight at him. It's only that for as long as he's sitting there, you don't miss them so much.
+
+      He catches you at it, and passes the bread.
+    choices:
+      - text: "Take the bread, and eat."
+        to: 8
+
+  7:
+    title: Soup
+    effects:
+      - luck: 5
+    text: |
+      You stare until the soup runs off your spoon and into your lap.
+
+      The stranger passes you a napkin. "It'll come to you," he says kindly. "Good luck with the star."
+    choices:
+      - text: "Mop up, and eat."
+        to: 8
+
+  8:
+    title: One Empty Bowl
+    text: |
+      He thanks Grandmother, takes down his cap, and goes. The two of you look at the empty bowl.
+
+      "Well," says Grandmother. "Your grandfather's looking well."
+
+      "He was nothing like Grandfather! He was like Papa. And a bit like Mama." They're both at the steelworks in Nowa Huta until New Year. The furnace doesn't stop for Christmas.
+
+      "He had a beard," says Grandmother.
+
+      "He did *not* have a beard."
+
+      It's nearly five. You're due at the smithy at half past. Tonight, for the first time, the carolers' star is yours to carry. It was Grandfather's for fifty years.
+    choices:
+      - text: "Run out after the stranger."
+        to: 9
+      - text: "Take the star down to the smithy."
+        to: 14
+      - text: "Say you can't leave her on her own tonight."
+        to: 12
+
+  9:
+    title: The Same Boots
+    effects:
+      - note: TRACKS
+      - hp: "-1"
+    text: |
+      The lane is empty in both directions. But the snow's been busy.
+
+      The prints begin at your gate. They go up the lane, and down the lane, and across it. They turn in at every gate you can see. They're all from the same pair of boots, and they're all just as fresh.
+
+      One line goes on uphill by itself, to the last house in the village, where nobody ever calls.
+    choices:
+      - text: "Follow that one."
+        to: 10
+      - text: "Fetch the star, and go down to the smithy."
+        to: 14
+
+  10:
+    title: The Last House
+    effects:
+      - note: TUNING
+    text: |
+      The last house belongs to old Ignacy Sowa. You bring him his pension, and he takes it through a gap the width of an envelope. The carolers never call on him. Everybody knows he doesn't like it.
+
+      The prints go straight up to his door. Behind it, somebody is tuning a fiddle. The fiddle is very out of practice. The somebody is being patient with it.
+    choices:
+      - text: "Knock."
+        to: 11
+      - text: "Leave him be. Fetch the star, and run down to the smithy."
+        to: 14
+
+  11:
+    title: Not Yet
+    effects:
+      - note: WAITING
+    text: |
+      The fiddle stops. There's a long silence, with somebody standing in it.
+
+      "Is it the carolers?" says a voice, very close to the wood.
+
+      It's five o'clock. You haven't even got the star with you. "Not yet," you say.
+
+      "Ah," says the voice. And then, after some thought, "*Not yet* is good."
+
+      The fiddle starts again.
+    choices:
+      - text: "Fetch the star, and run all the way down to the smithy."
+        to: 14
+
+  12:
+    title: Grandmother's Opinion
+    text: |
+      Grandmother looks at you as if you'd offered to stay in and hold up the roof.
+
+      "I've just had supper with your grandfather," she says. "I'm in very good spirits, and I'd like the kitchen to myself. Go and sing."
+
+      She's already wrapping a poppy-seed cake in a cloth.
+    choices:
+      - text: "Take the cake and the star, and go."
+        effects: [{gain: poppy-cake}]
+        to: 14
+      - text: "Stay anyway. They can manage without you for once."
+        to: 13
+
+  13:
+    title: Two at the Table
+    ending: home
+    text: |
+      You stay. You play cards for matches, and she cheats. The star stands in the corner with its face to the wall.
+
+      Towards midnight there are lamps on the hill, and a great deal of singing, a long way up. In the morning half the village comes through the kitchen to tell you about it, all at once. There was a bus. There was a baby. Your own mother and father are standing in the doorway with hay in their hair.
+
+      "It was dark in there," says Jasiek, who was the Goat. "We could have done with a star. We had to use a bicycle lamp."
+    extra:
+      - text: |
+          It was a lovely evening. It just wasn't the one that had come to fetch you.
+
+  14:
+    title: The Troupe
+    portraits: [tekla, jasiek, kuba, leon]
+    effects:
+      - hp: "+1"
+    text: |
+      At half past five the smithy is the warmest place in the village, and your troupe is getting dressed in it.
+
+      Tekla Byrska, the blacksmith, is the Bear, in a suit of plaited straw. She's standing well back from the forge. Her son Jasiek, who's ten, is the Goat. Old Kuba the baker is the *turoń*, a shaggy horned beast with wooden jaws that go *clack*. Pan Leon, the schoolmaster, has the accordion and the doubts.
+
+      You've got the star. They all look at it, and then at you, and nobody says anything about Grandfather. Kuba clacks, gently.
+    choices:
+      - text: "Tell them about the guest you had at supper."
+        to: 15
+      - text: "Ask to rehearse. It's the last verse that worries you."
+        to: 16
+
+  15:
+    title: Four Guests
+    effects:
+      - note: TOLD
+    text: |
+      Nobody laughs, which is worrying.
+
+      "We had one," says Tekla. "He did a thing with his hat that only my Marcin does." Her husband is off building a dam, and won't be home till spring.
+
+      "Mine," says Kuba, "was the image of a fellow called Emil, who's owed me four złoty since 1939."
+
+      Pan Leon clears his throat. "Mine laughed like my daughter. It's perfectly simple. One hungry man with an ordinary face, going door to door."
+
+      "When, though?" says Jasiek.
+
+      "When the star came out," say all four of you together. Then it goes rather quiet.
+    extra:
+      - requires: {note: SMOOTH}
+        text: |
+          "He didn't leave a mark in our yard," you say. Pan Leon says that snow is very misleading.
+    choices:
+      - text: "Light the star, and set out."
+        to: 17
+
+  16:
+    title: Two Verses Out of Three
+    effects:
+      - luck: 5
+    text: |
+      *Snow is deep and night is long. / Open, neighbour, here's a song.*
+
+      *Lay a bowl and leave a chair: / Someone's on the road out there.*
+
+      That's the first verse. Everyone knows the second, too, which is about soup. But nobody's sung the third since you were small. Grandfather would only hum it, and by now nobody can find the words.
+
+      "He said it would come when it was wanted," says Pan Leon, in the voice of a man who writes things down.
+    extra:
+      - requires: {item: notebook}
+        text: |
+          You try the notebook from the star. It's all years and numbers. There isn't a word of a song in it.
+    choices:
+      - text: "Light the star, and set out with two."
+        to: 17
+
+  17:
+    title: Setting Out
+    image: set-out
+    text: |
+      Other villages wait until the day after to go caroling. Zimna Wola has never managed to wait.
+
+      You light the candle and turn the crank, and eight paper points go round, red and gold, over the snow. Up the lane there are yellow windows all the way to the forest. They're oil lamps, every one. The electric poles arrived in October, and the electricity is still thinking about it.
+
+      "Where first?" says Tekla.
+
+      "Can I carry the star?" says Jasiek. He has asked eleven times.
+    choices:
+      - text: "The Gąsiors'. The carpenter has seven children, and they'll be watching for you."
+        to: 21
+      - text: "The co-op shop, down by the bridge."
+        to: 32
+      - text: "The Pyrka brothers, who live in one house and two halves."
+        to: 42
+      - text: "Let Jasiek carry the star. Just to the first gate."
+        to: 18
+
+  18:
+    title: The Goat and the Goat
+    text: |
+      He runs. Of course he runs.
+
+      He gets as far as the Gąsiors' fence, where he stops to show the star to the Gąsiors' goat, who's a real one.
+
+      "Look," says one goat to the other.
+
+      The real goat looks. It's red and gold, and it smells of flour paste. She leans over the fence with growing interest, and opens her mouth.
+    choices:
+      - text: "Dive for it."
+        roll: {skill: DEX, success: 19, failure: 20}
+      - text: "Shout, and trust to luck."
+        roll: {skill: Luck, success: 19, failure: 20}
+
+  19:
+    title: A Bite Out of It
+    effects:
+      - hp: "-1"
+    text: |
+      When everybody has been dug out of the drift, the star has seven points and a half. The goat is chewing the other half and giving nothing away.
+
+      "I think it looks more real," says Jasiek, handing it back with both hands.
+
+      Behind you a door flies open. The whole of the Gąsior family wants to know who's shouting at their goat.
+    choices:
+      - text: "Say it's the carolers."
+        to: 21
+
+  20:
+    title: The Goat Ate It
+    ending: scolded
+    text: |
+      She's very thorough. She leaves you the crank.
+
+      You do your best. But carolers without a star are only five people shouting in the dark, and by seven you're back at the smithy, eating toast. You hear all about it in the morning: the bus, the baby, the light on the hill, and how somebody up there had said more than once, "You'd think there'd be a star."
+
+      Grandfather carried it for fifty years. You gave it to a ten-year-old in front of a goat.
+    extra:
+      - text: |
+          In April the goat has a kid. It's black all over, except for its forehead, which has eight white points. You choose to think she's sorry.
+  # ---------------------------------------------------------------------------------------------------------------
+  # ACT TWO: THE ROUND. Three visits: six o'clock, seven (SEVEN) and eight (EIGHT)
+  # ---------------------------------------------------------------------------------------------------------------
+
+  # THE GĄSIORS, the carpenter's house ------------------------------------------------------------------------------
+
+  21:
+    title: The Gąsiors
+    portraits: [gasiors]
+    text: |
+      Eight faces look out at you, in order of size. Antoni Gąsior, the carpenter, has sawdust in his eyebrows. His wife, Hela, has a ladle. The six children have been told to let you sing *first*.
+
+      "Is the Goat going to die?" says Zuzia, who's the smallest, and six.
+
+      It's a fair question. The Goat's whole part is to drop dead and be brought back to life. It's very old, and nobody knows why it's funny.
+    choices:
+      - text: "Sing the carol."
+        roll: {skill: Singing, success: 22, failure: 23}
+      - text: "Let the Goat die."
+        to: 24
+
+  22:
+    title: The First Verse
+    effects:
+      - san: "+2"
+    text: |
+      You turn the star, and you sing. The accordion comes in underneath like somebody holding a door for you.
+
+      *Lay a bowl and leave a chair: / Someone's on the road out there.*
+
+      At that line Hela Gąsior wipes her eyes on the nearest child, and Antoni looks over his shoulder at the table.
+    choices:
+      - text: "Come in, and be fed."
+        to: 25
+
+  23:
+    title: The Beast Is Bitten
+    effects:
+      - san: "-2"
+    text: |
+      On the second line your voice goes off somewhere without you. Kuba covers for it by clacking his jaws at the children.
+
+      Zuzia walks up to the fearsome horned beast of the forest and bites it on the leg.
+
+      "That's *me*," says Kuba, from inside.
+
+      It gets the best applause of the night.
+    choices:
+      - text: "Come in, and be fed."
+        to: 25
+
+  24:
+    title: The Death of the Goat
+    effects:
+      - gain: sausage
+      - san: "+1"
+    text: |
+      Jasiek dies for four minutes. He dies against the doorpost, and down the steps, and once more in the flower bed. The small Gąsiors are beside themselves.
+
+      "What does he need, to live again?" says Tekla, who's his mother, and has bread to see to.
+
+      The Goat opens one eye. "Sausage," he says faintly.
+
+      He's brought back to life with a smoked one as long as his arm.
+    choices:
+      - text: "Come in, and be fed."
+        to: 25
+
+  25:
+    title: Between the Twins
+    effects:
+      - note: SHAVINGS
+      - hp: "+2"
+    text: |
+      The empty place at their table isn't empty. Somebody has scraped that bowl clean.
+
+      "We had a guest!" say six children.
+
+      "When the star came out," says Hela. "He sat down between the twins, and do you know, I almost called him Wojtek." Wojtek's their eldest. He's in the army, at the seaside, till Easter.
+
+      "He asked me to mend the cradle," says Antoni. "We don't need a cradle."
+
+      Hela looks at him.
+
+      "We *don't*," he says, less certainly.
+    extra:
+      - requires: {note: SEVEN}
+        text: |
+          "The star again," murmurs Pan Leon. He has begun to write things down.
+    choices:
+      - text: "Ask to see the cradle."
+        to: 26
+      - text: "Ask the children what he looked like."
+        to: 29
+      - text: "Let Hela fill your plate again."
+        to: 30
+
+  26:
+    title: The Cradle
+    effects:
+      - note: CRADLE
+    text: |
+      It's in the workshop, up to its rockers in shavings. The oak has gone dark and silky with fifty years of hands.
+
+      "Six of mine slept in that," says Antoni. "The seventh got a drawer. It's been broken since spring. I never had the heart." He touches it with one finger, and it rocks without a sound. "Take it, will you? I've got a feeling it isn't meant for here."
+
+      So the Bear puts the cradle on her back. It suits her.
+    choices:
+      - text: "Turn it over, and look for the maker's mark."
+        roll: {skill: Spot Hidden, success: 27, failure: 28}
+      - text: "Thank him, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Thank him, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Thank him, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  27:
+    title: The Maker's Mark
+    effects:
+      - note: FRIENDS
+    text: |
+      It's burnt into the underside. *J. WRONA & I. SOWA, 1911. FOR WHOEVER COMES.*
+
+      "Your grandfather and old Ignacy Sowa, from the last house," says Antoni. "Thick as thieves, they were. Star and fiddle. He went round with the carolers for forty years, did Sowa."
+
+      You've lived with your grandfather all your life, and you've never heard a word of it.
+
+      "What happened?"
+
+      Antoni shrugs. "One year he wasn't there. Nobody liked to ask."
+    choices:
+      - text: "Go back out into the snow, thinking."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Go back out into the snow, thinking."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Go back out into the snow, thinking."
+        requires: {note: EIGHT}
+        to: 84
+
+  28:
+    title: A Splinter
+    effects:
+      - san: "-2"
+    text: |
+      You find the maker's mark with your thumb, in the form of a splinter. There are two names down there, worn smooth. You can't make them out, and now your thumb hurts.
+
+      "Everybody does that once," says Antoni, with sympathy.
+    choices:
+      - text: "Go back out into the snow, with your thumb in your mouth."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Go back out into the snow, with your thumb in your mouth."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Go back out into the snow, with your thumb in your mouth."
+        requires: {note: EIGHT}
+        to: 84
+
+  29:
+    title: Six Witnesses
+    effects:
+      - note: FACES
+    text: |
+      "He had Wojtek's ears."
+
+      "He was *old*. He was like Granny."
+
+      "He was a sailor."
+
+      "He was a lady!"
+
+      It goes on for some time. Zuzia waits until the others have run out.
+
+      "He looks like who you want it to be," she says. "I wanted a dog." She thinks about it. "He had very nice eyes."
+
+      Pan Leon opens his mouth, and shuts it again.
+    choices:
+      - text: "Thank the witnesses, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Thank the witnesses, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Thank the witnesses, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  30:
+    title: The Fifth Plate
+    effects:
+      - hp: "+3"
+    text: |
+      It's Hela Gąsior's view that a caroler who can still bend hasn't eaten. There's carp, and cabbage with peas, and dumplings, and the noodles with poppy seed. Then there's all that again.
+
+      You've had five plates. The stove's warm, and the bench might have been made for you. He's a carpenter. Perhaps it was.
+
+      A sixth plate comes out of the steam, with Hela behind it.
+    choices:
+      - text: "Just this one."
+        to: 31
+      - text: "Say no, kindly, and get out while you still fit the door."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Say no, kindly, and get out while you still fit the door."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Say no, kindly, and get out while you still fit the door."
+        requires: {note: EIGHT}
+        to: 84
+
+  31:
+    title: The Sixth Plate
+    ending: scolded
+    text: |
+      You wake up on the bench, under a coat. It's morning, and there's a child asleep on each of your feet.
+
+      The troupe tried to lift you. Tekla, who can lift an anvil, said you were a different sort of weight. They turned the star in shifts. They tell you all about it: the bus in the snow, and the light on the hill, and a little girl born at midnight in a shed full of sheep. They're all very nice about it, which is the worst part.
+
+      Your mother and father walk in, with hay on their coats. "We'd have woken you," says your father. "But you looked so happy."
+    extra:
+      - text: |
+          There were five chances to stop. Every one of them was delicious.
+
+  # THE CO-OP ------------------------------------------------------------------------------------------------------
+
+  32:
+    title: The Co-op
+    text: |
+      There's a card in the window of the village co-op. NO SUGAR, it says. NO NAILS. NO POINT ASKING.
+
+      Behind the shop there's one lamp lit, in the room where the manageress lives by herself.
+
+      "She didn't open last year," says Tekla. "She said she was stocktaking."
+    choices:
+      - text: "Go round to the back door, and sing."
+        roll: {skill: Singing, success: 35, failure: 33}
+      - text: "Knock at the shop hatch, like customers."
+        to: 34
+
+  33:
+    title: The High Note
+    effects:
+      - san: "-2"
+    text: |
+      You reach for the high note. It isn't where you left it. Every cat behind the co-op joins in to help you look.
+
+      The back door flies open. "I'll let you in," says the manageress, "if you promise to stop."
+    choices:
+      - text: "Promise."
+        to: 35
+
+  34:
+    title: The Hatch
+    effects:
+      - gain: orange
+    text: |
+      The hatch goes up, out of pure habit. "Yes?" says the manageress.
+
+      None of you has thought this far. "Have you got an orange?" says Jasiek, who's heard of them.
+
+      There's a long pause. She unlocks a drawer. In it, in tissue paper, there's one orange.
+
+      "I was told to keep it for whoever asked," she says. Then she hears herself, and frowns. "I don't know why I did as I was told."
+
+      She looks at the cold beast, the cold bear and the cold goat. She goes to unbolt the door.
+    choices:
+      - text: "Go in."
+        to: 35
+
+  35:
+    title: Zenon's Ears
+    portraits: [kania]
+    effects:
+      - note: BUCKETS
+      - hp: "+1"
+    text: |
+      Lucyna Kania is forty-four, and she's wearing her good dress. Her table's laid for two. Both plates have been used.
+
+      "I had a guest," she says. "The star came out, and there was a knock. He had..." She stops. "He had Zenon's ears."
+
+      Zenon drives the bus.
+
+      "And he asked me not to send back the delivery," she goes on, rather fast. "So I haven't. And that's all there is to tell."
+    extra:
+      - requires: {note: SEVEN}
+        text: |
+          "When the star came out," says Pan Leon, writing. The pencil isn't quite steady.
+    choices:
+      - text: "Ask about the delivery."
+        to: 36
+      - text: "Ask about Zenon."
+        to: 39
+
+  36:
+    title: Forty Buckets
+    text: |
+      She ordered forty buckets. The depot sent forty blankets. They're stacked to the ceiling in the storeroom, good grey wool, smelling of mothballs and head office.
+
+      "I'd filled in the return form," says Mrs Kania. "And then he says, over the soup, I'd hang on to those a day or two, Lucyna. So now I've got forty blankets, in a village that needs buckets."
+
+      She looks at them, and at you. "It's a funny thing to ask for," she says.
+    choices:
+      - text: "Ask if you can borrow some, in case it's you they're for."
+        roll: {skill: [Persuade, Charm], success: 37, failure: 38}
+      - text: "Leave her to her blankets, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Leave her to her blankets, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Leave her to her blankets, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  37:
+    title: A Fatter Beast
+    effects:
+      - note: BLANKETS
+      - hp: "+1"
+    text: |
+      "I suppose somebody had better be," she says, and counts out ten against a signature.
+
+      There's only one place to carry ten blankets. By the time you're done, the fearsome horned beast of the forest is as fat as a mattress, and can't see its feet.
+
+      "I've never been so warm in my life," says Kuba.
+    choices:
+      - text: "Roll him out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Roll him out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Roll him out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  38:
+    title: Not Without a Reason
+    effects:
+      - san: "-2"
+    text: |
+      "They're not mine to lend," says Mrs Kania. "They're the state's. I'd need a form. I'd need a *reason*."
+
+      You haven't got one. You look at each other: a bear, a goat, a beast, a schoolmaster and a star.
+
+      "You find me a reason," she says, more gently, "and I'll bring them myself."
+    choices:
+      - text: "Promise to look, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Promise to look, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Promise to look, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  39:
+    title: Three Hundred and Twelve Returns
+    effects:
+      - note: BUS
+    text: |
+      She takes down a biscuit tin. It's full of bus tickets.
+
+      "Every Thursday, for six years," she says. "There and back. Three hundred and twelve."
+
+      "What's in town?" says Jasiek.
+
+      "Nothing. I say, *Return, please*. And he says, *Return*." She shuts the tin. "He always sounds the horn at the bridge, at twenty past four. He didn't tonight. It'll be the snow. They'll have kept the bus in town."
+
+      She listens, all the same. You get the feeling she's been listening for hours.
+    choices:
+      - text: "Tell her you're the post, and she should write to him."
+        roll: {skill: [Charm, Psychology], success: 40, failure: 41}
+      - text: "Say goodnight, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Say goodnight, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Say goodnight, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  40:
+    title: Two Lines
+    effects:
+      - gain: letter
+      - san: "+2"
+    text: |
+      It takes four drafts. When it's finished it's two lines long. She folds it, seals it, and turns it over twice. Then she licks a stamp and puts that on too.
+
+      "You don't need a stamp. I'm standing here."
+
+      "I want it done properly," says Mrs Kania. Her ears are bright red. "You'll do the star and the post both, tonight?"
+
+      "It's the same legs," you say.
+    choices:
+      - text: "Button it inside your coat, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Button it inside your coat, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Button it inside your coat, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  41:
+    title: Stocktaking
+    effects:
+      - san: "-2"
+    text: |
+      It was the wrong thing to say. Or it was the right thing, and you said it in front of a goat.
+
+      "I've got stocktaking to do," says Mrs Kania, and sees you very politely to the door.
+
+      Through the window you see her sit down and open the tin again.
+    choices:
+      - text: "Go on up the lane."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Go on up the lane."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Go on up the lane."
+        requires: {note: EIGHT}
+        to: 84
+
+  # THE PYRKAS ------------------------------------------------------------------------------------------------------
+
+  42:
+    title: One House, Two Halves
+    portraits: [pyrkas]
+    text: |
+      The Pyrka house has two front doors, two chimneys and two brothers. There's a plank wall down the middle of it. It goes through the kitchen, and it goes through the kitchen table.
+
+      Franek has the left half and Stach has the right. They haven't spoken since 1948.
+
+      "It's best to do them one at a time," says Tekla, "and say you did the other one worse."
+    choices:
+      - text: "Knock on the left. Franek."
+        to: 43
+      - text: "Knock on the right. Stach."
+        to: 44
+      - text: "Stand in the exact middle, and sing to both."
+        roll: {skill: Singing, success: 45, failure: 46}
+
+  43:
+    title: The Left Half
+    effects:
+      - note: WALL
+      - hp: "+1"
+    text: |
+      Franek Pyrka is sixty-eight. He gives you hot tea, standing up, with his hat on.
+
+      "Had a guest," he says. "First star. Image of our Rozalia." That's the sister. She went off to Gdynia, and she never came back. "Told me to put the harness on the horse, and leave it on. In this cold! I did it, mind."
+
+      He jerks a thumb at the planks. "*He* was talking to himself in there, the whole time. Gone funny, all on his own."
+    choices:
+      - text: "Go round and ask Stach who he was talking to."
+        to: 47
+      - text: "Ask him what the wall is for."
+        to: 48
+
+  44:
+    title: The Right Half
+    effects:
+      - note: WALL
+      - hp: "+1"
+    text: |
+      Stach Pyrka is sixty-six, and he has axle grease to the elbows. He gives you hot tea, and black fingerprints.
+
+      "Had a guest," he says. "First star. Image of our Rozalia." That's the sister. She went off to Gdynia, and she never came back. "Told me to grease the runners on the sleigh. At supper! I did it, mind."
+
+      He jerks an elbow at the planks. "*He* was talking to himself in there, the whole time. Gone funny, all on his own."
+    choices:
+      - text: "Go round and ask Franek who he was talking to."
+        to: 47
+      - text: "Ask him what the wall is for."
+        to: 48
+
+  45:
+    title: Harmony
+    effects:
+      - san: "+2"
+    text: |
+      You sing straight at the crack. Both doors open. Two old men step out, with their eyes to the front, and each of them takes the line he's sung since he was a boy. Franek goes low and Stach goes high. They fit like a hinge.
+
+      On the last note each of them notices who he's singing with. They go in again.
+
+      But neither of them shuts his door.
+    choices:
+      - text: "Try the left door, and then the right."
+        to: 47
+
+  46:
+    title: Other Door
+    effects:
+      - san: "-2"
+    text: |
+      You sing. Both doors open a crack.
+
+      "*Other door!*" shout two voices together, and both doors shut.
+
+      "That's the first thing they've agreed on in fourteen years," says Tekla.
+    choices:
+      - text: "Knock on the left. Franek."
+        to: 43
+      - text: "Knock on the right. Stach."
+        to: 44
+
+  47:
+    title: Both Sides of It
+    effects:
+      - note: WALL
+    text: |
+      You get it out of them one door at a time. Each of them had a guest to supper, at the same minute, on his own side of the wall. Each guest was the image of their sister, Rozalia. One of them wanted the horse kept in harness. The other wanted the sleigh greased.
+
+      Franek got the horse, when they split things, and Stach got the sleigh. Neither has been much use since.
+
+      "He was in *here*," says Franek, to you. "You can tell him that."
+
+      "He was in *here*," says Stach, to you. "You can tell him."
+
+      There's a knot-hole in the planks, stopped with a cork.
+    choices:
+      - text: "Pull the cork, and carry a message."
+        roll: {skill: [Persuade, Charm], success: 49, failure: 50}
+      - text: "Invite the Bear to lean on the wall."
+        to: 51
+      - text: "Leave them to it, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Leave them to it, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Leave them to it, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  48:
+    title: What the Wall Is For
+    text: |
+      It takes him a while.
+
+      "It was snowing," he says. "Rozalia had a train to catch. There was one horse, and there was one sleigh. I said, let *him* ask *me*. And he said, let him ask me."
+
+      The stove ticks.
+
+      "She walked," says the old man.
+
+      On the other side of the planks a chair creaks. Somebody has been sitting very close to the wall. There's a knot-hole in it, stopped with a cork.
+    choices:
+      - text: "Pull out the cork. They're both listening now."
+        roll: {skill: [Persuade, Charm], success: 49, failure: 50, bonus: 1}
+      - text: "Press his hand, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Press his hand, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Press his hand, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  49:
+    title: Through the Knot-Hole
+    effects:
+      - note: SLEIGH
+      - san: "+2"
+    text: |
+      You tell each of them what the other was asked to do. There's a long silence.
+
+      "Ask him," says Franek, "if it's greased."
+
+      "Course it's greased," says the hole. "Ask him if he's harnessed."
+
+      "Since four o'clock." There's a pause. "Be a shame to waste the grease."
+
+      "Be a shame to waste the horse."
+
+      By the time you get outside they're both in the yard, arguing over who holds the reins. It's the best argument that house has had in fourteen years.
+
+      "If you want taking anywhere," shouts one of them, "you've only got to say!"
+    choices:
+      - text: "Say you will, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Say you will, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Say you will, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  50:
+    title: The Cork
+    effects:
+      - san: "-2"
+    text: |
+      You carry three messages. The first is about the weather. The second is about 1948. The third you can't repeat in front of the Goat.
+
+      The cork goes back in, from the other side.
+
+      "Well," says Tekla, outside. "They used to need a lawyer for that."
+    choices:
+      - text: "Go on up the lane."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Go on up the lane."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Go on up the lane."
+        requires: {note: EIGHT}
+        to: 84
+
+  51:
+    title: The Bear Leans
+    effects:
+      - note: SLEIGH
+      - hp: "-1"
+    text: |
+      She only leans. But the wall's been waiting fourteen years for somebody to lean on it. It goes over flat, with a sigh, and you go with it.
+
+      When the dust comes down there are two old men looking at each other across a whole table.
+
+      "You've got thin," says Franek.
+
+      "You've got the good chair," says Stach.
+
+      A minute later they're both out in the yard, putting a horse in front of a sleigh. "You've only got to say," they tell you, "if you want taking anywhere."
+    choices:
+      - text: "Pick the splinters out of the Bear, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Pick the splinters out of the Bear, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Pick the splinters out of the Bear, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  # THE MIDWIFE -----------------------------------------------------------------------------------------------------
+
+  52:
+    title: By Weight
+    portraits: [wiktoria]
+    effects:
+      - note: BOOTS
+    text: |
+      Wiktoria Mróz caught every baby in this valley from 1919 until she retired in June. She greets people by weight.
+
+      "Hania Wrona. Three kilos ten, and feet first. Tekla, four and a half, your poor mother. Come in, you're letting the cold look round."
+
+      She's bolt upright in her armchair, in her coat, her hat and her snow boots, with her black bag on her knees.
+
+      "Don't laugh," she says. "He asked me to keep them on."
+    choices:
+      - text: "Ask who asked her."
+        to: 56
+      - text: "Laugh. You can't help it. She looks like a parcel."
+        to: 53
+      - text: "Don't laugh. Sing."
+        roll: {skill: Singing, success: 54, failure: 55}
+
+  53:
+    title: You Were Asked Not To
+    effects:
+      - san: "-2"
+    text: |
+      It gets out through your nose. Then it gets the Goat, and then Kuba, and after that there's no stopping it.
+
+      Wiktoria Mróz waits until it's over.
+
+      "Every one of you," she says, "I've seen *bright red* and *screaming*, with nothing on. I never laughed." She holds the door for you, in her boots. "Goodnight."
+    choices:
+      - text: "Say sorry to the door, and go on up the lane."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Say sorry to the door, and go on up the lane."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Say sorry to the door, and go on up the lane."
+        requires: {note: EIGHT}
+        to: 84
+
+  54:
+    title: One Boot
+    effects:
+      - san: "+2"
+    text: |
+      She conducts with one boot. By the end of it she's looking hard at the stove.
+
+      "Smoke," she says. "Draughty chimney. That was very nearly in tune. Your grandfather was never in tune in his life, and I'd give a good deal to hear him." She finds a handkerchief. "Now ask me about my boots."
+    choices:
+      - text: "Ask her about her boots."
+        to: 56
+
+  55:
+    title: Flat
+    effects:
+      - san: "-2"
+    text: |
+      "Flat," says Wiktoria Mróz, when it's over.
+
+      "Sorry."
+
+      "You were flat when you were born. I said so to your mother." She moves her boots to make room for you by the stove. "Sit down. Ask me."
+    choices:
+      - text: "Ask her about the boots."
+        to: 56
+
+  56:
+    title: Eleven Hundred and Forty
+    effects:
+      - hp: "+2"
+    text: |
+      "My guest, that's who. The star came out, he knocked, and I fed him. And who do you think he looked like?"
+
+      You wait.
+
+      "All of them," she says. "Every child I ever caught. Eleven hundred and forty. I kept nearly knowing his name." She polishes her glasses. "And at the door he says, *I'd keep your boots on tonight, Wiktoria*. So here I sit, like a parcel."
+    extra:
+      - requires: {note: SEVEN}
+        text: |
+          "When the star came out," says Pan Leon, to nobody, and writes it down.
+    choices:
+      - text: "Ask her who's expecting."
+        to: 57
+      - text: "Ask what your grandfather was like, on the round."
+        to: 58
+      - text: "Wish her luck with the boots, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Wish her luck with the boots, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Wish her luck with the boots, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  57:
+    title: A Pair Left Over
+    effects:
+      - gain: bootees
+    text: |
+      "In this village? Nobody till April. I'd know. I generally know before they do."
+
+      She frowns at her knitting basket. "It's one pair of bootees for every baby. That's always been my rule. And this afternoon I look down, and I've finished a pair."
+
+      They're yellow, and about as long as your thumb.
+
+      "They're no use to me," says Wiktoria Mróz. "You're the post. Deliver them."
+
+      "Who to?"
+
+      "That," she says, "is your department."
+    choices:
+      - text: "Put them in your pocket, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Put them in your pocket, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Put them in your pocket, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  58:
+    title: Star and Fiddle
+    effects:
+      - note: FRIENDS
+    text: |
+      "Jędrzej? You never saw him without Ignacy Sowa. Star and fiddle, forty years. Then Ignacy's Jadwiga died, in the autumn of '51. And that Christmas Eve your grandfather took the carolers past his gate on tiptoe. Out of respect."
+
+      "That was kind," you say.
+
+      "Was it? Ignacy had laid a place, and tuned his fiddle. He heard you all go by." She looks at her boots. "And then it was a year, and then it was five. Neither of them ever said a word. *Men*," says Wiktoria Mróz, not unkindly.
+    choices:
+      - text: "Go back out into the snow, and look up the lane to the last house."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Go back out into the snow, and look up the lane to the last house."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Go back out into the snow, and look up the lane to the last house."
+        requires: {note: EIGHT}
+        to: 84
+
+  # THE MILITIA POST ------------------------------------------------------------------------------------------------
+
+  59:
+    title: The Law
+    portraits: [kulig]
+    text: |
+      There's a blue lamp over the door of the militia post, by the bridge. Sergeant Kulig is on duty. He volunteers for it every year, so that the others can go home.
+
+      He's thirty-nine, with a moustache he isn't sure about. He looks at the Bear, the Goat and the Beast, and reaches for a pencil.
+    choices:
+      - text: "Sing to him."
+        roll: {skill: Singing, success: 61, failure: 60}
+      - text: "Give him Grandmother's poppy-seed cake."
+        requires: {item: poppy-cake}
+        effects: [{lose: poppy-cake}]
+        to: 62
+      - text: "Report a suspicious stranger."
+        to: 69
+
+  60:
+    title: The Fine
+    effects:
+      - hp: "-1"
+    text: |
+      "Singing after dark without a permit," says the Sergeant.
+
+      He goes through the book of regulations from the front. You stand on the step. It's a thick book. The frost gets into your boots and makes itself at home.
+
+      "There's a fine," he says at last, and shuts the book. He's gone rather pink. "It's another verse."
+    choices:
+      - text: "Pay it, and go in."
+        to: 61
+
+  61:
+    title: No Offence Committed
+    effects:
+      - note: LOG
+      - hp: "+1"
+    text: |
+      He moves a second plate off the desk, and turns the duty log round, so that Pan Leon can read it out.
+
+      "*16:04. Citizen entered. Papers not requested, as it was supper. Citizen sat in spare chair. Citizen ate herring. Resembled my mother. No offence committed.*"
+
+      "With the moustache?" says Jasiek.
+
+      "No," says Sergeant Kulig. "That's what was so difficult."
+    extra:
+      - requires: {note: SEVEN}
+        text: |
+          "Four minutes past four," says Pan Leon faintly. It's the first time he's had a number for it.
+    choices:
+      - text: "Read on down the log."
+        to: 63
+      - text: "Ask about his mother."
+        to: 66
+
+  62:
+    title: A Bribe
+    effects:
+      - note: LOG
+      - note: HUSHED
+      - san: "+2"
+    text: |
+      "This is a bribe," says Sergeant Kulig.
+
+      "It's poppy seed," you say.
+
+      He cuts it with a ruler, into six. There are two plates on his desk already. He's had a guest, he says. Four minutes past four, it's in the log. It was like having his mother across the table. She hasn't visited since he put on the uniform.
+
+      "She used to sing your carol," he says, with his mouth full. "She knew the end. Some of it." And he sings, very quietly, for a policeman:
+
+      *Now the snow has hushed the lane, / Now the star comes round again...*
+
+      "She always stopped there," he says, "and looked at the door."
+    choices:
+      - text: "Leave him the rest of the cake, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Leave him the rest of the cake, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Leave him the rest of the cake, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  63:
+    title: Bus Not Arrived
+    effects:
+      - note: BUS
+    text: |
+      "*14:50. Telephone dead. Snow on the line. 16:05. Citizen asked me to leave the lantern and the rope by the door. Complied. No reason given. 16:20. Bus not arrived. 17:20. Bus not arrived.*" It goes on like that, every hour.
+
+      "They'll have kept it in town, because of the pass," says the Sergeant. "They'd have telephoned to say so. Only there's no telephone."
+
+      He's a man arguing with himself, and losing. The lantern's by the door, with the rope on top of it, in a very neat coil.
+    choices:
+      - text: "Ask him for the loan of the lantern."
+        roll: {skill: [Persuade, Charm], success: 64, failure: 65}
+      - text: "Wish him a quiet night, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Wish him a quiet night, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Wish him a quiet night, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  64:
+    title: State Property
+    effects:
+      - gain: lantern
+    text: |
+      He writes you a receipt for one lantern and nine metres of rope.
+
+      "I can't leave the post myself," he says. "Not unless there's a disturbance of the peace." He walks you to the door. "If anybody were to ring the fire gong, for instance, I'd have to attend. At once. With everyone else in the village."
+
+      He looks at you very hard.
+
+      "I'd be *furious*," he says.
+    choices:
+      - text: "Salute, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Salute, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Salute, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  65:
+    title: Regulations
+    effects:
+      - san: "-2"
+    text: |
+      "It's state property," says the Sergeant unhappily. "I can lend it in the event of fire, flood or livestock."
+
+      Everybody looks at the Goat.
+
+      "Real livestock," says the Sergeant.
+    choices:
+      - text: "Go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  66:
+    title: Every Sunday
+    text: |
+      You know more about this than he thinks. You're the post. He writes to his mother every Sunday, and you've never once brought him an answer. She didn't care for the uniform.
+
+      "She used to sing that carol of yours," he says, squaring up the herring. "She had the end of it, or some of the end. I can't have been more than five."
+    choices:
+      - text: "Ask him to hum it."
+        roll: {skill: Listen, success: 67, failure: 68}
+      - text: "Tell him it's a fine moustache, and go back out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Tell him it's a fine moustache, and go back out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Tell him it's a fine moustache, and go back out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  67:
+    title: Half an Ending
+    effects:
+      - note: HUSHED
+      - san: "+1"
+    text: |
+      He hums it, then he mumbles it, and then he sings it, very quietly, for a policeman.
+
+      *Now the snow has hushed the lane, / Now the star comes round again...*
+
+      "That's all I've got," says Sergeant Kulig. "She always stopped there, and looked at the door."
+
+      Everyone looks at the door.
+    choices:
+      - text: "Thank him, and go out through it."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Thank him, and go out through it."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Thank him, and go out through it."
+        requires: {note: EIGHT}
+        to: 84
+
+  68:
+    title: The Boiler
+    effects:
+      - san: "-2"
+    text: |
+      He hums. You lean in close. It might be the carol. It might be the boiler.
+
+      "It *was* the boiler," he admits, after a while. "I've lost it."
+    choices:
+      - text: "Say it'll come back to him, and go out into the snow."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Say it'll come back to him, and go out into the snow."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Say it'll come back to him, and go out into the snow."
+        requires: {note: EIGHT}
+        to: 84
+
+  69:
+    title: Form Eleven
+    text: |
+      "You want to report," says Sergeant Kulig, "supper."
+
+      "A strange man came to my house."
+
+      "And ate."
+
+      "When the star came out. Nobody knows who he is."
+
+      There are two plates on the Sergeant's desk, and both of them have herring bones on. He moves a file over one of them. "It'd have to be Form Eleven," he says. "In triplicate. With a drawing."
+    choices:
+      - text: "Withdraw the complaint."
+        to: 61
+      - text: "Insist. These things ought to be done properly."
+        to: 70
+
+  70:
+    title: The Statement
+    ending: scolded
+    text: |
+      By ten o'clock you've got as far as the soup. The Sergeant writes with his tongue between his teeth. The troupe gave up at *Colour of Eyes (If Known)*.
+
+      Some time after midnight the whole village goes by the window, singing. It's coming down the hill in a long line of lamps, behind a horse and sleigh. Somebody in the sleigh is holding something small.
+
+      "Shall we go and see?" says the Sergeant.
+
+      "We're only on page nine," you say.
+    extra:
+      - text: |
+          It's still in the archive, filed under Suspicious Persons. He was the kindest man you ever met, and you spent the night describing his hat.
+
+  # THE ENGINEERS' WAGON --------------------------------------------------------------------------------------------
+
+  71:
+    title: Light for the Village
+    portraits: [wilk]
+    effects:
+      - note: SWITCH
+    text: |
+      LIGHT FOR THE VILLAGE BY 1 JANUARY, says the banner on the engineers' wagon. The crew has gone home. Only Engineer Wilk stayed, to look after the switch. He's got two mess tins on the table, and he looks like a man who's broken something.
+
+      "I had a guest," he says. "First star. For a moment I thought it was Krysia." That's his fiancée, in Kraków. "He said, *Why not try it tonight?* So I did. A week early. The whole valley." He waves at the dark. "Not one bulb."
+    extra:
+      - requires: {note: SEVEN}
+        text: |
+          "First star," says Pan Leon. His voice has gone up a little.
+    choices:
+      - text: "Throw the switch again, and listen."
+        roll: {skill: Listen, success: 72, failure: 73}
+      - text: "Ask to see the plans."
+        roll: {skill: Spot Hidden, success: 74, failure: 75}
+      - text: "Climb the pole, and have a look round."
+        to: 76
+
+  72:
+    title: It's Going Somewhere
+    effects:
+      - note: LIGHT
+      - san: "+1"
+    text: |
+      He lets Jasiek do it. *Clunk.*
+
+      For a moment there's nothing. Then, very low, the wire over your heads begins to hum.
+
+      "It's live," whispers Wilk. "It's *going* somewhere."
+
+      You all follow it with your eyes, pole by pole. It goes past the last roof, and over the forest. High on the black hill, where there's never been a light, there's one small light.
+    choices:
+      - text: "Leave him staring at it, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Leave him staring at it, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Leave him staring at it, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  73:
+    title: Clunk
+    effects:
+      - hp: "-1"
+    text: |
+      He lets Jasiek do it. *Clunk.*
+
+      Nothing happens, except that every hair on the Goat stands straight out. Some of it is costume.
+
+      "That'll be the earth wire," says Engineer Wilk. "Don't anybody touch the Goat."
+
+      You've already touched the Goat.
+    choices:
+      - text: "Shake hands all round, carefully, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Shake hands all round, carefully, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Shake hands all round, carefully, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  74:
+    title: Sheep
+    effects:
+      - note: LIGHT
+      - san: "+1"
+    text: |
+      You know this valley, because you deliver to all of it. So you can see what's wrong before he's got the lamp over the paper.
+
+      "That isn't us," you say. "The main line doesn't go to the village. Somebody's read the map the wrong way up. It goes over the forest, to here."
+
+      It ends at a small square on the open hill. The square is marked SHEEP.
+
+      You all go outside. High on the black hill, where there's never been a light, there's one small light.
+
+      "I've electrified the sheep," says Engineer Wilk.
+    choices:
+      - text: "Leave him laughing, or something like it, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Leave him laughing, or something like it, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Leave him laughing, or something like it, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  75:
+    title: A Careful Study
+    effects:
+      - san: "+1"
+    text: |
+      The five of you study the plans for some time. Pan Leon finds the school. Kuba finds the bakery. Tekla finds a river that she's never seen in her life.
+
+      "These are for a different village," says Tekla.
+
+      Engineer Wilk turns back the corner, and reads the title. He sits down.
+
+      "Then who," he says, "has got *ours*?"
+    choices:
+      - text: "Leave him with the question, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Leave him with the question, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Leave him with the question, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  76:
+    title: The Top of the Pole
+    effects:
+      - note: LIGHT
+      - hp: "-2"
+    text: |
+      It's a good deal colder at the top. The whole village is a handful of yellow windows, and there's a trodden path to every single one.
+
+      You count the lights, because you know how many there ought to be. There's one too many. It's high up on the black hill, where there's never been a light, small and perfectly steady.
+
+      "Well?" shouts Engineer Wilk. "Is *anything* on?"
+
+      "Something is," you shout back.
+    choices:
+      - text: "Slide down, blow on your hands, and go on."
+        requires: {no_note: SEVEN}
+        to: 77
+      - text: "Slide down, blow on your hands, and go on."
+        requires: [{note: SEVEN}, {no_note: EIGHT}]
+        to: 78
+      - text: "Slide down, blow on your hands, and go on."
+        requires: {note: EIGHT}
+        to: 84
+
+  # THE LANE, AND THE CLOCK -----------------------------------------------------------------------------------------
+
+  77:
+    title: Seven O'Clock
+    image: lane-seven
+    effects:
+      - note: SEVEN
+      - hp: "-2"
+    text: |
+      The frost has got its teeth in now. The snow squeaks under ten feet, and the star goes round, red and gold, over the fences.
+    extra:
+      - requires: {no_note: TOLD}
+        text: |
+          "That's a funny thing," says Tekla. "We'd a guest at supper too. He did a thing with his hat that only my Marcin does." Marcin's building a dam, till spring. Kuba's was the image of Emil, who's owed him four złoty since 1939. Pan Leon's laughed like his daughter. And then, you tell them, there was yours.
+      - requires: {note: TOLD}
+        text: |
+          "Coincidence," says Pan Leon. "A *fast* coincidence," says Jasiek.
+      - requires: [{note: SMOOTH}, {no_note: TOLD}]
+        text: |
+          "And not a footprint in our yard," you say. Nobody cares for that at all.
+      - text: |
+          "Where next?" says Tekla.
+    choices:
+      - text: "Wiktoria Mróz, the old midwife."
+        to: 52
+      - text: "The militia post, where somebody's always on duty."
+        to: 59
+      - text: "The engineers' wagon, by the new electric poles."
+        to: 71
+      - text: "The Gąsiors', full of children."
+        requires: {no_note: SHAVINGS}
+        to: 21
+      - text: "The Pyrka brothers, who live in one house and two halves."
+        requires: {no_note: WALL}
+        to: 42
+      - text: "The co-op shop, down by the bridge."
+        requires: {no_note: BUCKETS}
+        to: 32
+
+  78:
+    title: Eight O'Clock
+    effects:
+      - note: EIGHT
+      - hp: "-2"
+    text: |
+      It's the same story at every door, and none of them knows it. They only know their own. You're the only people in Zimna Wola who've been in more than one kitchen tonight.
+
+      "One more," says Tekla, "and then we're going to sit down and think about this."
+
+      Up on the ridge there are three lights in a row. They're coming down fast, and one of them is shouting.
+    choices:
+      - text: "Wait and see who it is."
+        to: 79
+      - text: "Go up to the last house, where you heard the fiddle."
+        requires: {note: TUNING}
+        to: 96
+      - text: "Wiktoria Mróz, the old midwife."
+        requires: {no_note: BOOTS}
+        to: 52
+      - text: "The militia post."
+        requires: {no_note: LOG}
+        to: 59
+      - text: "The engineers' wagon."
+        requires: {no_note: SWITCH}
+        to: 71
+      - text: "The Pyrka brothers, in their two halves."
+        requires: [{no_note: WALL}, {any: [{note: BOOTS}, {note: LOG}, {note: SWITCH}]}]
+        to: 42
+
+  # THE ASTRONOMERS -------------------------------------------------------------------------------------------------
+
+  79:
+    title: Three from Kraków
+    text: |
+      They arrive in a heap. There are three of them, on skis, in frosted spectacles. Docent Paluch, Magister Rybka and a student called Kos have come from the observatory in Kraków. Kos is carrying everything.
+
+      "There's a light," says the Docent. He's about sixty, and shaking with cold or joy. "We were observing from the ridge. It appeared at five past four. It isn't in the catalogue!"
+
+      "It's very low," says Magister Rybka.
+
+      "It's very *new*," says the Docent.
+    choices:
+      - text: "Ask if you can look."
+        to: 81
+      - text: "Say it can wait, and feed them first."
+        to: 80
+
+  80:
+    title: Bread for Three
+    effects:
+      - note: LIGHT
+      - note: SKIERS
+      - hp: "+1"
+    text: |
+      Kuba has a loaf inside the beast. Kuba always has a loaf inside the beast. The science of astronomy falls on it without a word, and there's coffee in a flask, real coffee, which none of you has smelled since spring.
+
+      "At five past four?" says Pan Leon. He writes that down as well.
+
+      Then they strap on their skis. They've come a hundred kilometres to find something new, says the Docent, and they're not going to be late for it now. You look where they're looking. There it is, very low, above the forest: one small light. Three lanterns go off towards it, one after another.
+    choices:
+      - text: "Go on to the well, in the middle of the village, and think."
+        to: 84
+
+  81:
+    title: Object of Unknown Type
+    effects:
+      - note: LIGHT
+    text: |
+      Kos puts up the telescope. You shut one eye.
+
+      It's beautiful. It's also in front of the hill. You can see the pole it's on.
+
+      "That's a light bulb," you say.
+
+      "Ha ha," says the Docent. Then he looks for himself, for a long time.
+
+      There's nothing up there but the old sheepfold.
+    extra:
+      - requires: {no_note: SWITCH}
+        text: |
+          And there's no electricity in Zimna Wola. Everybody knows that.
+      - requires: {note: SWITCH}
+        text: |
+          "Engineer Wilk," says Jasiek, "is going to be *so* pleased."
+    choices:
+      - text: "Tell him a light is a light. Somebody must have lit it."
+        to: 82
+      - text: "Help him fill in the catalogue card anyway."
+        to: 83
+
+  82:
+    title: Forty Watts
+    effects:
+      - note: SKIERS
+      - san: "+1"
+    text: |
+      The Docent takes off his hat.
+
+      "A hundred kilometres on skis," he says, "to discover a forty-watt bulb."
+
+      "Yes, Docent," says Kos.
+
+      "On Christmas Eve."
+
+      "Yes, Docent."
+
+      He looks up at it. It looks down at him. Slowly he begins to smile. "Then I should think it's important," says Docent Paluch. "Skis, gentlemen!" And off they go, up towards the black hill, one, two, three.
+    choices:
+      - text: "Go on to the well, in the middle of the village, and think."
+        to: 84
+
+  83:
+    title: Object Wrona-62
+    ending: bizarre
+    text: |
+      You hold the lantern, and the Docent dictates. *Magnitude: steady. Colour: warm. Proper motion: none, except when the wind blows.* It takes until one in the morning, because he's a careful man and Kos has run out of ink.
+
+      All that time, things are going on up there around your object. Little lights come and go. There's a sound like singing. You note it down under *Remarks*.
+
+      It's published in the spring. Object Wrona-62 remains the only entry in the catalogue that's been known to have a shade put on it.
+    extra:
+      - text: |
+          You had your eye on it the whole night. It never crossed your mind to go and see what it was shining on.
+  # ---------------------------------------------------------------------------------------------------------------
+  # ACT THREE: THE PATTERN. From nine o'clock
+  # ---------------------------------------------------------------------------------------------------------------
+
+  84:
+    title: Three Columns
+    image: well
+    effects:
+      - hp: "-2"
+    text: |
+      The well has a little roof of its own, and you all get under it. Pan Leon holds his notebook up to the star. He has ruled three columns: WHEN, WHO and ODD JOBS.
+
+      "I've been asking at every window we passed," he admits. "It's the same at all of them. Under WHEN I've written the same thing every time. Under WHO I've never written the same thing twice. And under ODD JOBS I seem to have made a shopping list for a lunatic."
+
+      He looks at you over his glasses. You're the Star. Apparently that means you go first.
+    extra:
+      - requires: {no_note: SKIERS}
+        text: |
+          Three men on skis go past the end of the lane, arguing about magnitude, and off along the ridge, the wrong way. Nobody has the strength to ask.
+    choices:
+      - text: "Begin with WHEN."
+        to: 88
+      - text: "Begin with WHO."
+        requires: {note: FACES}
+        to: 90
+      - text: "Begin with WHO."
+        requires: {no_note: FACES}
+        roll: {skill: Psychology, success: 90, failure: 85}
+      - text: "Begin with the ODD JOBS."
+        to: 92
+      - text: "Read what's in Grandfather's notebook."
+        requires: [{item: notebook}, {no_note: COUNTED}]
+        to: 89
+      - text: "It's late, and it's freezing. Say goodnight, and go home."
+        to: 86
+
+  85:
+    title: Two Legs
+    effects:
+      - san: "-1"
+    text: |
+      You think until your ears hurt. A soldier, a sister, a sailor, a man who owes Kuba four złoty. What have they got in common?
+
+      "Two legs," says Kuba, after a while. "Each."
+
+      Pan Leon writes it down. It's that sort of night.
+    choices:
+      - text: "Try WHEN instead."
+        to: 88
+      - text: "Try the ODD JOBS instead."
+        to: 92
+
+  86:
+    title: Goodnight
+    text: |
+      You say goodnight. It's been a good round. Your feet know the way, and they're in favour of it.
+
+      At your own gate you look back. The other four haven't moved. They're standing round the well with their backs to the wind: a bear, a goat, a beast and a schoolmaster. They're waiting for you to say you were joking.
+    choices:
+      - text: "Go back. Read out the odd jobs."
+        to: 92
+      - text: "Go in, and go to bed."
+        to: 87
+
+  87:
+    title: The Unfinished Round
+    ending: scolded
+    text: |
+      You sleep very well. It's morning before you find out what the list was for.
+
+      They worked it out without you, in the end. It took them until half past ten, and then they had to go up the hill with no star, because you'd taken it home to bed. You hear about the bus, and the baby, and who else was up there. You hear it from your own mother and father, who are sitting on the end of your bed.
+
+      "We looked for the light," says your mother. "We thought, that'll be our Hania, coming up."
+    extra:
+      - text: |
+          There was one door left to knock at. It's a very easy mistake to make, with cold feet.
+
+  88:
+    title: When
+    effects:
+      - note: LIST
+    text: |
+      "It was the same minute," says Pan Leon. "In every house. To manage that, one man would have to cross the village faster than sound, and he was carrying *soup*."
+
+      "Perhaps he didn't go round," says Jasiek. "Perhaps he just knocked at all the doors at once."
+
+      Nobody has anything better.
+
+      "*All* of them?" says Kuba slowly. "There's one nobody's asked."
+
+      You all look up the lane to the last light before the forest. It's old Ignacy Sowa's. The carolers never call on him.
+    extra:
+      - requires: {note: TRACKS}
+        text: |
+          "There was one line of prints that went up there," you say. "From my gate. The same boots as all the others."
+    choices:
+      - text: "Read Grandfather's notebook, by the light of the star."
+        requires: {item: notebook}
+        to: 89
+      - text: "Stop a minute, and mend the star. It keeps sticking at the quarter turn."
+        requires: {no_item: notebook}
+        effects: [{gain: notebook}]
+        to: 89
+      - text: "Go up to the last house, and ask."
+        to: 96
+
+  89:
+    title: Counting Doors
+    effects:
+      - note: COUNTED
+    text: |
+      It was rolled up inside the pole, where only a star-bearer would look: one line of Grandfather's pencil for every Christmas Eve.
+
+      *1912, all but four. 1925, all but three. 1946, all but one.*
+
+      And at the front: *Doors that would open to a stranger. The old people said that if there was ever a year when it was ALL of them, somebody would knock at every one at once. So keep your eyes open.*
+
+      The last line is a year old. *1961. All but the co-op. And Ignacy Sowa's, I suppose. (I don't know. I've walked past for eleven years, and I've never asked. That's my fault, not his.)*
+
+      "So that's what the round was for," says Tekla. "He was *counting*."
+    choices:
+      - text: "Go up to Ignacy Sowa's, and knock."
+        to: 96
+      - text: "That's enough to wake the whole village for. Go to the fire gong."
+        to: 108
+
+  90:
+    title: Who
+    effects:
+      - note: FACES
+    text: |
+      "Nobody saw a stranger," you say. "That's the thing. Everybody saw somebody they were *missing*."
+
+      Pan Leon runs his pencil down the column. A husband, building a dam. A daughter. A son in the army. A bus driver. A man who owes four złoty.
+
+      "So where are they?" says Jasiek. "The real ones?"
+
+      It's the kind of question that only a goat would ask.
+
+      "They can't get here," says Tekla. "None of them. They've all got work." She stops. "But if they *did* come, they'd come on the last bus."
+
+      You listen to the night. The last bus always sounds its horn at the bridge. Nobody has heard it.
+    choices:
+      - text: "Run down to the bus shelter."
+        to: 91
+      - text: "Don't wait to find out. Go straight to the fire gong."
+        effects: [{note: BUS}]
+        to: 108
+
+  91:
+    title: 16:20
+    effects:
+      - note: BUS
+    text: |
+      The shelter by the bridge is empty. LAST BUS 16:20, says the board. The road comes over the pass from the railway town and winds down to here, and there isn't a wheel mark on it.
+
+      Sergeant Kulig comes out of the militia post, with his collar up. By the look of the snow, he's been coming out every half hour.
+
+      "It didn't stay in town," you say. "It's up there. Under the pass. With all of them on it."
+
+      The Sergeant has gone very pale behind his moustache. "The gong," he says. "If somebody rang the gong, I'd be allowed to leave my post."
+    choices:
+      - text: "Ring the fire gong."
+        to: 108
+      - text: "Call for the Pyrkas' sleigh, and take the road."
+        requires: {note: SLEIGH}
+        to: 130
+      - text: "Start up the road on foot, and let the Sergeant come too."
+        to: 134
+
+  92:
+    title: Odd Jobs
+    effects:
+      - note: BABY
+    text: |
+      You read the list aloud, like a shopping list. *Mend the cradle. Hang on to the blankets. Keep your boots on*, and that was to a midwife.
+
+      "Mine asked for a loaf," says Kuba. "A soft one. No crust."
+
+      "We'd to fill all the hot-water bottles," says Tekla.
+
+      Pan Leon goes red. "He asked if the school still had its scales. For... weighing babies."
+
+      "And you didn't think to *mention* it?"
+
+      "I thought it was about physics!"
+
+      "Well, it's obvious," says Jasiek. Everybody looks at the Goat. "Somebody's having a baby."
+    extra:
+      - requires: {item: bootees}
+        text: |
+          You take a pair of yellow bootees out of your pocket. Nobody says anything for a moment.
+      - requires: {note: LIGHT}
+        text: |
+          "But where?" says Tekla. And you all turn round, and look up at that one small light on the hill.
+      - requires: {no_note: LIGHT}
+        text: |
+          "But *where*?" says Tekla. "There's nobody expecting in the village."
+    choices:
+      - text: "Fetch Wiktoria Mróz. She caught every baby in this valley for forty-three years."
+        to: 95
+      - text: "Stand quite still, and listen."
+        requires: {no_note: LIGHT}
+        roll: {skill: Listen, success: 93, failure: 94}
+      - text: "Go straight up towards the light."
+        requires: {note: LIGHT}
+        to: 117
+      - text: "Call for the Pyrkas' sleigh, and take the road up towards the light."
+        requires: [{note: LIGHT}, {note: SLEIGH}]
+        to: 130
+      - text: "Ring the fire gong, and wake everybody."
+        to: 108
+
+  93:
+    title: A Dog on the Hill
+    effects:
+      - note: LIGHT
+    text: |
+      There's the stream, under the ice. There's Kuba, breathing. And a very long way up there's a dog, barking in the steady sort of way that means visitors.
+
+      "That's old Gałka's dog, up at the sheepfold," says Tekla. "He never barks at night."
+
+      You all turn round. High on the black hill, above the forest, there's one small light.
+    choices:
+      - text: "Fetch the midwife first."
+        to: 95
+      - text: "Go straight up, by the forest path."
+        to: 117
+
+  94:
+    title: Kuba's Supper
+    effects:
+      - san: "-1"
+    text: |
+      You stand quite still. The stars are enormous. From somewhere quite close there comes a long, low, mournful sound.
+
+      "That's me," says Kuba. "It was the cabbage."
+    choices:
+      - text: "Give up listening, and fetch the midwife."
+        to: 95
+      - text: "Give up listening, and ring the fire gong. That'll be heard over Kuba."
+        to: 108
+
+  95:
+    title: Boots On
+    effects:
+      - note: MIDWIFE
+      - san: "+1"
+    text: |
+      You haven't finished knocking when Wiktoria Mróz comes out, with her black bag, pulling the door to behind her.
+
+      "I *knew* it," she says, to her own boots. "Who, where, and how far apart are the pains?"
+
+      "We don't know," you say. "To all three."
+
+      "Marvellous," says Wiktoria Mróz.
+
+      From her top step you can see right over the roofs. High on the black hill, at the old sheepfold, where there's never been a light, there's a light. She looks at it, and turns up her collar.
+    choices:
+      - text: "Take the forest path. It's steep, but it's short."
+        to: 117
+      - text: "Call for the Pyrkas' sleigh, and take the road."
+        requires: {note: SLEIGH}
+        to: 130
+      - text: "Ring the fire gong on the way. This wants more than six of you."
+        to: 108
+
+  # THE LAST HOUSE --------------------------------------------------------------------------------------------------
+
+  96:
+    title: The Swept Path
+    image: sowa-house
+    text: |
+      It's the last house before the forest.
+
+      The path to his door has been swept. It's been swept, and snowed on, and swept again. It's as straight and clean as a parting in somebody's hair.
+    extra:
+      - requires: {note: TUNING}
+        text: |
+          It's the second time you've stood here tonight. He's got the fiddle in tune.
+      - requires: {no_note: TUNING}
+        text: |
+          You bring him his pension, and he takes it through a gap the width of an envelope. You've never been through this gate in the dark.
+      - requires: {note: WAITING}
+        text: |
+          *Not yet*, you told him, at five o'clock. The lamp's still lit.
+      - requires: {note: FRIENDS}
+        text: |
+          Forty years of star and fiddle, and then eleven of tiptoe.
+      - text: |
+          "He doesn't like visitors," whispers Tekla. But she's looking at the path.
+    choices:
+      - text: "Knock."
+        to: 98
+      - text: "Go on past on tiptoe, as you always have."
+        to: 97
+
+  97:
+    title: On Tiptoe
+    effects:
+      - note: LIGHT
+      - san: "-2"
+    text: |
+      The snow squeaks, however you step on it. It must be quite easy, from inside, to count the feet.
+
+      Behind you a curtain moves. After a moment somebody turns the lamp down low.
+
+      Nobody looks at anybody. Ahead, high over the dark trees, there's one small light on the hill, with no business to be there.
+    choices:
+      - text: "Turn round. Go back, and knock."
+        to: 98
+      - text: "Keep going, up towards the light."
+        requires: {no_note: EVERYONE}
+        to: 117
+      - text: "Keep going, with the village behind you."
+        requires: {note: EVERYONE}
+        to: 128
+
+  98:
+    title: Eleven Years Late
+    portraits: [sowa]
+    effects:
+      - note: SOWA
+    text: |
+      The door opens on the first knock, as if he'd been standing behind it for eleven years.
+
+      Ignacy Sowa is seventy-seven, small and extremely clean, and he's wearing a bow tie. He looks at the Bear, the Goat and the Beast. He looks longest at the star.
+
+      "You're late," he says. His voice isn't quite steady.
+
+      Behind him the table's laid for two, and somebody has used the second bowl.
+    extra:
+      - requires: {note: WAITING}
+        text: |
+          "*Not yet*, she says to me," he tells the others. "I've had my eye on the clock."
+      - requires: {note: EVERYONE}
+        text: |
+          Then he looks past you, at forty-one houses' worth of people standing in his lane. He puts a hand on the doorpost.
+    choices:
+      - text: "Ask him who had the other bowl."
+        to: 99
+      - text: "Ask him why he never opened his door."
+        to: 100
+      - text: "Say that your grandfather should have knocked."
+        requires: {any: [{note: FRIENDS}, {note: COUNTED}]}
+        to: 101
+
+  99:
+    title: The Wrong Nail
+    effects:
+      - hp: "+1"
+    text: |
+      "Your grandfather," says Ignacy Sowa.
+
+      Then, because he's a truthful man, "No. But he hung his cap on the wrong nail, just as Jędrzej used to. And he asked me to tune the fiddle, because there'd be carolers. There are never any carolers, I said. I've laid a place and swept the path for eleven years, and they go by."
+
+      He lifts the fiddle down off the dresser.
+
+      "Tune it, he says."
+    choices:
+      - text: "Go in, as many of you as will fit."
+        to: 102
+
+  100:
+    title: Nobody Knocked
+    effects:
+      - san: "-1"
+    text: |
+      "Never opened it?" says Ignacy Sowa.
+
+      He isn't angry. That's what's so hard about it.
+
+      "I open it every year. I lay a place, and I sweep the path. And then I sit there, by the window, and I listen to you all go by on tiptoe." He looks at the toes in question. "I thought, they'll have their reasons. Tonight, at least, *somebody* knocked."
+
+      Tekla has taken off the Bear's head. She's holding it in front of her with both hands.
+    choices:
+      - text: "Say you're sorry. Say you're here now."
+        to: 102
+
+  101:
+    title: Two Old Fools
+    effects:
+      - san: "+2"
+    text: |
+      You say it. He went by on tiptoe, every year, because he thought you wanted to be left alone. He should have knocked.
+
+      It takes Ignacy Sowa some time to blow his nose.
+
+      "I thought he'd forgotten me," he says. "Eleven years! I used to see him at the well. We'd say good morning." He folds the handkerchief into four, very exactly. "What a pair of old fools."
+    extra:
+      - requires: {note: COUNTED}
+        text: |
+          You show him the last line in the notebook. *That's my fault, not his.* He reads it twice, and then has to start on the handkerchief again.
+      - text: |
+          "Come in, child," he says. "Bring your circus."
+    choices:
+      - text: "Ask him how the last verse goes. He's the only one left who knows."
+        to: 103
+      - text: "Go in, as many of you as will fit."
+        to: 102
+
+  102:
+    title: Forty-Two
+    effects:
+      - note: LIST
+    text: |
+      Pan Leon has his notebook out. All evening he's been asking at every window you passed, and ticking them off. The pencil is shaking.
+
+      "Forty-two," he says. "That's every house there is. He knocked at all of them, and nobody turned him away. Not at one single door."
+
+      It's so quiet that you can hear the lamp.
+
+      "Well?" says Ignacy Sowa, with the fiddle under his chin. "Do you know the end of it, or don't you?"
+    choices:
+      - text: "Give him the two lines that the Sergeant's mother used to sing."
+        requires: {note: HUSHED}
+        to: 103
+      - text: "Hum what you can remember of Grandfather's humming."
+        requires: {no_note: HUSHED}
+        roll: {skill: Singing, success: 103, failure: 104}
+      - text: "Sit down with him, in the empty place."
+        requires: {no_note: EVERYONE}
+        to: 105
+
+  103:
+    title: The Last Verse
+    effects:
+      - note: VERSE
+      - san: "+3"
+    text: |
+      The fiddle finds it before you do. Then he sings, in a voice like a good old gate, and it was there all the time.
+
+      *Now the snow has hushed the lane, / Now the star comes round again.*
+
+      *Who's that sitting in the chair? / You, my dear. We kept it there.*
+
+      Nobody claps. Kuba has to take off his head.
+
+      "We wrote it together, Jędrzej and me," says Ignacy Sowa. "He got the tune. I got the last line. He'd never sing it without me, the old goat."
+
+      "*Baa*," says Jasiek, very quietly.
+    extra:
+      - requires: {no_note: LIST}
+        text: |
+          "Forty-two," says Pan Leon, very quietly. He's been asking at every window, all evening. "The same minute, at every house there is. And not one door was shut."
+    choices:
+      - text: "Give him his coat."
+        effects: [{note: LIST}]
+        to: 107
+
+  104:
+    title: Nearly
+    effects:
+      - san: "+1"
+    text: |
+      You hum. The fiddle goes along beside you, looking for it. Twice it's almost there, like a name on the tip of somebody's tongue. Twice it goes off again.
+
+      "I haven't sung it for eleven years," says Ignacy Sowa. "Give me some air. It'll come when it's wanted."
+
+      It's exactly what Grandfather used to say.
+    choices:
+      - text: "Give him his coat."
+        to: 107
+
+  105:
+    title: The Creaking Chair
+    effects:
+      - hp: "+3"
+    text: |
+      You sit. The chair has been empty for so long that it creaks with surprise.
+
+      He ladles you soup. The others stand along the wall and steam. He tells you about the winter when your grandfather fell in the stream, star and all, and came out with the candle still lit. You never knew that. There are fifty years of things you never knew, and he's got all of them.
+
+      It's very warm. You could stay here all night.
+    choices:
+      - text: "Stay with him. Let the others go on."
+        to: 106
+      - text: "Finish the soup, and tell him to bring the fiddle."
+        to: 107
+
+  106:
+    title: The Second Place
+    ending: tender
+    text: |
+      "Go on," you tell the others. "Take the star. I'm sitting down."
+
+      He plays, and you sing, and he talks. Through the window you watch the star go up through the forest, very small, red and gold. After that there are other lights, and at midnight there's singing.
+
+      "Something's happened up there," says Ignacy Sowa. "Don't you want to go and see?"
+
+      "They'll come by," you say.
+
+      They do. They come down the hill at two in the morning, the whole village of them, with your mother and father in front, and somebody's new baby in a sleigh. This time nobody goes past on tiptoe. They all knock.
+    extra:
+      - requires: {note: COUNTED}
+        text: |
+          You write it in Grandfather's notebook yourself, under all the others. *1962. All.*
+      - text: |
+          There weren't enough chairs. There was only ever meant to be one empty place. They sat on the stairs, and in the sink.
+
+  107:
+    title: A Light at Gałka's
+    text: |
+      In the yard he stops, with the fiddle buttoned inside his coat, and looks up at the hill.
+    extra:
+      - requires: {no_note: LIGHT}
+        text: |
+          "Now, who," says Ignacy Sowa, "has put a light on at Gałka's?" High above the forest there's one small steady light, where there's never been one before.
+      - requires: {note: LIGHT}
+        text: |
+          There it still is, above the forest, small and steady. "That's at Gałka's," says Ignacy Sowa.
+      - text: |
+          Maciej Gałka, the shepherd, has had his flock in the old fold up there since November, when his barn roof fell in. But he's got no lamp like that. And his dog's barking, on and on, the way a dog barks at company.
+      - requires: {no_note: EVERYONE}
+        text: |
+          "He hasn't *got* any company," says Tekla. "He has now," says Ignacy Sowa.
+      - requires: {note: EVERYONE}
+        text: |
+          He looks at the crowd in his lane. "I hope he's got cups," says Ignacy Sowa.
+    choices:
+      - text: "Go up, by the forest path."
+        requires: {no_note: EVERYONE}
+        effects: [{note: LIGHT}]
+        to: 117
+      - text: "Go down, and call for the Pyrkas' sleigh."
+        requires: [{no_note: EVERYONE}, {note: SLEIGH}]
+        effects: [{note: LIGHT}]
+        to: 130
+      - text: "Go down, and ring the fire gong. Everybody should see this."
+        requires: {no_note: EVERYONE}
+        effects: [{note: LIGHT}]
+        to: 108
+      - text: "Go up, with the whole village behind you."
+        requires: {note: EVERYONE}
+        to: 128
+
+  # THE GONG --------------------------------------------------------------------------------------------------------
+
+  108:
+    title: The Fire Gong
+    text: |
+      It's a length of railway line, hung outside the engine shed, with a hammer on a chain. It's for fire and flood. Ringing it for anything else is two hundred złoty.
+
+      That's more than the post office pays you in a week.
+
+      "I could hit it by accident," says Tekla. "I'm a bear."
+    choices:
+      - text: "Ring it yourself."
+        to: 110
+      - text: "Save the fine. It's your post round: go door to door."
+        to: 109
+
+  109:
+    title: Special Delivery
+    effects:
+      - hp: "-2"
+    text: |
+      You know which gates stick. You know which dogs mean it. You've never done the round so fast, nor in the dark, nor with nothing in the bag.
+
+      "It's tonight," you say, at every door, "whatever it is. Bring what he asked you for."
+
+      And at every door they look at you, and then at some foolish thing standing ready in the corner, and they reach for their coats.
+    extra:
+      - requires: {no_note: SOWA}
+        text: |
+          There's one lamp left, in the last house before the forest. You tell yourself it's late.
+    choices:
+      - text: "Lead them all to the well."
+        to: 115
+
+  110:
+    title: Whatever He Asked For
+    effects:
+      - san: "+1"
+    text: |
+      It sounds like the end of a railway. Lamps go on from the bridge to the forest, and they all come out, in nightshirts and fur hats.
+
+      Every one of them is carrying something, and trying to look as if they weren't. There's a ladder, and a soup pot. There's a stack of grey blankets, with Mrs Kania from the co-op somewhere underneath.
+    extra:
+      - requires: {no_note: CRADLE}
+        text: |
+          The carpenter's got a cradle.
+      - requires: {no_note: SLEIGH}
+        text: |
+          A horse arrives from one side of the road, and a sleigh from the other.
+      - requires: {note: SLEIGH}
+        text: |
+          The Pyrka brothers arrive in one sleigh, both driving.
+      - requires: {no_note: SOWA}
+        text: |
+          Only the last lamp, by the forest, stays where it is.
+      - text: |
+          "*Well?*" says Sergeant Kulig of the militia, very loudly, like a man who's never been told a thing. "Where's the fire?" And they all look at you.
+    choices:
+      - text: "Read them Pan Leon's list, from top to bottom."
+        requires: {note: BABY}
+        to: 111
+      - text: "Tell them the last bus never came. Ask them who'd be on it."
+        requires: {note: BUS}
+        to: 112
+      - text: "Ask Ignacy Sowa to play them something."
+        requires: {note: SOWA}
+        to: 113
+      - text: "Lose your nerve, and say that your hand slipped."
+        to: 114
+      - text: "Tell them about the guest, as well as you can."
+        requires: [{no_note: BUS}, {no_note: BABY}, {no_note: SOWA}]
+        roll: {skill: [Persuade, Charm], success: 115, failure: 116}
+
+  111:
+    title: Roll Call
+    effects:
+      - san: "+1"
+    text: |
+      "One cradle, mended," you read.
+
+      "Here," says Antoni Gąsior, the carpenter, and pats it.
+
+      "Forty blankets."
+
+      "Here," says the heap that is Mrs Kania.
+
+      It's like the school register. They answer one by one: the rope, the loaf, the hot-water bottles, the horse. And as it goes on they begin to hear what it adds up to. An old woman in snow boots has started to laugh.
+    choices:
+      - text: "Read out the last line. One pair of boots, kept on."
+        to: 115
+
+  112:
+    title: Who'd Be On It
+    effects:
+      - san: "+1"
+    text: |
+      Nobody's thought of it. It's the snow, they say. It'll have stayed in town.
+
+      "But if it *didn't*," you say. "Who would you want to be on it?"
+
+      You can hear the stream, under the ice.
+
+      "Our Wojtek," says the carpenter's wife.
+
+      "Rozalia," say two old men, both at once.
+
+      "Nobody in particular," says Mrs Kania, and drops a blanket.
+    choices:
+      - text: "Ask them who it was that came to supper."
+        to: 115
+
+  113:
+    title: Star and Fiddle
+    effects:
+      - san: "+1"
+    text: |
+      He doesn't say anything. He puts the fiddle under his chin, next to your star, and plays the first line of the carol.
+
+      Hats come off. There are grown men here who haven't heard that fiddle since they were at school.
+
+      "He's *well*, then," whispers somebody. "We thought he didn't like us to knock."
+
+      "Forty-two doors," you tell them. "He came to every one of them, at the same minute. And you all let him in."
+    choices:
+      - text: "Ask them what they've got in their hands."
+        to: 115
+
+  114:
+    title: Your Hand Slipped
+    effects:
+      - san: "-2"
+    text: |
+      "Her hand slipped," somebody explains to somebody's grandfather, who's brought a trombone.
+
+      "That's two hundred złoty," says the Sergeant, but he doesn't write it down. He's got his whistle ready, and he looks as if he'd been hoping for more.
+
+      They all drift off home, slowly, one at a time. Nobody puts down what they're carrying. At every gate somebody stops, and looks back at you. And over the roofs, high above the forest, there's one small light on the hill.
+    choices:
+      - text: "Ring it again, and mean it."
+        to: 115
+      - text: "Let them sleep. Go up the forest path, just the few of you, and see what that light is."
+        effects: [{note: LIGHT}]
+        to: 117
+
+  115:
+    title: I Thought It Was Only Me
+    image: crowd
+    effects:
+      - note: EVERYONE
+      - note: CRADLE
+      - note: BLANKETS
+      - note: SLEIGH
+      - note: MIDWIFE
+      - note: LIGHT
+      - san: "+2"
+    text: |
+      For a moment nobody says a word. Everybody looks at what they're holding, and then at what everybody else is holding.
+
+      "I thought it was only me," says somebody at the back.
+
+      Wiktoria Mróz, the old midwife, shuts her bag with a snap. "A cradle," she says. "Blankets. Hot water. *Really*, you people." She points with her chin.
+
+      High on the black hill, by the old sheepfold, there's one small light. The whole village turns to face it.
+    choices:
+      - text: "Lead them up by the road, with the sleigh in front."
+        to: 130
+      - text: "Lead them up by the forest path, with the star in front."
+        to: 128
+      - text: "Stop on the way at the last house. Nobody's fetched Ignacy Sowa."
+        requires: {no_note: SOWA}
+        to: 96
+
+  116:
+    title: A Man Came to Supper
+    effects:
+      - san: "-2"
+    text: |
+      "A man came to supper," says somebody, when you've finished. "And so you rang the *gong*."
+
+      They're nice about it. They laugh, and wish you a good Christmas, and go in to get warm. But you notice that they take a long time to put down what they were carrying.
+
+      One old woman hasn't gone in. It's Wiktoria Mróz, the midwife, in coat and hat, with her black bag. She's looking up at the hill, where there's one small light.
+
+      "He told me to keep my boots on," she says. "Come along."
+    choices:
+      - text: "Go with her, up the forest path."
+        effects: [{note: MIDWIFE}, {note: LIGHT}]
+        to: 117
+      - text: "Call the Pyrkas' sleigh back, and take her up by the road."
+        requires: {note: SLEIGH}
+        effects: [{note: MIDWIFE}, {note: LIGHT}]
+        to: 130
+  # ---------------------------------------------------------------------------------------------------------------
+  # ACT FOUR: THE HILL. Late evening to midnight
+  # ---------------------------------------------------------------------------------------------------------------
+
+  # THE FOREST PATH -------------------------------------------------------------------------------------------------
+
+  117:
+    title: The Forest Path
+    image: forest
+    effects:
+      - hp: "-2"
+    text: |
+      Above the last house the path goes in under the trees. It's an hour to the old sheepfold, if you know the way and the way hasn't moved.
+
+      The wind comes down to meet you. It gets in among the points of the star, and the stub of candle lies down flat, and then there's no star. It's remarkable how dark it is without one.
+    extra:
+      - requires: {item: lantern}
+        text: |
+          The Sergeant's lantern makes one small yellow hole in it.
+      - requires: {note: CRADLE}
+        text: |
+          "Mind the cradle," says the Bear, somewhere behind you.
+      - requires: {note: SOWA}
+        text: |
+          Ignacy Sowa goes up the first slope like a goat. Jasiek, who's supposed to be one, is impressed.
+      - requires: {note: MIDWIFE}
+        text: |
+          "I've walked to every one of them," says Wiktoria Mróz. "I'm not stopping now for a bit of weather."
+    choices:
+      - text: "Put in the long candle."
+        requires: {item: long-candle}
+        to: 118
+      - text: "Find the way in the dark. You've carried the post up here all summer."
+        roll: {skill: Navigate, success: 119, failure: 120}
+      - text: "Look for the line of boot-prints that began at your own gate."
+        requires: {note: TRACKS}
+        to: 122
+
+  118:
+    title: The Long Candle
+    effects:
+      - san: "+2"
+    text: |
+      It takes the match at once. The flame stands straight up, as if somebody had had a word with the wind.
+
+      You turn the crank. The points go swinging over the snow, red and gold, red and gold. The trees step back on both sides. There's the path, as plain as a hall carpet, and there at the top of it is the other light, waiting for yours.
+
+      "That's never an ordinary candle," says Kuba.
+
+      "She was saving it," you say.
+    choices:
+      - text: "Walk up to the light."
+        to: 139
+
+  119:
+    title: The Split Beech
+    effects:
+      - san: "+1"
+    text: |
+      Left at the split beech, over the plank, and keep the stream on your bad side. Your feet have done it a hundred times, with the shepherd's newspapers.
+
+      You come out above the trees, all of you together, under more stars than anyone could need. The light is straight ahead. And below you on the right, where the road comes over the pass, there's something square and dark in the snow.
+
+      "That's a bus," says Tekla.
+    choices:
+      - text: "Go down and look at the bus."
+        to: 135
+      - text: "Go straight on to the light."
+        to: 139
+
+  120:
+    title: The Way Has Moved
+    effects:
+      - hp: "-1D3"
+    text: |
+      The path was here a moment ago. Now there's a fir tree where it was, and another one behind that, looking innocent.
+
+      "We've passed this one," says Pan Leon.
+
+      "You can't have," says the tree. No, that was Kuba.
+    choices:
+      - text: "Stand still, and listen for the dog."
+        roll: {skill: Listen, success: 121, failure: 125}
+      - text: "Keep going uphill. Up is a direction."
+        to: 125
+
+  121:
+    title: Burek
+    effects:
+      - san: "+1"
+    text: |
+      You don't need to listen long. Something large and white comes down through the trees and stops in front of you. It's a sheepdog, the size of a sofa. He looks you over, one after another, as though there were a list.
+
+      Then he takes hold of your sleeve, quite gently, and starts to walk.
+    choices:
+      - text: "Give him the Goat's sausage, and follow him."
+        requires: {item: sausage}
+        effects: [{lose: sausage}, {san: "+2"}, {hp: "+1"}]
+        to: 139
+      - text: "Follow your sleeve."
+        requires: {no_item: sausage}
+        to: 139
+
+  122:
+    title: The Line of Prints
+    text: |
+      There they are, beside the path, clean and deep, as if somebody had pressed them in with a spoon. They're the boots from your gate.
+
+      "What are you looking at?" says Tekla, and you understand that she can't see them.
+
+      They go along with the path as far as the split beech. There the path bends left. The prints go straight on, between two trees, where there's nothing at all that you remember.
+    choices:
+      - text: "Bend left with the path, and the others."
+        to: 119
+      - text: "Say you'll catch them up, and follow the prints."
+        to: 123
+
+  123:
+    title: Your Own Size
+    text: |
+      The others' voices get small behind you. The prints are just your size. You hadn't noticed. You put a foot in one, and it fits.
+
+      Then the trees stop, and there's a lane, and a gate, and a yard full of smooth snow. There's a window with a lamp in it. It isn't any house you know, and you know them all.
+
+      It ought to be nearly midnight. But the sky's only just getting dark, and there's one star out, small, and very sure of itself.
+    choices:
+      - text: "Go in at the gate, and knock."
+        to: 124
+      - text: "Turn round, and run, and catch the others up at the split beech."
+        to: 119
+
+  124:
+    title: The One at the Door
+    ending: wonder
+    text: |
+      You stamp the snow off your boots, politely. The door opens.
+
+      There's a table, and a lamp, and an old man, and a woman with a ladle. They stare at you as if they knew your face, and couldn't think where from.
+
+      "There's a place," says the woman. "Sit."
+
+      You hang up your hat. The nail you choose makes the old man catch his breath. You sit down at the empty place, and you blow on your soup.
+
+      It's very good soup. They don't ask your name. You look round the kitchen, at the ladder behind the door, and the boots by the stove, and all at once you know exactly what to ask them for. It's going to sound very odd.
+    extra:
+      - text: |
+          You'll be home by midnight. You're fairly sure of it. There are only forty or fifty houses, and it turns out that you can do them all at once.
+
+  125:
+    title: Closed for Stocktaking
+    effects:
+      - hp: "-1"
+    text: |
+      You've gone up, all right. You've gone up past the sheepfold, and all the way to the pass. There's nothing here but the road, a great deal of sky, and the hill hostel.
+
+      There's a board on the door. CLOSED FOR STOCKTAKING. But one window's lit. And from up here you can see the other light, the small one on its pole, ten minutes down the hill.
+    choices:
+      - text: "Knock anyway."
+        to: 126
+      - text: "The board says closed. Go down to the light."
+        effects: [{hp: "-1"}]
+        to: 139
+
+  126:
+    title: Two Hundred Spoons
+    effects:
+      - hp: "+3"
+    text: |
+      "Come in, come in," says Mr Dudek, the warden. "Nobody ever knocks." He's been counting spoons since noon. "There ought to be a hundred and ninety-nine. I had a guest, when the star came out. I gave him his soup, and I washed up, and ever since then I've had two hundred."
+
+      "Did anybody else come by?" you ask.
+
+      "There were voices, about four. By the time I got to the door they'd read the board, and gone." He looks at the board. He looks at it for some time. "I only put it up because of the *spoons*," he says.
+    choices:
+      - text: "Tell him to bring the spoons, and come along."
+        effects: [{note: SPOONS}]
+        to: 139
+      - text: "Offer to count them with him. Just once."
+        requires: [{no_note: MIDWIFE}, {no_note: SOWA}]
+        to: 127
+
+  127:
+    title: Stocktaking
+    ending: bizarre
+    text: |
+      It comes to two hundred. You count again, for safety, and get two hundred and one.
+
+      Pan Leon believes there's an error of method. He sorts them by length. Kuba sorts them by mouth. At midnight there's singing somewhere down the hill, and a light going to and fro, and for a moment everyone looks up.
+
+      "A hundred and forty," says Mr Dudek. "Don't anybody speak to me."
+
+      It's getting light when you finish. The answer's two hundred and six, and nobody can explain it.
+    extra:
+      - text: |
+          Six more than there should be, for five carolers and a warden. Somebody had been laying you places all night. You never looked up from the spoons.
+
+  128:
+    title: Lamps in the Forest
+    image: procession
+    effects:
+      - hp: "-1"
+      - san: "+2"
+    text: |
+      You go first, with the star, and the whole village comes after you with its lamps. They go winding up through the black trees like a necklace being pulled out of a pocket.
+
+      Somebody has begun the first verse, a long way back. It takes a while to reach you. By the time it does, the tail's on the second.
+
+      Your grandmother is about halfway down the line, in Grandfather's boots.
+    extra:
+      - requires: {note: SOWA}
+        text: |
+          There's a lamp for every house. You count. Forty-two. Up near the front there's a fiddle.
+      - requires: {no_note: SOWA}
+        text: |
+          There's a lamp for every house but one. You try not to count.
+    choices:
+      - text: "Drop back, and walk with Grandmother."
+        to: 129
+      - text: "Stay in front, and keep the star turning."
+        to: 139
+
+  129:
+    title: What Grandmother Knew
+    effects:
+      - gain: long-candle
+      - hp: "+1"
+    text: |
+      "Did you know?" you say. "About *him*?"
+
+      "Fifty years your grandfather came home on this night, and wrote in a little book, and thought I was asleep." She isn't even out of breath. "I'll tell you what I know. It's no trouble to let in somebody you love. Any fool can do that. It's when you let him in *first*, and find out afterwards. And tonight everyone did, all at the same minute. I should think that's a great deal of warm air to let out into the world at once."
+
+      She makes sure that you've got the long beeswax candle. Then she gives you a push.
+
+      "Go on. They can't see where they're going."
+    choices:
+      - text: "Run back up to the front."
+        to: 139
+
+  # THE ROAD --------------------------------------------------------------------------------------------------------
+
+  130:
+    title: Share and Share Alike
+    effects:
+      - note: RODE
+      - hp: "-1"
+    text: |
+      Franek Pyrka has the left rein, and his brother Stach has the right. It's the only way they could agree on it. The bells are ringing, and the road goes up in front of you, white and empty, round one bend after another.
+
+      "Left!" says Franek.
+
+      "Right!" says Stach.
+
+      The horse, who's older than either of them in spirit, looks round at you.
+    extra:
+      - requires: {note: EVERYONE}
+        text: |
+          Behind you comes everybody else, on foot, with lamps. You can hear them singing at the bend below.
+      - requires: [{note: MIDWIFE}, {no_note: EVERYONE}]
+        text: |
+          Wiktoria Mróz sits up behind with her bag, and tells the horse to bear down.
+      - requires: [{note: SOWA}, {no_note: EVERYONE}]
+        text: |
+          Ignacy Sowa has got his fiddle out. The horse prefers something brisk.
+    choices:
+      - text: "Take both the reins yourself."
+        roll: {skill: Drive Sleigh, success: 131, failure: 133}
+      - text: "Let the horse decide."
+        to: 132
+
+  131:
+    title: Both Reins
+    effects:
+      - san: "+2"
+    text: |
+      You've driven the post cart since you were fifteen. This is the post cart, with bells on.
+
+      The horse puts his ears forward. The bends come round, one after another, and the runners sing. On each side of you an old man is holding on to his hat, and, though he'd never admit it, to his brother.
+
+      "Rozalia would have loved this," shouts Stach.
+
+      "She'd have wanted to *drive*," shouts Franek.
+    choices:
+      - text: "Go on up to the pass."
+        to: 135
+
+  132:
+    title: The Horse Decides
+    effects:
+      - san: "+1"
+    text: |
+      You lean forward, and lift both the reins off his back.
+
+      He thinks about it for a moment. Then, at the fourth bend, he turns off the road altogether. He goes up a track that nobody's used since summer, between two rocks, and through somebody's gate.
+
+      "He used to fetch the cheese down," says Franek.
+
+      "From Gałka's," says Stach.
+
+      "From the old *sheepfold*," they both say, and stare at each other. Straight ahead, over the horse's ears, there's one electric bulb, shining on a pole.
+    choices:
+      - text: "Let him take you all the way to the door."
+        to: 139
+
+  133:
+    title: A Short Stop
+    effects:
+      - hp: "-1D3"
+    text: |
+      The horse goes left. The road goes right. The sleigh thinks it over, and lies down on its side.
+
+      "Well, that's not how *I'd* have done it," says Franek, out of the snow.
+
+      "Nor me," says Stach.
+
+      They look at each other, astonished. They're still agreeing with each other, warmly, about everything you did wrong, when the sleigh's back on its runners.
+    choices:
+      - text: "Go on up to the pass."
+        to: 135
+
+  134:
+    title: An Inspection of the Road
+    effects:
+      - note: KULIG
+      - hp: "-1D3"
+    text: |
+      "I'm inspecting the road," says Sergeant Kulig, when you find him walking beside you. "It's within my duties."
+
+      It's seven kilometres by the bends. The Sergeant cuts straight up between them, by a way that he describes as official. He tramps a track for you. Behind him comes the Bear, then the Beast, then the Goat on the Beast's shoulders. Whenever anybody slows down, Pan Leon plays a polka.
+
+      At the fifth crossing the Sergeant says, "She'll say I'm thin."
+
+      "Who will?"
+
+      "Nobody," says the Sergeant, and walks faster.
+    choices:
+      - text: "Go on up to the pass."
+        to: 135
+
+  135:
+    title: The Last Bus
+    effects:
+      - note: BUS
+    text: |
+      It's sitting in a drift just below the pass, up to its headlamps, with a hat of snow on. There's nobody in it.
+
+      A strip of tickets has been stuck behind the windscreen, with pencil on the back. *GONE TO THE OLD SHEEPFOLD. ONE LADY VERY NEAR HER TIME. Sorry about the timetable. Z. Bąk, driver.*
+
+      A trodden track leads off across the hill. At the other end of it, ten minutes away, there's one electric bulb, shining on a pole.
+    choices:
+      - text: "Follow the track to the light."
+        to: 139
+      - text: "Look along the luggage rack first."
+        roll: {skill: Spot Hidden, success: 136, failure: 137}
+      - text: "Climb into the driver's seat, and lean on the horn."
+        requires: {no_note: EVERYONE}
+        to: 138
+
+  136:
+    title: A Knot
+    effects:
+      - note: LUGGAGE
+      - san: "+2"
+    text: |
+      There's a cardboard suitcase at the back, tied up with blue string. You know that string. You'd know that knot in the dark. You've been picking it open since you were four.
+
+      The label says WRONA, ZIMNA WOLA.
+
+      You have to sit down on the step of the bus.
+
+      "What is it?" says Tekla.
+
+      "The furnace doesn't stop," you say, stupidly. "It *never* stops for Christmas."
+    choices:
+      - text: "Run."
+        to: 139
+
+  137:
+    title: Buttons
+    effects:
+      - gain: buttons
+    text: |
+      You find one galosh, a string bag with a herring in it, and a flat case covered in leather. The case falls open on the seat.
+
+      It's full of buttons. There are brass ones, and bone ones, and little glass ones like drops of jam, all sewn on to cards. GUZIK, says the label. ŁÓDŹ.
+
+      "Somebody'll be missing that," says Tekla.
+    choices:
+      - text: "Take it along, and follow the track to the light."
+        to: 139
+
+  138:
+    title: Twenty Past Four
+    effects:
+      - hp: "-1"
+      - san: "+2"
+    text: |
+      *Toot, toot.*
+
+      It goes down the valley, and round it, and comes back. There isn't a house in Zimna Wola that hasn't been listening for that horn since twenty past four.
+
+      Far below you a door opens, and then another. You see the lamps come together at the well, and start to climb. You wait, and flash the headlamps, to show them the way.
+    extra:
+      - requires: {note: RODE}
+        text: |
+          Franek and Stach turn the sleigh round, and go down to fetch the slow ones. They're back with a full load, and they've only argued twice.
+      - requires: {no_note: RODE}
+        text: |
+          The first up is a horse and sleigh, with the Pyrka brothers driving half of it each, on top of a mountain of blankets.
+      - requires: {no_note: CRADLE}
+        text: |
+          Antoni Gąsior, the carpenter, has a cradle on his shoulder.
+      - requires: {note: MIDWIFE}
+        text: |
+          "About time," says Wiktoria Mróz, beside you. "Where is she?"
+      - requires: {no_note: MIDWIFE}
+        text: |
+          Wiktoria Mróz, the old midwife, climbs down with her bag. "Well?" she says. "Where is she?"
+    choices:
+      - text: "Lead them all along the track to the light."
+        effects: [{note: EVERYONE}, {note: CRADLE}, {note: BLANKETS}, {note: SLEIGH}, {note: MIDWIFE}, {note: LIGHT}]
+        to: 139
+
+  # THE SHEEPFOLD ---------------------------------------------------------------------------------------------------
+
+  139:
+    title: The Light on the Hill
+    image: fold
+    text: |
+      So this is it. It's a long, low shed of old planks, with snow up to its eaves. In front of it stands a brand-new electric pole, and on the pole there's one bare bulb. It shines down on a trampled patch of snow, as if something were about to begin there.
+
+      Warmth is coming out through the cracks, and the smell of sheep, and voices.
+    extra:
+      - requires: {no_item: long-candle}
+        text: |
+          You trim the stub of candle in the star. There isn't much of it left.
+      - requires: {note: SKIERS}
+        text: |
+          Three pairs of skis are standing in the drift by the door.
+      - requires: {note: EVERYONE}
+        text: |
+          Behind you the whole village has stopped singing. They're all holding what they brought, and nobody wants to be the one to knock.
+      - text: |
+          You're the Star. It's you, then.
+    choices:
+      - text: "Knock."
+        to: 143
+      - text: "Sing."
+        roll: {skill: Singing, success: 140, failure: 141}
+      - text: "Put your eye to a crack first."
+        to: 142
+
+  140:
+    title: Flat on the High Note
+    effects:
+      - san: "+3"
+    text: |
+      You turn the star, and you sing the first verse by yourself.
+
+      Inside, everything goes quiet. Then, somewhere at the back, a man's voice joins in. It's flat on the high note. It's always been flat on the high note, as long as you've been alive.
+
+      You stop singing. You can't help it.
+
+      The door opens so fast that it hits the wall.
+    choices:
+      - text: "Go in."
+        to: 143
+
+  141:
+    title: The Sheep Know It
+    effects:
+      - san: "-1"
+    text: |
+      You sing. Your nose is running, and your lips are numb, and it comes out mostly as steam.
+
+      Sixty sheep join in, with feeling.
+
+      "That's *our* carol!" shouts somebody inside, over the top of them. "Open the door, somebody, that's *ours*!"
+    choices:
+      - text: "Go in."
+        to: 143
+
+  142:
+    title: Counting
+    effects:
+      - note: GLIMPSE
+    text: |
+      There's a lantern, and hay, and sheep. There are people sitting round it with their backs to you, all collars and hats. You count the hats, because you're a Wrona. There's the shepherd, and fourteen more.
+
+      The fourteenth is at the very end, by the wall. He has hung his cap on a nail. He's blowing on a spoon.
+
+      He looks up, straight at the crack, straight at you. He puts one finger to his lips.
+
+      You blink. You count again. There's the shepherd, and thirteen more. The cap's still there, on the nail.
+    extra:
+      - requires: {note: SKIERS}
+        before: true
+        text: |
+          Three men in frosted spectacles are explaining something to a sheep. You leave them out of it.
+    choices:
+      - text: "Knock."
+        to: 143
+
+  143:
+    title: The Furnace
+    image: furnace
+    effects:
+      - hp: "+3"
+      - san: "+3"
+    text: |
+      It's as warm as bread in there, with sixty sheep breathing. Everybody looks round. And a man in a steelworker's jacket gets up out of the hay, so fast that his hat falls off.
+
+      "Hania?" says your father.
+
+      "They let the furnace go *out*," says your mother. She's already doing up your top button. "Eight years, and it's never once gone out. They sent the whole shift home! And then the bus went into a drift. Oh, look at you. Look at you, with the star."
+    extra:
+      - requires: {note: LUGGAGE}
+        text: |
+          You've had ten minutes to get ready for this, ever since you saw the knot. It hasn't helped at all.
+    choices:
+      - text: "Hold on to both of them, and look round at the others."
+        to: 144
+      - text: "Wipe your face, and ask the shepherd what happened."
+        to: 145
+      - text: "Go to the girl who's lying at the back, in the hay."
+        to: 146
+
+  144:
+    title: Everybody He Looked Like
+    effects:
+      - note: KIN
+      - san: "+2"
+    text: |
+      It's a very noisy minute.
+
+      A man in dam-builder's boots has lifted the Bear clean off the ground, straw and all. The Goat's on his shoulders. Pan Leon's daughter has got hold of her father's notebook, and is correcting his sums. A thin man called Emil is counting four złoty into the paw of the Beast.
+
+      "It'd be six, with interest," says Kuba, and has to turn away.
+    extra:
+      - requires: {note: EVERYONE}
+        text: |
+          The village comes in behind you. A young soldier goes down under six small Gąsiors. Two old brothers take off their hats to a lady from Gdynia. "You're thin," says somebody's mother to Sergeant Kulig.
+      - requires: [{no_note: EVERYONE}, {note: CRADLE}]
+        text: |
+          "That's *our* cradle," says a young soldier, to the Bear. "Who mended it?"
+      - requires: [{no_note: EVERYONE}, {note: SHAVINGS}, {no_note: CRADLE}]
+        text: |
+          "Is Mama still feeding people?" says a young soldier with the carpenter's eyebrows.
+      - requires: [{no_note: EVERYONE}, {note: RODE}]
+        text: |
+          Two old brothers have taken their hats off to a lady from Gdynia. "You walked," says one of them. "I'd walk it again," she says.
+      - requires: [{no_note: EVERYONE}, {note: WALL}, {no_note: RODE}]
+        text: |
+          "Are my brothers speaking?" says a lady in a good hat, from Gdynia.
+      - requires: [{no_note: EVERYONE}, {note: KULIG}]
+        text: |
+          "You're thin," says an old lady to Sergeant Kulig. "I *said* so," says the Sergeant.
+      - requires: [{no_note: EVERYONE}, {note: SWITCH}]
+        text: |
+          "Is Wilk all right?" says a girl called Krysia. "He gets so worried about bulbs."
+      - requires: [{no_note: EVERYONE}, {note: BUCKETS}]
+        text: |
+          The bus driver really does have remarkable ears.
+      - text: |
+          "It's *them*," says Jasiek. "It's everybody he looked like."
+    choices:
+      - text: "Go to the girl who's lying at the back, in the hay."
+        to: 146
+      - text: "Tell the bus driver there's post for him."
+        requires: {item: letter}
+        to: 150
+      - text: "Go and talk to the small man with the hat, whom nobody has hugged."
+        requires: {no_note: HATS}
+        to: 151
+      - text: "Ask the shepherd how they all got here."
+        requires: {no_note: FOURTEEN}
+        to: 145
+
+  145:
+    title: One Place Laid
+    portraits: [galka]
+    effects:
+      - note: FOURTEEN
+      - note: GLIMPSE
+    text: |
+      "I'd laid one place," says Maciej Gałka. "Same as always. The star comes out, there's a knock, and it's a *bus*. Thirteen of them. I could have sworn I let in fourteen." He scratches the dog. "That isn't my cap, for a start."
+
+      There's a cap on a nail by the far wall, with nobody under it.
+
+      "Your grandfather used to say there's somebody who'd knock at every door at once, if there was ever a year when none of them was shut. And then, he said, you'd better stand back."
+
+      "Why? What happens?"
+
+      The shepherd looks round his shed, at all of it. "This," he says. "I should think."
+    extra:
+      - requires: {note: LIST}
+        text: |
+          "At the same minute," says Pan Leon. He closes his notebook. He looks like a man who's been given an orange.
+      - requires: {item: sausage}
+        text: |
+          Burek has smelled the Goat's sausage. You let him have it. It seems fair.
+    choices:
+      - text: "Look round at the others."
+        requires: {no_note: KIN}
+        effects: [{lose: sausage}]
+        to: 144
+      - text: "Go to the girl who's lying at the back, in the hay."
+        effects: [{lose: sausage}]
+        to: 146
+
+  146:
+    title: Very Near Her Time
+    text: |
+      Her name's Basia. She's twenty-two, and they were only on their way to her mother's. Staszek, her husband, is holding her hand and her hat. He's gone the colour of candle wax.
+    extra:
+      - requires: {note: MIDWIFE}
+        text: |
+          Wiktoria Mróz has her sleeves rolled up already. Now, at last, she takes her boots off. "Good evening, dear," she says. "I've been expecting you."
+      - requires: {no_note: MIDWIFE}
+        text: |
+          A stout old lady in black is rolling up her sleeves. "I've had six," she says. "How hard can it be? Somebody boil something."
+      - requires: {item: orange}
+        text: |
+          "I've wanted an orange for nine months," says Basia, through her teeth. Jasiek nudges you. You put it in her hand, and she laughs until she has to stop.
+      - requires: {item: lantern}
+        text: |
+          You hang up the Sergeant's lantern, on the Sergeant's rope. It helps. It isn't enough.
+      - requires: {note: EVERYONE}
+        text: |
+          The doorway's full of people with lamps. Every one of the lamps is lighting somebody's back.
+      - text: |
+          "I can't see my own hands back here," says the voice with the sleeves. "Is there *no* light?"
+    choices:
+      - text: "Hold the star over them. The long candle has hours in it."
+        requires: {item: long-candle}
+        effects: [{lose: orange}]
+        to: 147
+      - text: "Hold the star over them, for as long as your arms will last."
+        requires: [{item: star}, {no_item: long-candle}]
+        effects: [{lose: orange}]
+        roll: {skill: [STR, CON], success: 147, failure: 148}
+      - text: "Hang the star on a beam, and take Staszek and the other useless people outside."
+        requires: {item: star}
+        effects: [{lose: orange}]
+        to: 149
+      - text: "Leave them the star, borrow the shepherd's sledge, and fetch the village."
+        requires: {no_note: EVERYONE}
+        effects: [{lose: orange}]
+        to: 152
+
+  147:
+    title: Red and Gold
+    effects:
+      - san: "+2"
+    text: |
+      You hold it up, and you turn the crank. The light goes round the old planks, red and gold, over the hay and the hats and the long serious faces of the sheep. It doesn't stick. It's stuck at the quarter turn all your life, and tonight it goes round like a planet.
+
+      "Don't stop," says Basia.
+
+      So you don't.
+
+      You've no idea how long it is. Somewhere behind you your father's humming, flat, and your mother's telling him to hush.
+    choices:
+      - text: "Keep turning."
+        to: 153
+
+  148:
+    title: Three Pairs of Hands
+    effects:
+      - san: "+2"
+    text: |
+      You hold it up, and you turn the crank. The light goes round, red and gold, over the hay and the hats and the long serious faces of the sheep.
+
+      At twenty to twelve your arms give out. The star dips, and you shut your eyes.
+
+      It doesn't fall. There's a big hand on the pole above yours, with a burn across the knuckles. There's a small one below.
+
+      "We've got it," says your mother. "You just turn."
+    choices:
+      - text: "Turn."
+        to: 153
+
+  149:
+    title: The Useless People
+    effects:
+      - note: OUTSIDE
+      - hp: "-1"
+    text: |
+      The men stand in the snow under the light bulb, stamping. Staszek asks every two minutes what that noise was. It's always a sheep.
+
+      Zenon Bąk, the bus driver, has apologised four times for the timetable.
+    extra:
+      - requires: {note: EVERYONE}
+        text: |
+          The rest of the village has squeezed in among the sheep, where it's warm, with its back politely turned.
+      - requires: {note: SKIERS}
+        text: |
+          The three astronomers are measuring the bulb. "Forty watts," whispers Docent Paluch. "*Exactly* forty."
+      - requires: {note: HATS}
+        text: |
+          Mr Guzik is sewing a button on somebody.
+      - requires: {no_note: HATS}
+        text: |
+          A little apart from the rest there's a small man in a thin coat, turning his hat round and round by the brim. Everyone else has got somebody. He's looking at the star through the cracks in the planks, like a boy outside a shop.
+    choices:
+      - text: "Tell the driver there's post for him."
+        requires: {item: letter}
+        to: 150
+      - text: "Go and talk to the small man with the hat."
+        requires: {no_note: HATS}
+        to: 151
+      - text: "Teach Staszek the carol, until the door opens, and somebody beckons."
+        to: 153
+
+  150:
+    title: Post
+    effects:
+      - lose: letter
+      - note: ZENON
+      - san: "+3"
+    text: |
+      "Zenon Bąk?"
+
+      "Yes?"
+
+      "Post."
+
+      He opens it where the light falls. It's only two lines. He reads them for about four minutes. He turns the page over, in case there's a third.
+
+      "I thought she liked the *town*," he says at last. And then, desperately, "What does a person say?"
+
+      Everyone thinks hard.
+
+      "*Single or return*," says Kuba.
+
+      Zenon Bąk begins to laugh, and then he has to sit down, and somebody pats him on the back.
+    extra:
+      - requires: {note: EVERYONE}
+        text: |
+          Not far off, Mrs Kania has become very busy with some blankets.
+    choices:
+      - text: "Go and talk to the small man with the hat."
+        requires: {no_note: HATS}
+        to: 151
+      - text: "Leave him to read it again, and go to the girl at the back, in the hay."
+        requires: {no_note: OUTSIDE}
+        to: 146
+      - text: "Stand there, grinning, until the door opens, and somebody beckons."
+        requires: {note: OUTSIDE}
+        to: 153
+
+  151:
+    title: In Buttons
+    portraits: [guzik]
+    effects:
+      - note: HATS
+    text: |
+      "And who's waiting for you?" you say.
+
+      "Oh, nobody," he says. "I'm in buttons." His name is Guzik, from Łódź, and nobody's expecting him anywhere until the third of January. He fell asleep, and missed his stop. "It's been the nicest evening," he says. "They gave me soup. I said there'd been a mistake, and they said there hadn't."
+    extra:
+      - requires: {item: buttons}
+        text: |
+          You give him back his sample case. He opens it, finds a brass button with a star on it, and sews it on your coat, there and then.
+      - text: |
+          He turns his hat round and round by the brim. "Where do people go, after?" says Mr Guzik.
+    choices:
+      - text: "Tell him there's a place laid at your house. Then go to the girl at the back."
+        requires: {no_note: OUTSIDE}
+        effects: [{note: GUZIK}, {lose: buttons}, {san: "+2"}]
+        to: 146
+      - text: "Tell him there's a place laid at your house. There always is."
+        requires: {note: OUTSIDE}
+        effects: [{note: GUZIK}, {lose: buttons}, {san: "+2"}]
+        to: 153
+      - text: "Say you expect the bus will be running by morning, and go to the girl at the back."
+        requires: {no_note: OUTSIDE}
+        effects: [{lose: buttons}, {san: "-1"}]
+        to: 146
+      - text: "Say you expect the bus will be running by morning."
+        requires: {note: OUTSIDE}
+        effects: [{lose: buttons}, {san: "-1"}]
+        to: 153
+
+  152:
+    title: Three Kilometres in Four Minutes
+    effects:
+      - note: EVERYONE
+      - note: CRADLE
+      - note: BLANKETS
+      - note: SLEIGH
+      - note: MIDWIFE
+      - note: LIGHT
+      - hp: "-1D3"
+    text: |
+      You don't steer a shepherd's sledge. You sit on it, and make promises.
+
+      The forest goes by. So does a fence, or part of one. You come down the lane at a speed the post has never reached, shouting, "The bus! It's the *bus*! They're all up at the old sheepfold!" And every door in Zimna Wola flies open, as if they'd been standing behind them with their coats on.
+
+      They had.
+
+      It's an hour back up, with lamps, at the head of everybody. They've brought whatever he asked them for. Behind you somebody's carrying a soup pot, and somebody else a trombone.
+    extra:
+      - requires: {no_note: SOWA}
+        text: |
+          The last house was the first you came to. A window went up. "Is it the carolers?" called an old voice. "*Yes!*" you shouted, going by on one runner. "Bring your fiddle!"
+      - text: |
+          You get to the shed at five to twelve.
+    choices:
+      - text: "Go in, with everybody."
+        requires: {note: SOWA}
+        to: 153
+      - text: "Go in, with old Ignacy Sowa holding your arm."
+        requires: {no_note: SOWA}
+        effects: [{note: SOWA}]
+        to: 153
+
+  153:
+    title: Midnight
+    image: midnight
+    effects:
+      - san: "+3"
+    text: |
+      At midnight everything in the shed stops, even the chewing. The star goes round.
+
+      Then there's a small, furious cry, and sixty sheep answer it all together.
+
+      "It's a girl," says somebody. "Three kilos ten. Listen to *that*."
+    extra:
+      - requires: {note: CRADLE}
+        text: |
+          They put her in the cradle. It rocks without a sound. It's just the right size, and so's she.
+      - requires: {no_note: CRADLE}
+        text: |
+          There's no cradle, so they fill a feed box with clean hay, and put her in that. She seems to think it's the best there is.
+      - requires: {item: bootees}
+        text: |
+          You deliver the yellow bootees. They fit. Of course they fit.
+      - requires: {note: BLANKETS}
+        text: |
+          There are blankets for the baby, and for her mother, and then for the sheep.
+      - requires: {note: SKIERS}
+        text: |
+          The three astronomers come in with their hats in their hands. It's all they had with them, they say: a brass lens, a packet of real coffee, and a tin of camphor rub.
+      - text: |
+          "We hadn't thought of a name," says Staszek, who has sat down very suddenly. "We'd only thought of boys."
+    choices:
+      - text: "Look at Ignacy Sowa. He seems to have a name on the tip of his tongue."
+        requires: {note: SOWA}
+        effects: [{note: JADWIGA}, {lose: bootees}]
+        to: 154
+      - text: "Leave them to look at her. There's no hurry."
+        effects: [{lose: bootees}]
+        to: 155
+
+  154:
+    title: A Name Going Spare
+    effects:
+      - san: "+2"
+    text: |
+      "Jadwiga," says Ignacy Sowa. "It was my wife's." He hasn't said it aloud for some time. You can hear him finding out that it still works.
+
+      "Jadwiga," says Basia, trying it on the baby. The baby stops crying to listen.
+
+      "It's a good one," he says. "It's hardly been used."
+    choices:
+      - text: "Let him hold her."
+        to: 155
+
+  155:
+    title: What the Animals Say
+    text: |
+      On Christmas Eve, at midnight, the animals can talk. Everyone knows that. So the whole shed waits, politely, to hear.
+
+      An old ewe looks at the baby for a long time.
+
+      "*Meh*," she says.
+
+      "It depends how you take it," says Pan Leon.
+
+      Then everybody's laughing, and passing round bread and somebody's plum brandy.
+    extra:
+      - requires: {item: poppy-cake}
+        text: |
+          Your grandmother's poppy-seed cake goes round twice.
+      - requires: {note: SPOONS}
+        text: |
+          Mr Dudek goes round with the spoons. It comes out exactly right. He counts again, to be sure.
+      - requires: {item: buttons}
+        text: |
+          You've found who belongs to the buttons. He's a small man called Guzik, and he insists on sewing one on your coat.
+      - requires: {item: letter}
+        text: |
+          There's still a letter inside your coat. You put it into the bus driver's hand, and he takes it outside to read, where the light is.
+      - text: |
+          Somebody has put the star back into your hand. The night isn't quite finished.
+    choices:
+      - text: "Sing the last verse, with everybody."
+        requires: [{note: VERSE}, {note: EVERYONE}]
+        to: 157
+      - text: "Sing the last verse, for whoever's here."
+        requires: [{note: VERSE}, {no_note: EVERYONE}]
+        to: 158
+      - text: "Start the carol, and give them the two lines that the Sergeant's mother sings."
+        requires: [{note: HUSHED}, {no_note: VERSE}, {note: SOWA}, {note: EVERYONE}]
+        to: 157
+      - text: "Start the carol, and give Ignacy Sowa the two lines that the Sergeant knew."
+        requires: [{note: HUSHED}, {no_note: VERSE}, {note: SOWA}, {no_note: EVERYONE}]
+        to: 158
+      - text: "Start the carol with everybody, and see if the last verse comes."
+        requires: [{no_note: HUSHED}, {no_note: VERSE}, {note: SOWA}, {note: EVERYONE}]
+        roll: {skill: Singing, success: 157, failure: 159, bonus: 1}
+      - text: "Start the carol with Ignacy Sowa, and see if the last verse comes."
+        requires: [{no_note: HUSHED}, {no_note: VERSE}, {note: SOWA}, {no_note: EVERYONE}]
+        roll: {skill: Singing, success: 158, failure: 163, bonus: 1}
+      - text: "Start the carol, with the whole village."
+        requires: [{no_note: SOWA}, {note: EVERYONE}]
+        to: 159
+      - text: "Go out to Engineer Wilk, who's standing under his bulb with a spanner."
+        requires: [{note: SWITCH}, {note: EVERYONE}]
+        to: 160
+      - text: "Find Mr Guzik, and tell him it's time for supper."
+        requires: {note: GUZIK}
+        to: 161
+      - text: "Look for the cap on the nail."
+        requires: {note: GLIMPSE}
+        to: 156
+      - text: "Walk home down the hill, between your mother and your father."
+        to: 163
+
+  156:
+    title: The Nail
+    text: |
+      The nail's there. The cap isn't.
+
+      By the wall at the very end there's a bowl, scraped clean, with a spoon in it. The little back door of the shed is open, just by a hand. Outside, a line of prints goes off across the top of the hill. They're the same boots.
+
+      Nobody else has noticed. They're all looking at the baby, as they should be.
+    choices:
+      - text: "Slip out, and follow them as far as the edge of the light."
+        to: 162
+      - text: "Let him go. Wash up his bowl, and walk home with your mother and father."
+        to: 163
+
+  # ---------------------------------------------------------------------------------------------------------------
+  # ENDINGS
+  # ---------------------------------------------------------------------------------------------------------------
+
+  157:
+    title: Every Door
+    ending: joy
+    text: |
+      The fiddle starts it. Then it's the accordion, and then it's all of them, with the sheep for a bass. When the second verse runs out nobody stops. It was there all the time. They only had to be in the same room.
+
+      *Now the snow has hushed the lane, / Now the star comes round again.*
+
+      *Who's that sitting in the chair? / You, my dear. We kept it there.*
+
+      They go down the hill at two in the morning, with the baby in the sleigh. And not one house in Zimna Wola shuts its door that night. People go in and out of each other's kitchens till it's light, and nobody can find an empty place to lay.
+    extra:
+      - requires: {note: COUNTED}
+        text: |
+          You write it in Grandfather's notebook, under all the others. *1962. All.*
+      - requires: {note: ZENON}
+        text: |
+          On the last bend Zenon Bąk is heard to say, "*Single*, please," and Mrs Kania is heard to say yes.
+      - requires: {note: JADWIGA}
+        text: |
+          Ignacy Sowa plays little Jadwiga the whole way down.
+      - requires: {note: GUZIK}
+        text: |
+          Mr Guzik is in every kitchen, one after another, being fed.
+      - text: |
+          Who was he? There are forty-two answers, and you've heard them all. You think they're probably all right.
+
+  158:
+    title: The Last Verse
+    ending: joy
+    text: |
+      There are only a few of you, and a lot of sheep. Ignacy Sowa tucks the fiddle under his chin.
+
+      *Now the snow has hushed the lane, / Now the star comes round again.*
+
+      *Who's that sitting in the chair? / You, my dear. We kept it there.*
+
+      When it's over your mother says, "So *that's* how it ends," and Basia says, "Again."
+
+      You sing it all the way down the hill in the morning. At every gate somebody's standing with a coat over their nightshirt, staring at who you've brought. By the time you reach the bridge the whole village knows it. They say they always did.
+    extra:
+      - requires: {note: COUNTED}
+        text: |
+          You write it in Grandfather's notebook, so that it's written down somewhere. Then you write, *1962. All.*
+      - requires: {note: JADWIGA}
+        text: |
+          The baby Jadwiga slept through it. She'll have plenty of other chances.
+      - requires: {note: ZENON}
+        text: |
+          Zenon Bąk sings the loudest, in the direction of the co-op.
+      - requires: {note: GUZIK}
+        text: |
+          Mr Guzik hums along. He's going the wrong way for Łódź, and he doesn't mind at all.
+      - text: |
+          Next year, you decide, you'll knock at the last house first.
+
+  159:
+    title: All the Way Up, All the Way Down
+    ending: joy
+    text: |
+      You sing the first verse, and the second, which is about soup. Then somebody remembers that there *is* soup. It isn't easy to sing with your mouth full. A whole village and sixty sheep manage it.
+
+      They go down at two in the morning, in a long line of lamps, with the baby in the sleigh and the star in front.
+    extra:
+      - requires: {note: SPOONS}
+        text: |
+          Everybody up there has a spoon. Mr Dudek is in tears.
+      - requires: {note: ZENON}
+        text: |
+          Zenon Bąk walks beside Mrs Kania, not saying a word, and it's the best conversation either of them has ever had.
+      - requires: {no_note: SOWA}
+        text: |
+          At the last house the lamp's still lit. You hold up your hand, and the whole line stops. This time you go up the swept path, and you knock. "You're late," says Ignacy Sowa, in his bow tie. He opens the door as wide as it'll go.
+      - requires: {note: SOWA}
+        text: |
+          "It'll come," says Ignacy Sowa, about the last verse, with a child asleep on each arm. "What's your hurry? We've got next year."
+      - requires: {note: GUZIK}
+        text: |
+          Mr Guzik carries your star for a bit. He says it's the best thing he has ever been trusted with.
+      - text: |
+          You were nineteen, and you carried the star. You say so to everybody, for the rest of your life.
+
+  160:
+    title: The Plan of the Right Village
+    ending: joy
+    text: |
+      Krysia's holding the lantern for him. "It's the junction," says Wilk, up the pole. "They joined us up backwards. If I just move *this* to *here*..."
+
+      "It isn't supposed to be until the first of January," calls the Sergeant.
+
+      "*Clunk*," says Wilk.
+
+      The bulb over your head goes out. For a moment there's nothing but stars.
+
+      Then, at the bottom of the valley, the bridge lights up. Then it's the co-op, and the smithy, and the school. It comes up the lane towards you, house by house, window by window, until the whole of Zimna Wola is lying in the snow like something spilled out of a jewel box. And nobody's even at home. They're all up here, saying *oh*.
+    extra:
+      - requires: {note: SKIERS}
+        text: |
+          "Put your pencil away, Kos," says Docent Paluch softly. "Just look."
+      - text: |
+          In the dark behind you a match is struck, and somebody lights your candle again. "We'll still want that one," says your grandmother.
+
+  161:
+    title: A Place for Mr Guzik
+    ending: tender
+    text: |
+      He says he couldn't possibly. He says it four times, all the way down the hill, while your father carries his case.
+
+      There's a bowl standing ready at the empty place, in your grandmother's kitchen. She ladles out the soup. "You'll have come a long way," she says. She doesn't ask who he is. "Sit."
+
+      He hangs his hat on the third nail. Nobody told him.
+
+      He stays till the third of January. He sews a button on everything in Zimna Wola that will hold still. He's back the next Christmas Eve, and the one after that, and by then there's a hook by the stove that everyone calls Guzik's.
+    extra:
+      - requires: {note: JADWIGA}
+        text: |
+          Every year he brings a card of glass buttons for little Jadwiga.
+      - text: |
+          You still lay the empty place, of course. You just have to lay it next to his.
+
+  162:
+    title: The Edge of the Light
+    ending: wonder
+    text: |
+      He's standing just where the light stops, with his cap on and his collar up, looking down into the next valley. It's dark down there. There are a great many chimneys.
+
+      He turns round.
+
+      For a moment he's Grandfather. Then he's your father, and Ignacy Sowa, and somebody's sister, and a sailor, and a very old dog. And then he's only a man in a big coat, whose face you'd know anywhere.
+
+      You want to ask him. You've got the whole question ready.
+
+      He looks at the star in your hand. It's still turning. You aren't touching it. He nods, as one does to somebody in the same trade, and he touches his cap.
+    extra:
+      - text: |
+          Then he goes on down the other side. Somewhere below there's a very polite stamping of boots, and a knock, and all along the valley, one after another, the doors begin to open.
+
+  163:
+    title: Three Pairs of Boots
+    ending: home
+    text: |
+      You go down through the forest in the small hours, with your mother on one side of you and your father on the other, and the star across your shoulder. Your father blows on his hands. It's just how somebody blew on his soup.
+
+      "We'd missed the bus, you know," says your mother. "Only there was a man standing in front of it, doing up his bootlace, so it couldn't go. He had such a nice face. I keep trying to think who he was like."
+    extra:
+      - requires: {no_note: SOWA}
+        text: |
+          The last house has its lamp lit. You stop at the gate. The carolers have tiptoed past it for eleven years. "Wait for me," you say, and you go up the swept path and knock.
+      - requires: {note: JADWIGA}
+        text: |
+          Far behind you, up the hill, a fiddle is playing for somebody called Jadwiga, who's three hours old.
+      - requires: {note: EVERYONE}
+        text: |
+          Your grandmother went on ahead in the sleigh. She said she had something on the stove.
+      - requires: [{note: SOWA}, {no_note: VERSE}]
+        text: |
+          "It'll come," Ignacy Sowa told you, about the last verse. "We've got next year."
+      - requires: {note: GUZIK}
+        text: |
+          Mr Guzik comes behind you, saying that he couldn't possibly.
+      - requires: [{note: SOWA}, {note: COUNTED}]
+        text: |
+          You've a line to write in Grandfather's notebook. *1962. All.*
+      - text: |
+          At home the lamp's burning in your grandmother's window. The table's laid again already. There are four places, and one more.
+
+  164:
+    title: Warm Through
+    ending: home
+    text: |
+      The last thing you know, somebody's saying, "That child is *blue*."
+
+      After that there are three eiderdowns, and a stove, and a hot brick at your feet. You sleep like something put away for the winter.
+
+      When you wake up, it's light, and the star's leaning against the bedpost with a fresh candle in it. Your mother's asleep in the chair. Your father's asleep on the floor, with hay on his coat. Everybody in Zimna Wola seems to be in the kitchen, all talking at once about a baby.
+
+      "Not a word till she's had her soup," says your grandmother's voice.
+    extra:
+      - text: |
+          You were out in it as long as you could be. They'd saved you a place.
+
+  165:
+    title: Home Early
+    ending: home
+    text: |
+      All at once you haven't got another verse in you. It happens. It's a long night, and the star's heavy, and it was always Grandfather's.
+
+      Somebody walks you home. You're too tired to notice who. They have a big coat, and they carry the star for you, and they don't say a thing.
+
+      You sit down at the kitchen table, next to the empty place. You must have put your head on your arms. When you lift it, it's past midnight, and there's a noise outside, like a great many people trying to be quiet.
+    extra:
+      - text: |
+          You open the door. It's all of them. It's the whole village, with lamps, and your own mother and father in front. They've come to sing to you.
