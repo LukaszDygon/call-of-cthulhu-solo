@@ -160,7 +160,7 @@ journal:
   BUCKETS: You called at the co-op. Mrs Kania's guest had the bus driver's ears. He wanted her to keep forty blankets.
   WALL: You called at the Pyrkas'. The brothers' guest was like their sister Rozalia. He wanted the horse in harness and the sleigh greased.
   BOOTS: You called on Wiktoria Mróz, the old midwife. Her guest asked her to keep her boots on.
-  LOG: You called at the militia post. Sergeant Kulig's guest was like his mother. 16:04, says the log.
+  LOG: You called at the militia post. Sergeant Kulig's guest was like his mother. He wanted a lantern and a rope left by the door. 16:04, says the log.
   SWITCH: You called at the engineers' wagon. Engineer Wilk's guest was like his fiancée. He wanted the electricity tried tonight.
   CRADLE: The Gąsiors' cradle is mended, and it's coming with you.
   BLANKETS: You have as many new wool blankets as anyone could want.
@@ -235,7 +235,7 @@ sections:
     text: |
       "There's a place," says Grandmother, before the stranger can open his mouth. "Sit."
 
-      He hangs his cap on the third nail. That was Grandfather's nail, until March. Nobody told him. Then he sits down at the empty place and blows on his beetroot soup.
+      He hangs his cap on the third nail. That was Grandfather's nail, until he died in March. Nobody told him. Then he sits down at the empty place and blows on his beetroot soup.
 
       You know that face. You'd know it anywhere. You just can't think where from.
     choices:
@@ -472,6 +472,11 @@ sections:
       "Where first?" says Tekla.
 
       "Can I carry the star?" says Jasiek. He has asked eleven times.
+    extra:
+      - requires: {note: TOLD}
+        before: true
+        text: |
+          One thing first. Your carol used to have a third verse. Nobody remembers it, so two will have to do.
     choices:
       - text: "The Gąsiors'. The carpenter has seven children, and they'll be watching for you."
         to: 21
@@ -940,7 +945,7 @@ sections:
     text: |
       The Pyrka house has two front doors, two chimneys and two brothers. There's a plank wall down the middle of it. It goes through the kitchen, and it goes through the kitchen table.
 
-      Franek has the left half and Stach has the right. They haven't spoken since 1948.
+      Franek has the left half and Stach has the right. They haven't spoken since 1948, the winter their sister left for good.
 
       "It's best to do them one at a time," says Tekla, "and say you did the other one worse."
     choices:
@@ -1022,7 +1027,7 @@ sections:
     text: |
       You get it out of them one door at a time. Each of them had a guest to supper, at the same minute, on his own side of the wall. Each guest was the image of their sister, Rozalia. One of them wanted the horse kept in harness. The other wanted the sleigh greased.
 
-      Franek got the horse, when they split things, and Stach got the sleigh. Neither has been much use since.
+      The horse is Franek's and the sleigh is Stach's. The night Rozalia left, each of them waited for the other to come and ask. She walked to her train, in the snow.
 
       "He was in *here*," says Franek, to you. "You can tell him that."
 
@@ -1052,7 +1057,9 @@ sections:
 
       "She walked," says the old man.
 
-      On the other side of the planks a chair creaks. Somebody has been sitting very close to the wall. There's a knot-hole in it, stopped with a cork.
+      On the other side of the planks a chair creaks. "I'd a guest, too," says the wall. "Same minute. Same face."
+
+      There's a knot-hole in it, stopped with a cork.
     choices:
       - text: "Pull out the cork. They're both listening now."
         roll: {skill: [Persuade, Charm], success: 49, failure: 50, bonus: 1}
@@ -1069,7 +1076,7 @@ sections:
       - note: SLEIGH
       - san: "+2"
     text: |
-      You tell each of them what the other was asked to do. There's a long silence.
+      You ask each of them what his guest wanted, and tell the other. Keep the horse in harness. Grease the sleigh. There's a long silence.
 
       "Ask him," says Franek, "if it's greased."
 
@@ -1481,7 +1488,7 @@ sections:
     text: |
       By ten o'clock you've got as far as the soup. The Sergeant writes with his tongue between his teeth. The troupe gave up at *Colour of Eyes (If Known)*.
 
-      At midnight an old lady walks in out of the snow, sits down in the spare chair, and tells the Sergeant that he's thin. Pages seven and eight are rather blotted.
+      At midnight an old lady walks in out of the snow, sits down in the spare chair, and tells the Sergeant that he's thin. "Mama," says the Sergeant. Pages seven and eight are rather blotted.
 
       An hour or two later there's singing. A line of lamps is coming down the hill, behind a horse and sleigh, and all along the lane people are running out to meet it. Somebody in the sleigh is holding something small.
 
@@ -1655,7 +1662,7 @@ sections:
     text: |
       It's the same story at every door, and none of them knows it. They only know their own. You're the only people in Zimna Wola who've been to more than one of them tonight.
 
-      "Forty-one," says Pan Leon, and shuts his notebook. "That's everybody." Nobody looks up the lane. Nobody says that there are forty-two.
+      "Forty-one," says Pan Leon, and shuts his notebook. "That's everybody." Nobody looks up the lane. Nobody says that there are forty-two, or that the last one, old Ignacy Sowa's, hasn't been sung to for eleven years.
 
       On the ridge there are three lights in a row. They're coming down fast, and one of them is shouting.
     choices:
@@ -1934,7 +1941,7 @@ sections:
     effects:
       - note: BABY
     text: |
-      You read the list aloud, like a shopping list. *Mend the cradle. Hang on to the blankets. Keep your boots on*, and that was to a midwife.
+      You read the list aloud, like a shopping list. *Mend the cradle. Hang on to the blankets*, that was the co-op. *Keep your boots on*, and that was to a midwife.
 
       "Mine asked for a loaf," says Kuba. "A soft one. No crust."
 
@@ -2048,6 +2055,9 @@ sections:
       - requires: {note: FRIENDS}
         text: |
           Forty years of star and fiddle, and then eleven of tiptoe.
+      - requires: {no_note: FRIENDS}
+        text: |
+          "He was our fiddler once," whispers Kuba. "Then his wife died, and nobody liked to knock."
       - text: |
           "He doesn't like visitors," whispers Tekla. But she's looking at the path.
     choices:
@@ -2198,7 +2208,7 @@ sections:
 
       Nobody claps. Kuba has to take off his head.
 
-      "We wrote it together, Jędrzej and me," says Ignacy Sowa. "He got the tune. I got the last line. He'd never sing it without me, the old goat."
+      "We wrote it together, your grandfather and me," says Ignacy Sowa. "He got the tune. I got the last line. He'd never sing it without me, the old goat."
 
       "*Baa*," says Jasiek, very quietly.
     extra:
@@ -2281,7 +2291,7 @@ sections:
           He looks at the dozen people in his lane, and the ladder, and the trombone. "I hope he's got cups," says Ignacy Sowa.
       - requires: {note: CRADLE}
         text: |
-          Then he sees the cradle. He finds the maker's mark with his thumb, without looking, like a man finding his own pocket. "Fifty-one years," he says. "I used to wonder who'd got it."
+          Then he sees the cradle. He finds the maker's mark with his thumb, without looking, like a man finding his own pocket. "We made that, your grandfather and me," he says. "Fifty-one years ago. I used to wonder who'd got it."
     choices:
       - text: "Go up, by the forest path."
         requires: {no_note: EVERYONE}
@@ -2573,7 +2583,7 @@ sections:
 
       "You can't have," says the tree. No, that was Kuba.
     choices:
-      - text: "Stand still, and listen for the dog."
+      - text: "Stand still, and listen."
         roll: {skill: Listen, success: 121, failure: 125}
       - text: "Keep going uphill. Up is a direction."
         to: 125
@@ -3006,13 +3016,13 @@ sections:
 
       "Hania?" says your father.
 
-      "They let the furnace go *out*," says your mother. She's already doing up your top button. "Eight years, and it's never once gone out. They sent the whole shift home! We've been digging that bus up the pass since four o'clock. Oh, look at you, with the star." Then she drops her voice. "We'd have walked on down with the rest. Only there's a girl back there who can't, and she'd got hold of my hand."
+      "They let the furnace go *out*," says your mother. She's already doing up your top button. "Eight years, and it's never once gone out. They sent the whole shift home! We've been digging the last bus up the pass since four o'clock, and at nine it stuck for good. Oh, look at you, with the star." Then she drops her voice. "We'd have walked on down with the rest. Only there's a girl back there who can't, and she'd got hold of my hand."
     extra:
       - requires: {note: LUGGAGE}
         text: |
           You've had ten minutes to get ready for this, ever since you saw the knot. It hasn't helped at all.
       - text: |
-          At the far end the sheep are standing very close together, in a ring, like people with a secret. Through a little door you can see a stove, and men's backs. Your mother's put them all in the shepherd's cubbyhole, and told them to boil water. "It keeps them out of it," she says. "Except for him. The sheep like him."
+          At the far end the sheep are standing very close together, in a ring, like people with a secret. Your mother's put the other men in the shepherd's cubbyhole, and told them to boil water. "It keeps them out of it," she says. "Except for him. The sheep like him."
     choices:
       - text: "Hold on to both of them, and ask who the rest were."
         to: 144
@@ -3027,7 +3037,7 @@ sections:
       - note: KIN
       - san: "+2"
     text: |
-      "Seven of them," says your father, counting on his fingers. "They took the long way, by the stream, because of old Mrs Kulig. She's in front. Wojtek Gąsior's got one of her arms, and your Marcin's got the other, Tekla. Then there's Rozalia Pyrka, in a good hat, after fourteen years. Your girl, Leon, correcting my sums. And there's two I don't know. There's a Krysia, who's worried about somebody's light bulbs, and a thin one called Emil, who's only come to pay a man four złoty."
+      "Seven of them," says your father, counting on his fingers. "They took the long way, by the stream, because of old Mrs Kulig, the Sergeant's mother. She's in front. Wojtek Gąsior's got one of her arms, and your Marcin's got the other, Tekla. Then there's Rozalia Pyrka, in a good hat, after fourteen years. Your girl, Leon, correcting my sums. And there's two I don't know. There's a Krysia, who's worried about somebody's light bulbs, and a thin one called Emil, who's only come to pay a man four złoty."
 
       Nobody in the doorway says anything.
     extra:
@@ -3351,7 +3361,7 @@ sections:
     text: |
       He has his hat in his hands, and the tears are running straight down into his bow tie.
 
-      "We'd a cradle ready once, Jadwiga and me," he says. "Nobody came." He nods at the noise. "I'd always wondered what it would sound like."
+      "We'd a cradle ready once, my Jadwiga and me," he says. "Nobody came." He nods at the noise. "I'd always wondered what it would sound like."
 
       It's howling. He can't think what to do about that, so he does the only thing he knows, and plays. The baby stops, to listen.
 
@@ -3361,7 +3371,7 @@ sections:
     extra:
       - requires: {note: CRADLE}
         text: |
-          Then he sees what she's lying in. He puts out one foot, and rocks it.
+          Then he sees what she's lying in. It's the same one. He puts out one foot, and rocks it.
     choices:
       - text: "Let her parents hold her out to him."
         to: 155
@@ -3395,6 +3405,14 @@ sections:
       - requires: {item: letter}
         text: |
           There's still a letter inside your coat. You put it into the bus driver's hand, and he takes it outside to read, where the light is.
+      - requires: {no_note: KIN}
+        text: |
+          "Seven more got off the bus with us," says your father. "Tekla's Marcin. Leon's girl. Wojtek Gąsior. Rozalia Pyrka. They've walked on home."
+
+          "The ones he looked like," says Jasiek.
+      - requires: [{no_note: COUNTED}, {no_note: FOURTEEN}]
+        text: |
+          "Your grandfather used to say it," the old shepherd tells you. "The year no door's shut, somebody knocks at all of them at once."
       - text: |
           Somebody has put the star back into your hand. The night isn't quite finished.
     choices:

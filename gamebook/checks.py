@@ -39,7 +39,7 @@ THEME_TEXT = {
     "panel": ("main", "night"),
 }
 THEME = {"page", "paper", "panel", "ink", "main", "accent", "calm", "gold", "night"}  # COLOURS in site/app.js
-LANGUAGES = {"en", "pl"}  # the word sets in site/strings.js
+LANGUAGES = {"en", "pl", "pl-x-easy"}  # the word sets in site/strings.js
 WORDING = {"title", "series", "subtitle", "blurb", "investigator_intro", "lang", "translation_of"}
 PROSE = {"title", "text", "name", "alt", "bio", "occupation", "role", "breaks", "short"}
 

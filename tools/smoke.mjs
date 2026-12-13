@@ -62,9 +62,10 @@ for (let run = 0; run < runs; run++) {
   await waitFor('.gb-cover');
   // Cycle through every adventure on the cover, then through its investigators.
   const covers = Math.max(await ev(`document.querySelectorAll('[data-act="begin"]').length`), 1);
-  // Every second lap reads the stories that have a translation in their last language.
-  const translated = `document.querySelectorAll('.gb-cover')[${run % covers}]?.querySelector('[data-lang]:last-child')`;
-  if (Math.floor(run / covers) % 2 && await ev(`!!${translated}`)) await ev(`${translated}.click()`);
+  // Each lap reads the stories that come in several languages in the next one.
+  const languages = `document.querySelectorAll('.gb-cover')[${run % covers}]?.querySelectorAll('[data-lang]')`;
+  const versions = await ev(`${languages}?.length ?? 0`);
+  if (versions) await ev(`${languages}[${Math.floor(run / covers) % versions}].click()`);
   const story = await ev(`document.querySelectorAll('.gb-cover-title')[${run % covers}]?.textContent`);
   await ev(`document.querySelectorAll('[data-act="begin"]')[${run % covers}].click()`);
   await waitFor('.gb-inv');

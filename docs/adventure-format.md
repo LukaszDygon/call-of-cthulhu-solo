@@ -104,7 +104,7 @@ labels:
 
 ### Languages
 
-A story can exist in several languages, one file each. Both files are listed in `index.yaml`; the cover shows one card
+A story can exist in several languages, one file each. All the files are listed in `index.yaml`; the cover shows one card
 with a button per language, and remembers the choice. `?lang=pl` in the address opens the Polish versions.
 
 ```yaml
@@ -117,6 +117,10 @@ journal words (list both in the same order as the original). Sections, links, co
 pictures must match, and `gamebook check` reports any that don't. So change both files together.
 
 To add a language, add its set to `site/strings.js` and its code to `LANGUAGES` in `gamebook/checks.py`.
+
+A story can also have a second edition in the same language, such as a plainer one without dialect. It's one more
+translation of the original, with a code of its own: `lang: pl-x-easy` uses the Polish words in `site/strings.js` under
+another button. A reader who chose it gets the ordinary Polish version of any story that has no plainer one.
 
 ### Colours
 

@@ -2,6 +2,7 @@
 adventures:
   - file: empty-place.yaml
   - file: empty-place.pl.yaml # shown on the cover of empty-place.yaml, as its Polish version
+  - file: empty-place.pl-easy.yaml # the same, in plainer Polish
   - file: american-dream.yaml
   - file: innsmouth.yaml
   - file: fistful-of-cows.yaml

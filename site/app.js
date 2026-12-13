@@ -331,8 +331,9 @@
     try { localStorage.setItem(LANG_KEY, next); } catch { /* storage may be blocked */ }
   }
 
-  /** The version of a story to put on its cover: the reader's language, or else the original. */
-  const versionFor = (story) => story.find((v) => langOf(v.adventure) === lang) ?? story[0];
+  /** The version of a story to put on its cover: the reader's own, or else one in the same language ("pl" for
+      "pl-x-easy"), or else the original. */
+  const versionFor = (story) => [lang, lang.split('-')[0]].map((l) => story.find((v) => langOf(v.adventure) === l)).find(Boolean) ?? story[0];
 
   function renderTitle(focus = false) {
     const saved = store.load();
@@ -340,13 +341,18 @@
     dressPage(lang);
     root.innerHTML = '';
     const wrap = el('<div class="gb-title-screen"></div>');
+    const { howto, welcome } = STRINGS[lang];
+    wrap.append(el(`<section class="gb-card gb-welcome" lang="${lang}">
+      <h2 class="gb-deco">${esc(welcome.title)}</h2>
+      ${welcome.lines.map((line) => `<p>${inline(line)}</p>`).join('')}
+    </section>`));
     const covers = el('<div class="gb-covers"></div>');
     for (const story of catalogue) {
       const entry = versionFor(story);
       const a = entry.adventure;
       const s = ui(a);
       const count = { sections: Object.keys(a.sections).length, investigators: a.investigators.length, endings: Object.values(a.sections).filter((x) => x.ending).length };
-      const languages = story.length > 1 ? `<div class="gb-langs" role="group" aria-label="Language">${story.map((v) => `
+      const languages = story.length > 1 ? `<div class="gb-langs" role="group" aria-label="${esc(STRINGS[lang].language)}">${story.map((v) => `
         <button type="button" class="gb-lang" lang="${langOf(v.adventure)}" data-lang="${langOf(v.adventure)}" aria-pressed="${v === entry}">${esc(ui(v.adventure).name)}</button>`).join('')}</div>` : '';
       const canContinue = saved && saved.adventure === entry.file && a.sections[saved.section];
       const card = el(`
@@ -386,7 +392,6 @@
       covers.append(card);
     }
     wrap.append(covers);
-    const { howto } = STRINGS[lang];
     wrap.append(el(`<aside class="gb-card gb-howto" lang="${lang}">
       <h3 class="gb-deco">${esc(howto.title)}</h3>
       ${howto.lines.map((line) => `<p>${inline(line)}</p>`).join('')}

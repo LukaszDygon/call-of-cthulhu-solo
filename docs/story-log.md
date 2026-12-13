@@ -56,6 +56,15 @@ were settled in the `/new-story` interview. Leave them alone unless the author a
   words. Other real lines come from "Mości gospodarzu", "Północ już była", "Dobry wam dzień, gospodarzu" and "Za kolędę
   dziękujemy". The no-allusions rule holds for the story's own words. Two quoted words ("w niebie") come with the carol.
 
+- **The plainer Polish edition** (`empty-place.pl-easy.yaml`, button *Po polsku, prościej*): playtesters found the
+  dialect one hard going. The narrator speaks plain standard Polish and the villagers only a light colloquial one. The
+  carols stay as printed. A change to the story goes into all three files.
+- **Told on every path (2026-12-13, after playtesters got lost at the brothers' house):** the author likes that the
+  story hints, so these are single clauses, not explanations. Don't cut them as repetition: 47 and 48 each tell why
+  Rozalia walked (no path sees both), 78 names Ignacy Sowa, 17 says the carol has lost its last verse, 96 says he was
+  the fiddler, 143 says the last bus stuck, and 155 tells anyone who missed it who the seven were and what Grandfather
+  used to say about the doors.
+
 Numbers on 2026-12-13, after the rework above: 167 sections, about 12,750 words of main text, an average of about 83 seen
 words per screen, an average playthrough of about 30 sections, 104 decisions (0 cosmetic) and 18 endings. All `targets:`
 were met. Random runs end at the stove about 4% of the time, and go home early about 2%.
