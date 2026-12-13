@@ -22,7 +22,7 @@ were settled in the `/new-story` interview. Leave them alone unless the author a
 - **The Guest is never explained.** The pattern is solved: in a year when every door would open to a stranger, somebody
   knocks at all of them at once. Until tonight there was always one that stayed shut, so he had never come. Who he is
   stays open. `ending-glimpse` ("The Edge of the Light") is wordless on purpose.
-- **Pictures:** 27, in gouache. The art spec is `docs/art/empty-place.yaml`. The author wants 1960s mountain homes (brick,
+- **Pictures:** 28, in gouache. The art spec is `docs/art/empty-place.yaml`. The author wants 1960s mountain homes (brick,
   good timber, stone), never shacks, with spruce branches, ribbons and straw stars, and no decorated Christmas trees.
   The guest's face is never shown. The midnight scene never shows the baby, a cradle or a feed box: the text varies there
   by path, and the picture would be a nativity.

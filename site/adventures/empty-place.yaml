@@ -30,7 +30,8 @@ on_madness: 165
 art:
   set-out: {file: art/empty-place/set-out.webp, alt: "Five carolers climb a snowy village lane at night, behind a lit paper star on a pole"}
   hania: {file: art/empty-place/hania.webp, alt: "A young woman in a post office coat and a red scarf, pulling on a mitten, with a paper star over her shoulder"}
-  first-star: {file: art/empty-place/first-star.webp, alt: "A young woman at a kitchen window, looking out at a snowy village and one small star"}
+  first-star: {file: art/empty-place/first-star.webp, alt: "A young woman beside a laid table at a kitchen window, looking out at a snowy village and one small star"}
+  guest-in: {file: art/empty-place/guest-in.webp, alt: "A man seen from behind eats soup at a kitchen table, with an old woman and a young one watching him, and a decorated spruce top hanging over them"}
   grandmother: {file: art/empty-place/grandmother.webp, name: "Grandmother", alt: "A tiny old woman in a flowered red headscarf, tying a cloth tightly round a cake"}
   guest: {file: art/empty-place/guest.webp, name: "The guest", alt: "A man in a big coat, seen from behind, knocking the snow off his cap at a door"}
   tekla: {file: art/empty-place/tekla.webp, name: "Tekla, the Bear", alt: "A broad, dark-haired woman in a suit of plaited straw, holding out a hand to warm it"}
@@ -48,9 +49,9 @@ art:
   guzik: {file: art/empty-place/guzik.webp, name: "Mr Guzik", alt: "A small man in a thin coat, turning his hat round by the brim"}
   lane-seven: {file: art/empty-place/lane-seven.webp, alt: "The five carolers walk past a garden fence at night, with a child watching from a lit window"}
   well: {file: art/empty-place/well.webp, alt: "The carolers huddle round a small notebook under the roof of the village well, lit by the star"}
-  sowa-house: {file: art/empty-place/sowa-house.webp, alt: "Hania stands with the star at the gate of the last house before the forest, with the others behind her"}
+  sowa-house: {file: art/empty-place/sowa-house.webp, alt: "Hania stands with the star at the gate of a dark house with one lit window, with the others behind her"}
   crowd: {file: art/empty-place/crowd.webp, alt: "Villagers in a snowy lane, carrying a ladder, a pot, blankets and lanterns, look up at something"}
-  forest: {file: art/empty-place/forest.webp, alt: "A few small figures with an unlit star climb through a huge dark forest, towards one far light"}
+  forest: {file: art/empty-place/forest.webp, alt: "Five small figures with an unlit star climb through a huge dark forest, towards one far light"}
   procession: {file: art/empty-place/procession.webp, alt: "A long line of tiny lamps winds up a dark mountainside above the village"}
   fold: {file: art/empty-place/fold.webp, alt: "An old shed on a snowy hilltop, beside a new wooden pole with one light bulb"}
   furnace: {file: art/empty-place/furnace.webp, alt: "Among the sheep in a lantern-lit shed, a mother does up the top button of her daughter's coat"}
@@ -198,6 +199,7 @@ sections:
 
   2:
     title: The Step
+    portraits: [guest]
     effects:
       - note: SMOOTH
     text: |
@@ -212,7 +214,7 @@ sections:
 
   3:
     title: The Guest
-    portraits: [grandmother, guest]
+    image: guest-in
     text: |
       "There's a place," says Grandmother, before the stranger can open his mouth. "Sit."
 
@@ -283,6 +285,7 @@ sections:
 
   8:
     title: One Empty Bowl
+    portraits: [grandmother]
     text: |
       He thanks Grandmother, takes down his cap, and goes. The two of you look at the empty bowl.
 
