@@ -70,6 +70,7 @@ art:
   sleigh: {file: art/empty-place/sleigh.webp, alt: "Two old brothers on a horse-drawn sleigh point in opposite directions, with Hania and her star squeezed between them"}
   fold: {file: art/empty-place/fold.webp, alt: "An old shed on a snowy hilltop, beside a new wooden pole with one light bulb"}
   furnace: {file: art/empty-place/furnace.webp, alt: "In the dark, a mother does up the top button of her daughter's coat, and the father looks on over them"}
+  bus: {file: art/empty-place/bus.webp, alt: "An empty cream and red bus stands in deep snow below the pass at night, its doors open, with footprints leading off towards a far light"}
   sledge: {file: art/empty-place/sledge.webp, alt: "Hania hurtles down a steep snowy slope on a wooden sledge, with broken fence rails across the front and the village far below"}
   midnight: {file: art/empty-place/midnight.webp, alt: "Seen from the floor, three people and two sheep lean over and look down, and an old woman holds a raised hand"}
   lights: {file: art/empty-place/lights.webp, alt: "A man on a ladder works at an iron box on a pole, a sergeant holds up a lantern, and the village's windows shine in the valley below"}
@@ -2832,10 +2833,11 @@ sections:
 
   135:
     title: The Last Bus
+    image: bus
     effects:
       - note: BUS
     text: |
-      It's sitting in a drift just below the pass, up to its headlamps, with a hat of snow on. It's dug its own road here: there's a trench behind it, the whole way up the far side, and a row of shovels. There's nobody in it.
+      It's sitting in a drift just below the pass, up to its bumper, with a hat of snow on. It's dug its own road here: there's a trench behind it, the whole way up the far side. Inside there's a row of shovels, and nobody.
 
       A strip of tickets has been stuck behind the windscreen, with pencil on the back. *GONE TO THE OLD SHEEPFOLD. ONE LADY VERY NEAR HER TIME. Sorry about the timetable. Z. Bąk, driver.*
 

@@ -144,6 +144,9 @@ art:
   furnace:
     file: art/empty-place/furnace.webp
     alt: Po ciemku matka dopina córce guzik pod szyją, a ojciec patrzy na nie z góry
+  bus:
+    file: art/empty-place/bus.webp
+    alt: Pusty kremowo-czerwony autobus stoi nocą w głębokim śniegu pod przełęczą, drzwi ma otwarte, a ślady prowadzą w stronę dalekiego światła
   sledge:
     file: art/empty-place/sledge.webp
     alt: Hania pędzi na sankach po stromym śniegu, z przodu ma połamane sztachety, a wieś leży daleko w dole
@@ -3262,10 +3265,11 @@ sections:
 
   135:
     title: Ostatni autobus
+    image: bus
     effects:
     - note: PEKAES
     text: |
-      Siedzi w zaspie tuż pod przełęczą, po same reflektory, w czapie ze śniegu. Drogę wykopał sobie sam: za nim ciągnie się rów, z samego dołu po tamtej stronie, a w śniegu stoi rząd łopat. W środku nikogo.
+      Siedzi w zaspie tuż pod przełęczą, po sam zderzak, w czapie ze śniegu. Drogę wykopał sobie sam: za nim ciągnie się rów, z samego dołu po tamtej stronie. W środku rząd łopat i nikogo.
 
       Za szybą wetknięty pasek biletów, a na odwrocie ołówkiem: *POSZLIŚMY DO STAREJ OWCZARNI. JEDNA PANI JUŻ, JUŻ. Za opóźnienie przepraszam. Z. Bąk, kierowca.*
 
