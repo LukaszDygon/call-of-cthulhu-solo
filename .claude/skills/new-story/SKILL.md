@@ -107,7 +107,7 @@ uv run gamebook choices site/adventures/<slug>.yaml   # no cosmetic decisions; b
 ```
 - Put `cosmetic_choices: 0.1` in the `targets:` block, so the tests fail if decisions go cosmetic.
 - If `choices` lists a bottleneck after the opening, give that act a route around it.
-- Add `- file: <slug>.yaml` to `site/adventures/index.yaml`.
+- Add `- file: <slug>.yaml` at the top of the list in `site/adventures/index.yaml`: it runs newest first.
 - Iterate on the drafts and re-assemble until check and stats are clean. Then run `uv run pytest -q`.
 - Read the longest screens again, the shared hubs and the early game above all, and trim or split any that run
   past 100 words without earning it.

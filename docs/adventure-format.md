@@ -1,6 +1,6 @@
 # Adventure format
 
-An adventure is one YAML file in `site/adventures/`, listed in `site/adventures/index.yaml`.
+An adventure is one YAML file in `site/adventures/`, listed in `site/adventures/index.yaml`, newest first.
 The engine (`site/app.js`) reads it in the browser. The toolkit (`gamebook/`) checks it and simulates it.
 Keep this document, the engine and `gamebook/simulate.py` in step: they describe the same rules.
 

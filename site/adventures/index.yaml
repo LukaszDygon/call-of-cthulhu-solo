@@ -1,8 +1,8 @@
-# Adventures listed on the cover screen, in order. Add a file here to publish a new adventure.
+# Adventures listed on the cover screen, in order: newest first. Add a file at the top to publish a new adventure.
 adventures:
-  - file: mercy-island.yaml
-  - file: fistful-of-cows.yaml
-  - file: innsmouth.yaml
-  - file: american-dream.yaml
   - file: empty-place.yaml
   - file: empty-place.pl.yaml # shown on the cover of empty-place.yaml, as its Polish version
+  - file: american-dream.yaml
+  - file: innsmouth.yaml
+  - file: fistful-of-cows.yaml
+  - file: mercy-island.yaml
