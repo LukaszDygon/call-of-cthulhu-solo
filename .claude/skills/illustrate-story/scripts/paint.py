@@ -202,9 +202,12 @@ def take_in(folder: Path, spec: dict, art: Path) -> None:
         dst = art / target(spec, src.stem)
         dst.parent.mkdir(exist_ok=True)
         if dst.exists():
+            if dst.read_bytes() == src.read_bytes():
+                continue
             (art / "old").mkdir(exist_ok=True)
             dst.replace(art / "old" / f"{src.stem}-{int(dst.stat().st_mtime)}.png")
         shutil.copy2(src, dst)
+        print(f"{src.stem}: new")
     missing = [p for p in spec["pictures"] if not (art / target(spec, p)).exists()]
     print(f"missing: {', '.join(missing) or 'nothing'}")
 
