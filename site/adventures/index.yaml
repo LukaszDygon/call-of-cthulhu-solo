@@ -5,3 +5,4 @@ adventures:
   - file: innsmouth.yaml
   - file: american-dream.yaml
   - file: empty-place.yaml
+  - file: empty-place.pl.yaml # shown on the cover of empty-place.yaml, as its Polish version

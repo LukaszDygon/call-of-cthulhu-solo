@@ -26,10 +26,31 @@ were settled in the `/new-story` interview. Leave them alone unless the author a
   good timber, stone), never shacks, with spruce branches, ribbons and straw stars, and no decorated Christmas trees.
   The guest's face is never shown. The midnight scene never shows the baby, a cradle or a feed box: the text varies there
   by path, and the picture would be a nativity.
+- **Every house, every time (author, after playing):** the reader calls at all six big houses in every game, choosing the
+  order within each lane and what happens inside. The troupe sings at every other doorstep in between, so Pan Leon
+  really has asked at 41 doors and only Ignacy Sowa's is left. This is a deliberate exception to "no scene every
+  playthrough passes through" (story-craft §1, §2).
+- **The bus:** it spent the evening digging its way up and stuck for good at about nine, with thirteen people. Basia
+  couldn't walk down, so the nearest shelter was the sheepfold, ten minutes off. Seven people, the ones the Guest looked
+  like, then took the long way home by the stream and got in at midnight. Nobody meets them on the hill. Six stayed:
+  Hania's parents, Basia, Staszek, Zenon Bąk and Mr Guzik. Hania's mother screens Basia with the sheep and keeps the
+  other men in the shepherd's cubbyhole, which is why the pictures show only the parents.
+- **Ignacy Sowa and the baby:** he and Grandfather made the cradle in 1911 for a child of Ignacy's who never came. That's
+  why he is the one who weeps. He never names the child: her parents choose his wife's name, and ask him for it.
+- **The six plates:** eating six suppers at the Gąsiors' is silly on purpose, and the author likes it. It stays Hania's
+  own doing: the troupe stops after one plate, says no for her, and counts. When the goat bites the star, Antoni Gąsior
+  mends it on the spot, because every later picture shows it whole.
+- **The Polish edition** (`empty-place.pl.yaml`, *Puste miejsce*) is a rewrite, not a translation. The narrator speaks
+  colloquial Polish, the villagers speak a readable Żywiec highland dialect (heavier with age), and outsiders speak
+  standard Polish. The author asked for real carols there, so the invented one is replaced by "Oj, maluśki" (public
+  domain, from Miarka's *Kantyczki*, as printed, with lower-case pronouns). Its last two verses, which few people sing,
+  are the lost ending. So the carol is old, not written by Sowa and Grandfather: one knew the tune, the other the
+  words. Other real lines come from "Mości gospodarzu", "Północ już była", "Dobry wam dzień, gospodarzu" and "Za kolędę
+  dziękujemy". The no-allusions rule holds for the story's own words. Two quoted words ("w niebie") come with the carol.
 
-Numbers on 2026-12-13, after a two-pass continuity audit: 165 sections, about 12,000 words of main text, an average of
-about 83 seen words per screen (longest 175), an average playthrough of about 25 sections, 102 decisions (0 cosmetic) and
-18 endings. All `targets:` were met. Random runs end at the stove about 3% of the time, and go home early well under 1%.
+Numbers on 2026-12-13, after the rework above: 167 sections, about 12,500 words of main text, an average of about 81 seen
+words per screen, an average playthrough of about 30 sections, 104 decisions (0 cosmetic) and 18 endings. All `targets:`
+were met. Random runs end at the stove about 4% of the time, and go home early about 2%.
 
 ## A Very American Dream (`site/adventures/american-dream.yaml`)
 

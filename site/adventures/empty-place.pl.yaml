@@ -1,0 +1,4263 @@
+# The Polish edition of empty-place.yaml: same sections, same rules, its own words. `gamebook check` compares the two.
+id: empty-place
+lang: pl
+translation_of: empty-place.yaml
+title: Puste miejsce
+series: Kolędowanie w Wigilię, rok 1962
+subtitle: Pięcioro kolędników, czterdzieści dwie chałupy i gość, który w każdej siedział na wieczerzy.
+blurb: |
+  Wigilia 1962 roku w Zimnej Woli, małej wsi w Beskidach. Od dwóch dni sypie. Na każdym stole jest o jeden talerz za dużo, dla gościa, jakby się jaki trafił. Jeszcze się nigdy nie trafił.
+
+  Dziś się trafił. Przyszedł na pierwszą gwiazdę, był przemiły i poprosił o jedną małą, dziwną rzecz. Powiedzą ci to w każdym domu. Ale trzeba dopiero kolędników z papierową gwiazdą, co chodzą od drzwi do drzwi, żeby się wydało, że był we wszystkich naraz.
+investigator_intro: Do tej roboty jesteś tylko ty. Gwiazda ciężka, noc zimna i każdy będzie cię chciał nakarmić.
+targets:
+  sections:
+  - 150
+  - 175
+  path_mean:
+  - 25
+  - 36
+  endings_reached: 15
+  cosmetic_choices: 0.1
+start: 1
+on_death: 164
+on_madness: 165
+art:
+  set-out:
+    file: art/empty-place/set-out.webp
+    alt: Pięcioro kolędników idzie nocą w górę zaśnieżonej wsi za świecącą papierową gwiazdą na kiju
+  hania:
+    file: art/empty-place/hania.webp
+    alt: Młoda kobieta w pocztowym płaszczu i czerwonym szaliku naciąga rękawicę, na ramieniu ma papierową gwiazdę
+  first-star:
+    file: art/empty-place/first-star.webp
+    alt: Młoda kobieta przy nakrytym stole patrzy przez kuchenne okno na zaśnieżoną wieś i jedną małą gwiazdę
+  guest-in:
+    file: art/empty-place/guest-in.webp
+    alt: Mężczyzna, widziany od tyłu, je zupę przy kuchennym stole. Patrzą na niego stara kobieta i młoda, a nad nimi wisi przystrojony czubek świerka
+  grandmother:
+    file: art/empty-place/grandmother.webp
+    name: Babka
+    alt: Drobniutka stara kobieta w czerwonej chustce w kwiaty ciasno zawiązuje ciasto w ścierkę
+  guest:
+    file: art/empty-place/guest.webp
+    name: Gość
+    alt: Mężczyzna w wielkim kożuchu, widziany od tyłu, otrzepuje przed drzwiami czapkę ze śniegu
+  tekla:
+    file: art/empty-place/tekla.webp
+    name: Tekla, Niedźwiedź
+    alt: Postawna ciemnowłosa kobieta w kostiumie z plecionej słomy grzeje wyciągniętą rękę
+  jasiek:
+    file: art/empty-place/jasiek.webp
+    name: Jasiek, Koza
+    alt: Chłopak w baranim kożuszku i czapce z dwoma papierowymi rogami słucha krowiego dzwonka
+  kuba:
+    file: art/empty-place/kuba.webp
+    name: Kuba, turoń
+    alt: Okrągły staruszek z białym wąsem karmi bułką rzeźbioną drewnianą bestię
+  leon:
+    file: art/empty-place/leon.webp
+    name: Pan Leon
+    alt: Wysoki, chudy mężczyzna z akordeonem na piersi pisze w malutkim notesie
+  gasiors:
+    file: art/empty-place/gasiors.webp
+    name: Gąsiorowie
+    alt: Kobieta dokłada pieroga na pełny talerz, a jej mąż przygląda się drewnianej kołysce
+  kania:
+    file: art/empty-place/kania.webp
+    name: Lucyna Kania
+    alt: Kobieta w odświętnej zielonej sukience trzyma pomarańczę w bibułce
+  pyrkas:
+    file: art/empty-place/pyrkas.webp
+    name: Franek i Stach Pyrkowie
+    alt: Dwaj starzy bracia, prawie jednakowi, stoją ramię w ramię z założonymi rękami
+  wiktoria:
+    file: art/empty-place/wiktoria.webp
+    name: Wiktoria Mróz
+    alt: Stara kobieta w palcie i kapeluszu siedzi prosto w fotelu z czarną torbą na kolanach
+  kulig:
+    file: art/empty-place/kulig.webp
+    name: Sierżant Kulig
+    alt: Mężczyzna o młodej twarzy i z cienkim wąsem kroi ciemne ciasto przy linijce
+  wilk:
+    file: art/empty-place/wilk.webp
+    name: Inżynier Wilk
+    alt: Nieogolony młody mężczyzna zagląda do zgaszonej żarówki
+  sowa:
+    file: art/empty-place/sowa.webp
+    name: Ignacy Sowa
+    alt: Schludny staruszek w muszce stroi skrzypce z zamkniętymi oczami
+  galka:
+    file: art/empty-place/galka.webp
+    name: Maciej Gałka i Burek
+    alt: Stary baca trzyma rękę na łbie ogromnego białego psa
+  guzik:
+    file: art/empty-place/guzik.webp
+    name: Pan Guzik
+    alt: Mały mężczyzna w cienkim palcie obraca kapelusz za rondo
+  lane-seven:
+    file: art/empty-place/lane-seven.webp
+    alt: Pięcioro kolędników idzie nocą wzdłuż płotu, a z oświetlonego okna patrzy na nich dziecko
+  well:
+    file: art/empty-place/well.webp
+    alt: Kolędnicy tłoczą się pod daszkiem studni nad małym notesem, w świetle gwiazdy
+  sowa-house:
+    file: art/empty-place/sowa-house.webp
+    alt: Hania stoi z gwiazdą przy furtce ciemnego domu z jednym oświetlonym oknem, reszta za nią
+  crowd:
+    file: art/empty-place/crowd.webp
+    alt: Ludzie na zaśnieżonej drodze, z drabiną, saganem, kocami i latarniami, patrzą na coś w górze
+  forest:
+    file: art/empty-place/forest.webp
+    alt: Pięć małych postaci ze zgaszoną gwiazdą idzie przez ogromny ciemny las w stronę jednego dalekiego światła
+  procession:
+    file: art/empty-place/procession.webp
+    alt: Długi sznur maleńkich latarń wije się po ciemnym zboczu nad wsią
+  fold:
+    file: art/empty-place/fold.webp
+    alt: Stara szopa na zaśnieżonej hali, a przy niej nowy drewniany słup z jedną żarówką
+  furnace:
+    file: art/empty-place/furnace.webp
+    alt: W szopie pełnej owiec, przy latarni, matka dopina córce guzik pod szyją
+  midnight:
+    file: art/empty-place/midnight.webp
+    alt: Troje ludzi pochyla głowy pod gwiazdą, widać ich ponad grzbietami wielu owiec
+cover: set-out
+labels:
+  hp: Ciepło
+  san: Humor
+  investigator: Kolędniczka
+  farewell: Wszystkie inne drzwi czekają dalej w śniegu, a w oknach się świeci.
+skills:
+  Śpiew: 15
+  Urok: 15
+  Gadane: 10
+  Psychologia: 10
+  Słuch: 20
+  Spostrzegawczość: 25
+  Orientacja: 10
+  Powożenie: 10
+investigators:
+- id: hania
+  occupation: Listonoszka i gwiazdorka
+  name: Hania Wrona
+  age: 19
+  bio: Roznosi pocztę do wszystkich czterdziestu dwóch domów Zimnej Woli, więc zna każdą furtkę, każdego psa i prawie każdy charakter pisma. Dziś pierwszy raz niesie gwiazdę kolędników. Przez pięćdziesiąt lat nosił ją jej dziadek.
+  characteristics:
+    STR: 50
+    CON: 65
+    SIZ: 50
+    DEX: 60
+    APP: 55
+    INT: 65
+    POW: 65
+    EDU: 55
+  hp: 11
+  san: 8
+  luck: 60
+  portrait: hania
+  skills:
+    Śpiew: 60
+    Orientacja: 60
+    Słuch: 55
+    Urok: 55
+    Psychologia: 50
+    Spostrzegawczość: 50
+    Gadane: 45
+    Powożenie: 40
+  kit:
+  - star
+items:
+  star:
+    name: Papierowa gwiazda
+    text: Osiem rogów z czerwonego i złotego papieru na drewnianych listewkach, w środku świeczka i korbka do kręcenia. Robota dziadka. Zacina się przy ćwierć obrotu.
+  long-candle:
+    name: Długa świeca
+    text: Z wosku, długa jak przedramię. Babka na coś ją trzymała.
+  notebook:
+    name: Zeszyt dziadka
+    text: Siedział zwinięty w kiju od gwiazdy. Na każdą Wigilię jedna linijka, ołówkiem.
+  poppy-cake:
+    name: Makowiec
+    text: Babciny, w ścierce. Zatrzymałby pociąg.
+  sausage:
+    name: Kiełbasa
+    text: Wędzona. Koza zapracowała na nią własną śmiercią.
+  orange:
+    name: Pomarańcza
+    text: W bibułce. We wsi jest jedna i to jest ta.
+  letter:
+    name: List kierowniczki Kani
+    text: Do Zenona Bąka, kierowcy, autobus. Dwie linijki, cztery razy na brudno. Ze znaczkiem.
+  bootees:
+    name: Żółte buciki
+    text: Wiktoria Mróz robi na drutach jedną parę na każde dziecko. Do tej pary dziecka nie ma.
+  lantern:
+    name: Latarnia sierżanta
+    text: Mienie państwowe, do tego zwój liny. Do zwrotu. Pomaga trafić, gdzie trzeba.
+    bonus:
+    - Orientacja
+  buttons:
+    name: Walizeczka z guzikami
+    text: 'Wzory komiwojażera. Na nalepce: GUZIK, ŁÓDŹ.'
+journal:
+  GŁADKO: Gość przyszedł pod wasze drzwi przez śnieg z dwóch dni i nie zostawił na nim śladu.
+  ŚLADY: Ta sama para butów poszła od waszej furtki do każdego domu we wsi.
+  STROJENIE: U starego Ignacego Sowy, w ostatniej chałupie, ktoś stroi skrzypce.
+  JESZCZE: 'Ignacy Sowa zapytał przez drzwi, czy to kolędnicy. Powiedziałaś: jeszcze nie.'
+  WYGADANE: Opowiedziałaś kompanii o waszym gościu. Każde z nich też miało swojego.
+  TWARZE: Gość wygląda jak ten, za kim ci się cni.
+  WIÓRY: Byliście u Gąsiorów, u stolarza. Ich gość był jak najstarszy syn, Wojtek, co jest w wojsku. Chciał, żeby naprawić kołyskę.
+  WIADRA: Byliście w geesie. Gość kierowniczki Kani miał uszy kierowcy autobusu. Chciał, żeby przetrzymała czterdzieści koców.
+  ŚCIANA: Byliście u Pyrków. Gość obu braci był jak ich siostra Rozalka. Chciał konia w uprzęży i sani wysmarowanych.
+  BUTY: Byliście u Wiktorii Mróz, starej akuszerki. Jej gość prosił, żeby nie ściągała butów.
+  SŁUŻBA: 'Byliście na posterunku. Gość sierżanta Kuliga był jak jego matka. W książce służby stoi: 16.04.'
+  WAJCHA: Byliście w wozie elektryków. Gość inżyniera Wilka był jak jego narzeczona. Chciał, żeby spróbować z prądem dziś.
+  KOŁYSKA: Kołyska Gąsiorów jest naprawiona i idzie z wami.
+  KOCE: Macie tyle nowych wełnianych koców, ile tylko dusza zapragnie.
+  SANIE: Koń Pyrków i sanie Pyrków znowu ze sobą rozmawiają.
+  KAMRACI: Ignacy Sowa przez czterdzieści lat grał kolędnikom na skrzypcach i był najlepszym przyjacielem twojego dziadka.
+  CHAŁUPINA: 'Koniec kolędy zaczyna się tak: „Albo się więc, mój panie, mój panie, wróć do twej dziedziny, albo się zanieść pozwól, zanieść pozwól, do mej chałupiny”.'
+  PEKAES: Ostatni autobus nie przyjechał zza przełęczy.
+  ŚWIATŁO: Wysoko na hali pali się jedno światełko, tam gdzie nigdy żadnego nie było.
+  NARCIARZE: Trzej astronomowie na nartach jadą zobaczyć światło na hali.
+  RACHUNEK: Przeczytałaś zeszyt dziadka. Liczył drzwi, które otwarłyby się obcemu.
+  LISTA: Gość był przy każdym stole w tej samej minucie.
+  PIELUCHY: Jak zebrać wszystkie dziwne prośby do kupy, to komuś się dziś urodzi dziecko.
+  AKUSZERKA: 'Wiktoria Mróz wyszła z domu: w butach i z torbą.'
+  SOWA: Ignacy Sowa otworzył drzwi. To razem czterdzieści dwoje.
+  GARNUSZEK: Wiesz, jak się kończy kolęda.
+  ŁYŻKI: Pan Dudek ze schroniska idzie z wami. I dwieście łyżek też.
+  DZWONKI: Bracia Pyrkowie zawieźli was drogą, swoimi saniami.
+  KULIG: Sierżant Kulig kontroluje stan drogi. Pieszo, koło ciebie.
+  WĘZEŁ: W autobusie stoi walizka, a na sznurku jest węzeł twojej mamy.
+  WSZYSCY: Cała wieś wyszła na pole i idzie pod górę.
+  CZAPKA: Na samym końcu owczarni wisi na gwoździu czapka, a pod nią nikogo.
+  SWOI: Siedmioro z tych, do których był podobny, jechało tym autobusem. Idą do domu na nogach.
+  CZTERNASTU: Baca wpuścił czternastu. Autobusem jechało trzynastu.
+  ŻARÓWKA: Stoisz na polu, pod żarówką, z resztą niepotrzebnych.
+  POCZTA: Doręczyłaś list.
+  KAPELUSZ: Poznałaś pana Guzika, małego człowieczka z kapeluszem. Robi w guzikach.
+  GUZIK: Na pana Guzika, od guzików, nikt nie czeka. Powiedziałaś mu, że już ktoś czeka.
+  JADWIGA: Mała ma na imię Jadwiga.
+sections:
+
+  1:
+    title: Pierwsza gwiazda
+    image: first-star
+    text: |
+      W Zimnej Woli nikt w Wigilię nie ruszy łyżki, póki nie wyjdzie pierwsza gwiazda. Ludziom ta nazwa robi krzywdę, ale poranki opisuje co do joty.
+
+      No więc o czwartej stoisz u babki w kuchni z nosem rozpłaszczonym na szybie. Sypało dwa dni i dopiero co przestało. Chmura zsuwa się z grani jak obrus ze stołu. I jest: jedna, malutka, a pewna siebie jak sołtysowa.
+
+      — Gwiazda! — wołasz.
+
+      Nakryte jest na troje, a was jest dwie. Trzecie miejsce dla gościa, jakby się jaki trafił. Masz dziewiętnaście lat i nie trafił się nigdy.
+
+      I wtedy ktoś puka.
+    choices:
+    - text: Otwórz.
+      to: 3
+    - text: Zerknij najpierw przez okno.
+      to: 2
+
+  2:
+    title: Na progu
+    portraits:
+    - guest
+    effects:
+    - note: GŁADKO
+    text: |
+      Przyklejasz policzek do szyby. Na progu stoi ktoś w wielkim kożuchu i w czapce i otupuje buty ze śniegu. Tupie grzecznie, żeby nikomu nie narobić kłopotu.
+
+      Za nim podwórko, a na podwórku śnieg z dwóch dni, gładziutki jak pierzyna u panny młodej. Od furtki do progu ani jednego śladu.
+
+      — Okno mu otworzy, cy ty? — pyta babka.
+    choices:
+    - text: Otwórz.
+      to: 3
+
+  3:
+    title: Gość
+    image: guest-in
+    text: |
+      — Miejsce jest — mówi babka, zanim obcy zdąży otworzyć usta. — Siednijcie.
+
+      Gość wiesza czapkę na trzecim gwoździu. Do marca to był gwóźdź dziadka. Nikt mu tego nie mówił. Potem siada przy pustym talerzu i dmucha na barszcz.
+
+      Znasz tę twarz. Poznałabyś ją na końcu świata. Tylko za nic nie powiesz skąd.
+    choices:
+    - text: Zapytaj, jak się nazywa.
+      to: 4
+    - text: O nic nie pytaj, tylko dolej mu barszczu.
+      to: 5
+    - text: Przyglądaj mu się tak długo, aż sobie przypomnisz.
+      roll:
+        skill: Psychologia
+        success: 6
+        failure: 7
+
+  4:
+    title: O co się nie pyta
+    effects:
+    - gain: notebook
+    text: |
+      Babka kopie cię pod stołem. Gościa się o takie rzeczy nie pyta.
+
+      — Ja tu tylko przechodzę — mówi on, wcale nieobrażony. — A ty będziesz ta nowa gwiazdorka. Dalej się zacina przy ćwierć obrotu? Ktoś by musiał zajrzeć do środka.
+
+      Gwiazda stoi w kącie: osiem papierowych rogów na kiju, gotowa na wieczór. Odkręcasz piastę. W wydrążonym kiju siedzi zwinięty zeszycik. Ręka dziadka: słupek lat, wszystko ołówkiem. Musi poczekać, bo barszcz stygnie.
+    choices:
+    - text: Schowaj zeszyt do kieszeni i jedz.
+      to: 8
+
+  5:
+    title: Dolewka
+    effects:
+    - gain: long-candle
+    text: |
+      Zjada dwa talerze, w wielkim skupieniu. Babka odprowadza wzrokiem każdą łyżkę. Od marca nie miała kogo porządnie nakarmić.
+
+      Gość pokazuje brodą w kąt, gdzie stoi gwiazda dziadka, gotowa na wieczór.
+
+      — Ogarek tam macie, a nie świecę — mówi. — Ja bym wziął tę długą.
+
+      Jest taka. Z wosku, leży na samym dnie szuflady i od lat nie wolno jej ruszać, a po co, to babka nie mówi. Teraz wstaje bez słowa i po nią idzie.
+    choices:
+    - text: Podziękuj i jedz.
+      to: 8
+
+  6:
+    title: Jak on dmucha na barszcz
+    effects:
+    - note: TWARZE
+    text: |
+      Ma ramiona twojego ojca. A na łyżkę dmucha jak mama: jakby to była świeczka i szkoda jej było zgasić.
+
+      Nie jest żadnym z nich. Jak mu spojrzeć prosto w oczy, to nawet niepodobny. Tylko że odkąd tu siedzi, jakoś mniej ci się cni.
+
+      Przyłapuje cię na tym i podsuwa chleb.
+    choices:
+    - text: Weź chleb i jedz.
+      to: 8
+
+  7:
+    title: Barszcz
+    effects:
+    - luck: 5
+    text: |
+      Gapisz się tak, że barszcz kapie ci z łyżki na podołek.
+
+      Obcy podaje ci ścierkę.
+
+      — Przyjdzie samo — pociesza. — I powodzenia z gwiazdą.
+    choices:
+    - text: Wytrzyj się i jedz.
+      to: 8
+
+  8:
+    title: Jeden pusty talerz
+    portraits:
+    - grandmother
+    text: |
+      Gość dziękuje babce, zdejmuje czapkę z gwoździa i tyle go było. Patrzycie obie na pusty talerz.
+
+      — No — mówi babka. — Dobrze dziadek wyglądo.
+
+      — Jaki dziadek! To był tata. I kawałek mamy. — Oboje siedzą w Nowej Hucie, do samego Nowego Roku. Piec hutniczy świąt nie obchodzi.
+
+      — Z brodom był — mówi babka.
+
+      — *Nie* miał brody!
+
+      Dochodzi piąta. O wpół do szóstej zbiórka w kuźni. Dziś pierwszy raz gwiazdę niesiesz ty. Przed tobą przez pięćdziesiąt lat nosił ją dziadek.
+    choices:
+    - text: Leć za obcym.
+      to: 9
+    - text: Bierz gwiazdę i do kuźni.
+      to: 14
+    - text: Powiedz, że dziś jej samej nie zostawisz.
+      to: 12
+
+  9:
+    title: Te same buty
+    effects:
+    - note: ŚLADY
+    - hp: '-1'
+    text: |
+      Na drodze ani żywego ducha, ani w dół, ani w górę. Za to śnieg miał ruch jak na jarmarku.
+
+      Ślady zaczynają się od waszej furtki. Idą w górę wsi, w dół wsi i na ukos. Skręcają do każdej bramki, jaką stąd widać. Jedna para butów, a wszystkie odciski tak samo świeże.
+
+      Jeden trop idzie osobno pod górę, do ostatniej chałupy, gdzie nikt nigdy nie zagląda.
+    choices:
+    - text: Idź za tym jednym.
+      to: 10
+    - text: Wracaj po gwiazdę i do kuźni.
+      to: 14
+
+  10:
+    title: Ostatnia chałupa
+    effects:
+    - note: STROJENIE
+    text: |
+      Pod lasem mieszka stary Ignacy Sowa. Nosisz mu emeryturę, a on ją bierze przez szparę na szerokość koperty. Kolędnicy do niego nie chodzą. Cała wieś wie, że nie lubi.
+
+      Ślady idą jak po sznurku pod same drzwi. A za drzwiami ktoś stroi skrzypce. Skrzypce dawno niegrane i się stawiają. Ten ktoś ma do nich cierpliwość.
+    choices:
+    - text: Zapukaj.
+      to: 11
+    - text: Daj mu spokój. Wracaj po gwiazdę i biegiem do kuźni.
+      to: 14
+
+  11:
+    title: Jesce nie
+    effects:
+    - note: JESZCZE
+    text: |
+      Skrzypce milkną. Robi się cicho, i w tej ciszy ktoś stoi.
+
+      — Kolyndnicy? — pyta głos tuż za deskami.
+
+      Jest piąta. Nawet gwiazdy ze sobą nie masz.
+
+      — Jeszcze nie — mówisz.
+
+      — Aha — mówi głos. A potem, po namyśle: — *Jesce nie* to dobrze.
+
+      I skrzypce ruszają od nowa.
+    choices:
+    - text: Wracaj po gwiazdę i pędem do kuźni.
+      to: 14
+
+  12:
+    title: Co na to babka
+    text: |
+      Babka patrzy na ciebie, jakbyś zaproponowała, że zostaniesz i będziesz podpierać powałę.
+
+      — Jo dopiyro co z twoim dziadkiem wiecerzała — mówi. — W dobrym jezdem humorze i kciałabyk miyć kuchnie dlo siebie. Idź śpiywać.
+
+      I już zawija makowiec w ścierkę.
+    choices:
+    - text: Bierz makowiec, gwiazdę i idź.
+      effects:
+      - gain: poppy-cake
+      to: 14
+    - text: I tak zostań. Raz sobie bez ciebie poradzą.
+      to: 13
+
+  13:
+    title: We dwie przy stole
+    ending: home
+    text: |
+      Zostajesz. Gracie w karty na zapałki, a babka oszukuje. Gwiazda stoi w kącie, twarzą do ściany.
+
+      Koło północy na hali migają latarnie i słychać śpiew, z bardzo wysoka. Gdzieś o drugiej przewala się wam przez kuchnię pół wsi i wszyscy opowiadają naraz. Był autobus. Było dziecko. W progu stoją twoi rodzice z sianem we włosach.
+
+      — Ćma tam była, ze oko wykol — mówi Jasiek, co robił za Kozę. — Gwiazda by sie przydała. Lompkom od roweru my świycili.
+    extra:
+    - text: To był bardzo miły wieczór. Tylko nie ten, który po ciebie przyszedł.
+
+  14:
+    title: Kompania
+    portraits:
+    - tekla
+    - jasiek
+    - kuba
+    - leon
+    effects:
+    - hp: '+1'
+    text: |
+      O wpół do szóstej w kuźni jest najcieplej w całej wsi, i tam się właśnie przebiera twoja kompania.
+
+      Kowalką jest Tekla Byrska, a dziś Niedźwiedziem, w kostiumie z plecionej słomy. Od paleniska trzyma się z daleka. Jej Jasiek, lat dziesięć, robi za Kozę. Stary Kuba, piekarz, siedzi w turoniu: kudłaty łeb, rogi i drewniana gęba, co robi *kłap*. Pan Leon, kierownik szkoły, ma akordeon i wątpliwości.
+
+      A ty masz gwiazdę. Patrzą na nią, potem na ciebie i nikt słowem nie piśnie o dziadku. Kuba kłapie, ale cichutko.
+    choices:
+    - text: Opowiedz im, kogo miałaś na wieczerzy.
+      to: 15
+    - text: Zarządź próbę. Najbardziej boisz się ostatniej zwrotki.
+      to: 16
+
+  15:
+    title: Czterech gości
+    effects:
+    - note: WYGADANE
+    text: |
+      Nikt się nie śmieje, i to cię martwi.
+
+      — U nos tyz był — mówi Tekla. — I z copkom robiył tak, jak ino mój Marcin robi. — Jej chłop stawia tamę i przed wiosną nie wróci.
+
+      — A mój — mówi Kuba — to był wykapany Emil, co mi je winien śtyry złote od trzydziestego dziewiątego.
+
+      Pan Leon chrząka.
+
+      — Mój śmiał się jak moja córka. Rzecz jest prosta. Jeden głodny obywatel o przeciętnej powierzchowności, chodzący po domach.
+
+      — A o której był? — pyta Jasiek.
+
+      — Jak gwiazda wyszła — mówicie wszyscy czworo naraz. I potem jest już tylko cicho.
+    extra:
+    - requires:
+        note: GŁADKO
+      text: — U nas na podwórku nie zostawił śladu — mówisz. Pan Leon na to, że śnieg bywa mylący.
+    choices:
+    - text: Zapal gwiazdę i w drogę.
+      to: 17
+
+  16:
+    title: Dwie zwrotki i dziura
+    effects:
+    - luck: 5
+    text: |
+      *Oj, maluśki, maluśki, maluśki, jako rękawicka, / alboli tez jakoby, jakoby, kawałecek smycka.*
+
+      To pierwsza, zna ją cała Polska. Druga jest o jedzeniu: jakie to kukiełki jadał z miodem, a co mu zostało tutaj. O jedzeniu Zimna Wola nie zapomni nigdy.
+
+      Ale był jeszcze koniec. Nie śpiewano go, odkąd byłaś mała. Dziadek go tylko nucił, a słów nikt już dziś nie pamięta.
+
+      — Mawiał, że samo przyjdzie, jak będzie potrzebne — mówi Pan Leon tonem człowieka, który wszystko zapisuje.
+    extra:
+    - requires:
+        item: notebook
+      text: Zaglądasz do zeszytu z gwiazdy. Same lata i liczby. Ze śpiewania ani słowa.
+    choices:
+    - text: Zapal gwiazdę i ruszajcie z tym, co macie.
+      to: 17
+
+  17:
+    title: W drogę
+    image: set-out
+    text: |
+      Po innych wsiach z gwiazdą chodzą dopiero w drugi dzień Godów. Zimna Wola nigdy tyle nie wytrzymała.
+
+      Zapalasz świeczkę, kręcisz korbką i osiem papierowych rogów rusza w koło, czerwono i złoto, po śniegu. W górę wsi, aż po las, żółto w oknach. Wszędzie naftówki. Słupy postawili w październiku, ale prąd się jeszcze namyśla.
+
+      — To ka nopiyrw? — pyta Tekla.
+
+      — Moge ponieść gwiazde? — pyta Jasiek. Pyta jedenasty raz.
+    choices:
+    - text: Do Gąsiorów. Stolarz ma siedmioro dzieci i na pewno już wiszą w oknach.
+      to: 21
+    - text: Do sklepu geesu, na dole przy moście.
+      to: 32
+    - text: Do braci Pyrków, co mieszkają w jednym domu i dwóch połówkach.
+      to: 42
+    - text: Daj Jaśkowi ponieść gwiazdę. Tylko do pierwszej bramki.
+      to: 18
+
+  18:
+    title: Koza i koza
+    text: |
+      Biegnie. No pewnie, że biegnie.
+
+      Dobiega do płotu Gąsiorów i tam staje, żeby pokazać gwiazdę ich kozie. Prawdziwej.
+
+      — Podziwoj sie — mówi koza do kozy.
+
+      Prawdziwa się dziwuje. Czerwone to, złote i pachnie klejem z mąki. Wychyla się przez płot z rosnącym zainteresowaniem i otwiera pysk.
+    choices:
+    - text: Rzuć się na ratunek.
+      roll:
+        skill: DEX
+        success: 19
+        failure: 20
+    - text: Krzyknij i licz na szczęście.
+      roll:
+        skill: Luck
+        success: 19
+        failure: 20
+
+  19:
+    title: Nadgryziona
+    effects:
+    - hp: '-1'
+    text: |
+      Kiedy już wszystkich odkopano z zaspy, gwiazda ma siedem rogów i pół. Drugie pół żuje koza i do niczego się nie przyznaje.
+
+      — Mnie sie widzi, ze teroz je bardziyj prowdziwo — mówi Jasiek i oddaje ci ją obiema rękami.
+
+      Trzaskają drzwi. Cała rodzina Gąsiorów chce wiedzieć, kto się drze na ich kozę. A potem widzą gwiazdę i już nikt się nie drze. Stolarz niesie ją do warsztatu na rękach, jak kogoś ze złamaną nogą.
+
+      Wraca o ośmiu rogach. Ten nowy jest z sosnowego wióra, farbowany barszczem. Nikt by się nie poznał, chyba że koza.
+    choices:
+    - text: Podziękuj. A potem pod drzwi, i jeszcze raz, jak się należy.
+      to: 21
+
+  20:
+    title: Koza zjadła
+    ending: scolded
+    text: |
+      Robota porządna, do czysta. Zostawiła ci korbkę.
+
+      Robicie, co się da. Ale kolędnicy bez gwiazdy to pięcioro ludzi drących się po ciemku, więc o siódmej siedzicie z powrotem w kuźni przy herbacie. Rano słyszysz całą resztę: o autobusie, o dziecku, o świetle na hali. I o tym, że twoja własna mama, która tam była, raz po raz mówiła: „Że też gwiazdy nie ma”.
+
+      Dziadek nosił ją pięćdziesiąt lat. Ty dałaś ją dziesięciolatkowi, i to przy kozie.
+    extra:
+    - text: W kwietniu koza się okociła. Koźlę całe czarne, tylko na czole ma białą łatkę o ośmiu rogach. Wolisz wierzyć, że to przeprosiny.
+
+  21:
+    title: U Gąsiorów
+    portraits:
+    - gasiors
+    text: |
+      W drzwiach staje osiem głów, ustawionych wedle wzrostu. Antoni Gąsior, stolarz, ma trociny w brwiach. Hela, jego żona, ma chochlę. A szóstka dzieci ma przykazane, że *nopiyrw* się daje pośpiewać.
+
+      — A Koza bedzie zdychać? — pyta Zuzia, najmniejsza, lat sześć.
+
+      Pytanie na miejscu. Koza jest od tego, żeby paść trupem i żeby ją ocucić. Robi się tak od zawsze i nikt nie wie, czemu to takie śmieszne.
+    choices:
+    - text: Zaśpiewajcie kolędę.
+      roll:
+        skill: Śpiew
+        success: 22
+        failure: 23
+    - text: Niech Koza zdycha.
+      to: 24
+
+  22:
+    title: Kukiełki z miodem
+    effects:
+    - san: '+2'
+    text: |
+      Kręcisz gwiazdą i śpiewasz. Akordeon wchodzi pod spód, jakby ci ktoś drzwi przytrzymał.
+
+      *Tam kukiełki jadałeś, jadałeś, z czarnuszką i z miodem; / tu się tylko zasilać, zasilać, musis samym głodem.*
+
+      Przy tym „samym głodem” Hela Gąsior wyciera oczy w najbliższe dziecko. A Antoni ogląda się przez ramię na stół.
+    choices:
+    - text: Wejdźcie i dajcie się nakarmić.
+      to: 25
+
+  23:
+    title: Turoń pogryziony
+    effects:
+    - san: '-2'
+    text: |
+      Przy drugiej linijce głos idzie ci gdzieś na spacer, sam, bez ciebie. Kuba ratuje, jak może: kłapie na dzieciaki drewnianą gębą.
+
+      Na to Zuzia podchodzi do straszliwej bestii z lasu i gryzie ją w łydkę.
+
+      — Ej, to jo! — woła Kuba ze środka.
+
+      Tak was jeszcze dziś nie oklaskiwali.
+    choices:
+    - text: Wejdźcie i dajcie się nakarmić.
+      to: 25
+
+  24:
+    title: Śmierć Kozy
+    effects:
+    - gain: sausage
+    - san: '+1'
+    text: |
+      Jasiek zdycha cztery minuty. Zdycha na framudze, potem na schodach, a na koniec jeszcze raz w grządce po kapuście. Mali Gąsiorowie wyją ze szczęścia.
+
+      — A cegóz jej trza, coby ozyła? — pyta Tekla. Jest matką i chciałaby wreszcie wejść do ciepłego.
+
+      Koza otwiera jedno oko.
+
+      — Kiełbasy — mówi słabiutko.
+
+      — Dyć dzisiok post! — mówi Hela. Ale nieboszczykowi się nie odmawia. Koza ożywa i dostaje pęto długie jak ręka. Na jutro.
+    choices:
+    - text: Wejdźcie i dajcie się nakarmić.
+      to: 25
+
+  25:
+    title: Między bliźniakami
+    effects:
+    - note: WIÓRY
+    - hp: '+2'
+    text: |
+      Puste miejsce u nich przy stole wcale nie jest puste. Miska wyskrobana do czysta.
+
+      — Gościa my mieli! — woła szóstka dzieci.
+
+      — Jak gwiazda wysła — mówi Hela. — Siod se miyndzy bliźniokami i wiecie wy co, mało zek mu nie pedziała „Wojtuś”. — Wojtek to ich najstarszy. Służy w wojsku nad morzem, do samej Wielkanocy.
+
+      — Prosiył, coby kolybke naprawić — mówi Antoni. — A nom kolybki nie trza.
+
+      Hela patrzy na niego.
+
+      — *Nie* trza — mówi Antoni, już trochę ciszej.
+    extra:
+    - requires:
+        any:
+        - note: WIADRA
+        - note: ŚCIANA
+      text: — Znowu gwiazda — mruczy Pan Leon i wyciąga notes.
+    choices:
+    - text: Poproś, żeby pokazał kołyskę.
+      to: 26
+    - text: Zapytaj dzieci, jak ten gość wyglądał.
+      to: 29
+    - text: Daj sobie dołożyć jeszcze trochę.
+      to: 30
+
+  26:
+    title: Kolybka
+    effects:
+    - note: KOŁYSKA
+    text: |
+      Stoi w warsztacie, po bieguny w wiórach. Dębina ściemniała i wygładziła się jak jedwab, bo pięćdziesiąt lat ręce po niej chodziły.
+
+      — Sześcioro moik w tym spało — mówi Antoni. — Siódme sło do suflody. Od wiosny była połómano i nie miołek serca. — Trąca ją jednym palcem, a ona się buja i nawet nie skrzypnie. — Weźcie jom, co? Cosi mi sie widzi, ze ona nie dlo nos.
+
+      No i Niedźwiedź zarzuca sobie kołyskę na plecy. Do twarzy mu.
+    choices:
+    - text: Obróć ją i poszukaj, kto ją robił.
+      roll:
+        skill: Spostrzegawczość
+        success: 27
+        failure: 28
+    - text: Podziękujcie i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIADRA
+        - no_note: ŚCIANA
+      to: 166
+    - text: Podziękujcie i z powrotem na pole.
+      requires:
+      - note: WIADRA
+      - note: ŚCIANA
+      to: 77
+
+  27:
+    title: Podpis
+    effects:
+    - note: KAMRACI
+    text: |
+      Wypalony od spodu: *J. WRONA I I. SOWA, 1911. DLA TEGO, CO PRZYJDZIE.*
+
+      — Twój dziadek i stary Ignac Sowa, spod lasa — mówi Antoni. — Gwiazda i skrzypce. Śtyrdzieści roków razym z kolyndnikami chodziyli. Oni to dlo Ignacowego dziecka zrobiyli. Ino nik nie prziseł. To potym śła do tyj chałpy, ka fto prziseł.
+
+      Całe życie przemieszkałaś z dziadkiem pod jednym dachem, a on słowem nie pisnął.
+
+      — A czemu przestali?
+
+      Antoni wzrusza ramionami.
+
+      — Jednego roku Sowy nie było. A pytać jakosi nik nie kcioł. I tak sie koło niego na palcak chodzi. Jedynoście roków bedzie.
+    choices:
+    - text: Wyjdźcie na pole, a ty myśl.
+      requires:
+        any:
+        - no_note: WIADRA
+        - no_note: ŚCIANA
+      to: 166
+    - text: Wyjdźcie na pole, a ty myśl.
+      requires:
+      - note: WIADRA
+      - note: ŚCIANA
+      to: 77
+
+  28:
+    title: Drzazga
+    effects:
+    - san: '-2'
+    text: |
+      Podpis znajdujesz kciukiem, w postaci drzazgi. Są tam jakieś dwa nazwiska, wytarte na gładko. Nic z nich nie wyczytasz, a teraz jeszcze boli cię palec.
+
+      — Kozdy to roz zrobi — mówi Antoni ze współczuciem.
+    choices:
+    - text: Wyjdźcie na pole, ty z palcem w buzi.
+      requires:
+        any:
+        - no_note: WIADRA
+        - no_note: ŚCIANA
+      to: 166
+    - text: Wyjdźcie na pole, ty z palcem w buzi.
+      requires:
+      - note: WIADRA
+      - note: ŚCIANA
+      to: 77
+
+  29:
+    title: Sześcioro świadków
+    effects:
+    - note: TWARZE
+    text: |
+      — Uszy mioł jak nas Wojtek!
+
+      — Stary był! Cołki jak nasa babka!
+
+      — To był marynorz.
+
+      — To była pani!
+
+      Trochę to trwa. Zuzia czeka, aż się reszta wygada.
+
+      — On je taki, jakiego kces — mówi. — Jo kciała psa. — Myśli chwilę. — Ocy mioł fajne.
+
+      Pan Leon otwiera usta. I zamyka.
+    choices:
+    - text: Podziękujcie świadkom i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIADRA
+        - no_note: ŚCIANA
+      to: 166
+    - text: Podziękujcie świadkom i z powrotem na pole.
+      requires:
+      - note: WIADRA
+      - note: ŚCIANA
+      to: 77
+
+  30:
+    title: Piąty talerz
+    effects:
+    - hp: '+3'
+    text: |
+      Hela Gąsior uważa, że kolędnik, który się jeszcze zgina, nic nie jadł. Jest karp, kapusta z grochem, pierogi i kluski z makiem. A potem to wszystko jeszcze raz.
+
+      Reszta odpadła po pierwszym. Stoją przy drzwiach, zapięci pod szyję.
+
+      — Jesce cołko wieś przed nami — mówi Tekla. Pan Leon pokazuje zegarek. Nawet Kuba przykrył wtedy miskę łapą, a Kuba jest piekarzem.
+
+      Ty jesteś po pięciu. Od pieca ciepło, ława jakby na ciebie robiona. I z pary wyłania się szósty talerz, a za nim Hela.
+
+      — Hanka — mówi Niedźwiedź. — *Nie*.
+    choices:
+    - text: No, jeszcze ten jeden.
+      to: 31
+    - text: Odmów grzecznie i wychodźcie, póki mieścisz się w drzwiach.
+      requires:
+        any:
+        - no_note: WIADRA
+        - no_note: ŚCIANA
+      to: 166
+    - text: Odmów grzecznie i wychodźcie, póki mieścisz się w drzwiach.
+      requires:
+      - note: WIADRA
+      - note: ŚCIANA
+      to: 77
+
+  31:
+    title: Szósty talerz
+    ending: scolded
+    text: |
+      Budzisz się na ławie, pod żołnierskim szynelem. Jest rano. Na każdej nodze śpi ci jedno dziecko, a szósty talerz kończy jakiś młody chłopak z brwiami stolarza.
+
+      Dwa razy odmówili za ciebie, a potem próbowali cię podnieść. Tekla, co kowadło przestawi, orzekła, że ty to co innego. Gwiazdę kręcili na zmianę. Teraz ci opowiadają: autobus w zaspie, światło na hali i dziewczynka urodzona o północy w szopie pełnej owiec. Są przy tym bardzo mili i to jest najgorsze.
+
+      Wchodzą rodzice, w płaszczach całych w sianie.
+
+      — Byśmy cię zbudzili — mówi tata — aleś tak błogo wyglądała.
+    extra:
+    - text: Pięć razy mogłaś odłożyć łyżkę, a czworo przyjaciół stało w drzwiach i liczyło na głos. I za każdym razem było pyszne.
+
+  32:
+    title: Gees
+    text: |
+      W oknie sklepu wisi kartka. CUKRU NIE MA. MASŁA NIE MA. GWOŹDZI NIE MA. PYTAĆ TEŻ NIE MA CO.
+
+      Z tyłu, w izbie, gdzie kierowniczka mieszka sama, pali się jedna lampa.
+
+      — W tamtym roku nie otwarła — mówi Tekla. — Godała, ze remanent mo.
+
+      — To jej zaśpiywomy o maśle — cieszy się Kuba. — *Mościa gospodyni, domowa mistrzyni, okaż swoją łaskę, każ dać masła faskę!*
+    choices:
+    - text: Idźcie od tyłu i śpiewajcie.
+      roll:
+        skill: Śpiew
+        success: 35
+        failure: 33
+    - text: Zapukajcie w okienko, jak klienci.
+      to: 34
+
+  33:
+    title: Wysokie C
+    effects:
+    - san: '-2'
+    text: |
+      Sięgasz po tę wysoką nutę. Nie ma jej tam, gdzie zawsze leżała. Wszystkie koty zza sklepu przyłączają się do poszukiwań.
+
+      Tylne drzwi odskakują.
+
+      — Wpuszczę — mówi kierowniczka — jak przestaniecie.
+    choices:
+    - text: Przysięgnij.
+      to: 35
+
+  34:
+    title: Okienko
+    effects:
+    - gain: orange
+    text: |
+      Okienko idzie w górę, z samego przyzwyczajenia.
+
+      — Słucham — mówi kierowniczka.
+
+      Dalej żadne z was nie pomyślało.
+
+      — Je pomarańca? — pyta Jasiek. Słyszał, że takie rzeczy bywają.
+
+      Zapada długa cisza. Kierowniczka przekręca kluczyk w szufladzie. W szufladzie, w bibułce, leży pomarańcza. Jedna.
+
+      — Miałam ją trzymać dla tego, kto zapyta — mówi. I sama siebie słyszy, i marszczy czoło. — A czemu ja się posłuchałam, to nie wiem.
+
+      Patrzy na zziębniętego turonia, zziębniętego Niedźwiedzia i zziębniętą Kozę. I idzie odsunąć skobel.
+    choices:
+    - text: Wejdźcie.
+      to: 35
+
+  35:
+    title: Uszy Zenona
+    portraits:
+    - kania
+    effects:
+    - note: WIADRA
+    - hp: '+1'
+    text: |
+      Lucyna Kania ma czterdzieści cztery lata i wyjściową sukienkę. Nakryte na dwoje. Oba talerze po jedzeniu.
+
+      — Gość był — mówi. — Gwiazda wyszła i ktoś zapukał. I miał… — Urywa. — Miał uszy jak Zenek.
+
+      Zenek, czyli Zenon Bąk, kierowca autobusu.
+
+      — I prosił, żebym dostawy nie odsyłała — mówi dalej, trochę za szybko. — No to nie odesłałam. I tyle, nie ma o czym gadać.
+    extra:
+    - requires:
+        any:
+        - note: WIÓRY
+        - note: ŚCIANA
+      text: — „Gwiazda wyszła” — powtarza Pan Leon i pisze. Ołówek trochę mu lata.
+    choices:
+    - text: Zapytaj o dostawę.
+      to: 36
+    - text: Zapytaj o Zenona.
+      to: 39
+
+  36:
+    title: Czterdzieści wiader
+    text: |
+      Zamówiła czterdzieści wiader. Z powiatu przysłali czterdzieści koców. Leżą na zapleczu pod sam sufit: dobra szara wełna, pachnie naftaliną i dyrekcją.
+
+      — Już miałam protokół zwrotu wypisany — mówi kierowniczka Kania. — A on mi mówi, nad barszczem: ja bym je, Lucynko, jeszcze dzień, dwa przetrzymał. No i mam czterdzieści koców we wsi, co potrzebuje wiader.
+
+      Patrzy na koce, potem na was.
+
+      — Kto o takie rzeczy prosi — mówi.
+    choices:
+    - text: Zapytaj, czy nie pożyczy paru. A nuż to dla was.
+      roll:
+        skill:
+        - Gadane
+        - Urok
+        success: 37
+        failure: 38
+    - text: Zostawcie ją z kocami i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: ŚCIANA
+      to: 166
+    - text: Zostawcie ją z kocami i z powrotem na pole.
+      requires:
+      - note: WIÓRY
+      - note: ŚCIANA
+      to: 77
+
+  37:
+    title: Turoń przybiera na wadze
+    effects:
+    - note: KOCE
+    - hp: '+1'
+    text: |
+      — No, dla kogoś to musi być — mówi i odlicza wam dziesięć sztuk, za pokwitowaniem.
+
+      Dziesięć koców da się nieść tylko w jednym miejscu. Po wszystkim straszliwa bestia z lasu jest gruba jak siennik i nie widzi własnych nóg.
+
+      — Jesce mi nigdy tak ciepło nie było — mówi Kuba.
+    choices:
+    - text: Wytoczcie go na śnieg.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: ŚCIANA
+      to: 166
+    - text: Wytoczcie go na śnieg.
+      requires:
+      - note: WIÓRY
+      - note: ŚCIANA
+      to: 77
+
+  38:
+    title: Podstawa
+    effects:
+    - san: '-2'
+    text: |
+      — To nie moje, żebym pożyczała — mówi kierowniczka Kania. — To państwowe. Tu trzeba druku. Tu trzeba *podstawy*.
+
+      Podstawy nie macie. Patrzycie po sobie: niedźwiedź, koza, turoń, kierownik szkoły i gwiazda.
+
+      — Znajdźcie mi podstawę — mówi już łagodniej — a sama przyniosę.
+    choices:
+    - text: Obiecajcie, że poszukacie, i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: ŚCIANA
+      to: 166
+    - text: Obiecajcie, że poszukacie, i z powrotem na pole.
+      requires:
+      - note: WIÓRY
+      - note: ŚCIANA
+      to: 77
+
+  39:
+    title: Trzysta dwanaście powrotnych
+    effects:
+    - note: PEKAES
+    text: |
+      Zdejmuje z półki puszkę po herbatnikach. W środku same bilety pekaesu.
+
+      — Co czwartek, od sześciu lat — mówi. — Tam i z powrotem. Trzysta dwanaście.
+
+      — A co tam je, w tym mieście? — pyta Jasiek.
+
+      — Nic nie ma. Ja mówię: „Powrotny proszę”. A on mówi: „Powrotny”. — Zamyka puszkę. — Przy moście zawsze trąbi, dwadzieścia po czwartej. A dziś nie trąbił. No ale śnieg. Pewnie nie puścili go z miasta.
+
+      A i tak nadstawia ucha. Coś ci mówi, że nadstawia od paru godzin.
+    choices:
+    - text: Powiedz, że jesteś z poczty i że powinna do niego napisać.
+      roll:
+        skill:
+        - Urok
+        - Psychologia
+        success: 40
+        failure: 41
+    - text: Życzcie dobrej nocy i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: ŚCIANA
+      to: 166
+    - text: Życzcie dobrej nocy i z powrotem na pole.
+      requires:
+      - note: WIÓRY
+      - note: ŚCIANA
+      to: 77
+
+  40:
+    title: Dwie linijki
+    effects:
+    - gain: letter
+    - san: '+2'
+    text: |
+      Cztery razy pisane na brudno. Na czysto są dwie linijki. Składa, zakleja, ogląda z obu stron. A potem liże znaczek i przykleja znaczek.
+
+      — Znaczka nie trzeba. Przecież tu stoję.
+
+      — Ma być jak się należy — mówi kierowniczka Kania. Uszy ma czerwone jak barszcz. — To ty dziś i z gwiazdą, i z pocztą?
+
+      — Nogi te same — mówisz.
+    choices:
+    - text: Schowaj list za pazuchę i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: ŚCIANA
+      to: 166
+    - text: Schowaj list za pazuchę i z powrotem na pole.
+      requires:
+      - note: WIÓRY
+      - note: ŚCIANA
+      to: 77
+
+  41:
+    title: Remanent
+    effects:
+    - san: '-2'
+    text: |
+      Nie trzeba było tego mówić. Albo trzeba było, tylko nie przy kozie.
+
+      — Mam remanent — mówi kierowniczka Kania i bardzo uprzejmie odprowadza was do drzwi.
+
+      Przez okno widzisz, jak siada i znowu otwiera puszkę.
+    choices:
+    - text: Idźcie dalej w górę wsi.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: ŚCIANA
+      to: 166
+    - text: Idźcie dalej w górę wsi.
+      requires:
+      - note: WIÓRY
+      - note: ŚCIANA
+      to: 77
+
+  42:
+    title: Dom na pół
+    portraits:
+    - pyrkas
+    text: |
+      U Pyrków jest dwoje drzwi, dwa kominy i dwóch braci. Środkiem domu leci ściana z desek. Leci przez kuchnię, a w kuchni przez stół.
+
+      Franek ma lewą połowę, Stach prawą. Nie gadają ze sobą od czterdziestego ósmego.
+
+      — Nojlepi iść po jednymu — radzi Tekla — i kozdymu godać, ze u tamtego wysło gorzyj.
+    choices:
+    - text: Zapukaj z lewej. Do Franka.
+      to: 43
+    - text: Zapukaj z prawej. Do Stacha.
+      to: 44
+    - text: Stańcie w samym środku i śpiewajcie obu naraz.
+      roll:
+        skill: Śpiew
+        success: 45
+        failure: 46
+
+  43:
+    title: Lewa połówka
+    effects:
+    - note: ŚCIANA
+    - hp: '+1'
+    text: |
+      Franek Pyrka ma sześćdziesiąt osiem lat. Daje wam gorącej herbaty, na stojąco i w kapeluszu.
+
+      — Gość był — mówi. — Na piyrsom gwiazde. Cołko naso Rozalka. — To siostra. Wyjechała do Gdyni i tyle ją widzieli. — Kozoł kóniowi uprząz załozyć i nie zdyjmować. W taki mróz! Ale załozyłek, no.
+
+      Pokazuje kciukiem na deski.
+
+      — A *tyn* tam cołki cas som do siebie godoł. Na stare roki mu sie w głowie pomiysało. Tak je, jak sie siedzi samymu.
+    choices:
+    - text: Przejdźcie na drugą stronę i zapytajcie Stacha, z kim to gadał.
+      to: 47
+    - text: Zapytaj, po co ta ściana.
+      to: 48
+
+  44:
+    title: Prawa połówka
+    effects:
+    - note: ŚCIANA
+    - hp: '+1'
+    text: |
+      Stach Pyrka ma sześćdziesiąt sześć lat i ręce po łokcie w smarze. Daje wam gorącej herbaty i czarne odciski palców.
+
+      — Gość był — mówi. — Na piyrsom gwiazde. Cołko naso Rozalka. — To siostra. Wyjechała do Gdyni i tyle ją widzieli. — Kozoł płozy u sani wysmarować. Przi wiecerzy! Ale wysmarowołek, no.
+
+      Pokazuje łokciem na deski.
+
+      — A *tyn* tam cołki cas som do siebie godoł. Na stare roki mu sie w głowie pomiysało. Tak je, jak sie siedzi samymu.
+    choices:
+    - text: Przejdźcie na drugą stronę i zapytajcie Franka, z kim to gadał.
+      to: 47
+    - text: Zapytaj, po co ta ściana.
+      to: 48
+
+  45:
+    title: Na dwa głosy
+    effects:
+    - san: '+2'
+    text: |
+      Śpiewacie prosto w szparę. *Mości gospodarzu, domowy szafarzu, nie bądź tak ospały…* Otwierają się jedne drzwi i drugie. Wychodzi dwóch starych chłopów, oczy przed siebie, i każdy bierze swój głos, ten, co od dziecka. Franek idzie dołem, Stach górą. Pasują do siebie jak dwie połówki zawiasu.
+
+      *Hej, kolęda, kolęda!* I przy ostatniej nucie obaj widzą, z kim śpiewają. No to z powrotem do środka.
+
+      Ale żaden drzwi nie zamknął.
+    choices:
+    - text: Zajrzyjcie na lewo, a potem na prawo.
+      to: 47
+
+  46:
+    title: Do tamtego
+    effects:
+    - san: '-2'
+    text: |
+      Śpiewacie. Oboje drzwi uchylają się na palec.
+
+      — *Do tamtego!* — wrzeszczą dwa głosy naraz i oboje drzwi trzaskają.
+
+      — Piyrsy roz od śtyrnostu roków sie zgodzili — mówi Tekla.
+    choices:
+    - text: Zapukaj z lewej. Do Franka.
+      to: 43
+    - text: Zapukaj z prawej. Do Stacha.
+      to: 44
+
+  47:
+    title: Jak było naprawdę
+    effects:
+    - note: ŚCIANA
+    text: |
+      Wyciągacie to z nich po kawałku, raz z jednych drzwi, raz z drugich. Każdy miał gościa na wieczerzy, w tej samej minucie, po swojej stronie desek. I każdy gość to była Rozalka jak malowana. Jeden chciał konia w uprzęży. Drugi chciał wysmarowanych sani.
+
+      Przy podziale Franek wziął konia, a Stach sanie. Od tamtej pory jedno i drugie stoi.
+
+      — U *mnie* był — mówi Franek, ale do ciebie. — Mozes mu to pedzieć.
+
+      — U *mnie* był — mówi Stach, ale do ciebie. — To mu pedz.
+
+      W deskach jest dziura po sęku, zatkana korkiem.
+    choices:
+    - text: Wyciągnij korek i bądź pocztą.
+      roll:
+        skill:
+        - Gadane
+        - Urok
+        success: 49
+        failure: 50
+    - text: Poproś Niedźwiedzia, żeby się oparł o ścianę.
+      to: 51
+    - text: Zostawcie ich tak i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: WIADRA
+      to: 166
+    - text: Zostawcie ich tak i z powrotem na pole.
+      requires:
+      - note: WIÓRY
+      - note: WIADRA
+      to: 77
+
+  48:
+    title: Po co ta ściana
+    text: |
+      Trochę mu z tym schodzi.
+
+      — Śniyg sypoł — mówi. — Rozalka miała na pociąg. Kóń był jedyn i sanie jedne. Jo se myśloł: niek *on* przidzie i poprosi. A on se myśloł: niek jo przide.
+
+      Piec tyka.
+
+      — Na nogak posła — mówi stary.
+
+      Za deskami skrzypi krzesło. Ktoś tam siedzi bardzo blisko ściany. Jest w niej dziura po sęku, zatkana korkiem.
+    choices:
+    - text: Wyciągnij korek. Teraz słuchają obaj.
+      roll:
+        skill:
+        - Gadane
+        - Urok
+        success: 49
+        failure: 50
+        bonus: 1
+    - text: Uściśnij mu rękę i z powrotem na pole.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: WIADRA
+      to: 166
+    - text: Uściśnij mu rękę i z powrotem na pole.
+      requires:
+      - note: WIÓRY
+      - note: WIADRA
+      to: 77
+
+  49:
+    title: Przez dziurę po sęku
+    effects:
+    - note: SANIE
+    - san: '+2'
+    text: |
+      Mówisz każdemu, o co gość prosił tego drugiego. Cisza, że hej.
+
+      — Pytoj sie go — mówi Franek — cy wysmarowane.
+
+      — Pewnie, ze wysmarowane — mówi dziura. — Pytoj sie go, cy zaprzągniynty.
+
+      — Od śtwortyj stoi. — Chwila przerwy. — Skoda by było smaru.
+
+      — Skoda by było kónia.
+
+      Zanim wyjdziecie na pole, obaj są już na podwórku i kłócą się, kto bierze lejce. Tak pięknej kłótni ten dom nie słyszał od czternastu lat.
+
+      — Jakby wos trza ka zawiyź — woła któryś — to ino krzyknijcie!
+    choices:
+    - text: Obiecajcie, że krzykniecie, i idźcie dalej.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: WIADRA
+      to: 166
+    - text: Obiecajcie, że krzykniecie, i idźcie dalej.
+      requires:
+      - note: WIÓRY
+      - note: WIADRA
+      to: 77
+
+  50:
+    title: Korek
+    effects:
+    - san: '-2'
+    text: |
+      Przenosisz trzy wiadomości. Pierwsza jest o pogodzie. Druga o czterdziestym ósmym. Trzeciej przy Kozie nie powtórzysz.
+
+      Korek wraca na miejsce. Z tamtej strony.
+
+      — No — mówi Tekla już na polu. — Downij na to musieli brać hadwokata.
+    choices:
+    - text: Idźcie dalej w górę wsi.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: WIADRA
+      to: 166
+    - text: Idźcie dalej w górę wsi.
+      requires:
+      - note: WIÓRY
+      - note: WIADRA
+      to: 77
+
+  51:
+    title: Niedźwiedź się opiera
+    effects:
+    - note: SANIE
+    - hp: '-1'
+    text: |
+      Ona się tylko oparła. Ale ta ściana czternaście lat czekała, żeby się ktoś o nią oparł. Kładzie się na płask, z westchnieniem, a wy razem z nią.
+
+      Kiedy opada kurz, dwóch starych chłopów patrzy na siebie przez cały, nieprzecięty stół.
+
+      — Aleś schud — mówi Franek.
+
+      — A ty mos to lepse krzesło — mówi Stach.
+
+      Minuta i są obaj na podwórku, i zaprzęgają konia do sani.
+
+      — Ino krzyknijcie — mówią wam — jakby wos trza ka zawiyź.
+    choices:
+    - text: Powyjmujcie z Niedźwiedzia drzazgi i idźcie dalej.
+      requires:
+        any:
+        - no_note: WIÓRY
+        - no_note: WIADRA
+      to: 166
+    - text: Powyjmujcie z Niedźwiedzia drzazgi i idźcie dalej.
+      requires:
+      - note: WIÓRY
+      - note: WIADRA
+      to: 77
+
+  52:
+    title: Na wagę
+    portraits:
+    - wiktoria
+    effects:
+    - note: BUTY
+    text: |
+      Wiktoria Mróz odebrała każde dziecko w tej dolinie, od dziewiętnastego roku aż do czerwca, kiedy poszła na emeryturę. Z ludźmi wita się po wadze.
+
+      — Hania Wrona. Trzy kilo dziesiyńć, i nogami do przodu. Tekla: śtyry i pół, biydno twoja matka. Włazić, bo mi mróz zaglądo.
+
+      Siedzi w fotelu wyprostowana jak struna, w palcie, w kapeluszu i w śniegowcach, a na kolanach trzyma czarną torbę.
+
+      — Ino mi sie nie śmioć — mówi. — Prosiył, cobyk nie ściągała.
+    choices:
+    - text: Zapytaj kto.
+      to: 56
+    - text: Roześmiej się. No nie da się inaczej. Wygląda jak paczka na poczcie.
+      to: 53
+    - text: Nie śmiej się. Śpiewaj.
+      roll:
+        skill: Śpiew
+        success: 54
+        failure: 55
+
+  53:
+    title: A prosiła
+    effects:
+    - san: '-2'
+    text: |
+      Wychodzi ci nosem. Po tobie idzie Koza, po Kozie Kuba, a potem już nie ma ratunku.
+
+      Wiktoria Mróz czeka, aż skończycie.
+
+      — Kozdego jednego z wos — mówi — jo widziała *cyrwonego*, *wrzescącego* i z gołom rzyciom. I nigdyk sie nie śmioła. — Przytrzymuje wam drzwi, w tych śniegowcach. — Dobranoc.
+    choices:
+    - text: Przeproście zamknięte drzwi i idźcie dalej.
+      requires:
+        any:
+        - no_note: SŁUŻBA
+        - no_note: WAJCHA
+      to: 167
+    - text: Przeproście zamknięte drzwi i idźcie dalej.
+      requires:
+      - note: SŁUŻBA
+      - note: WAJCHA
+      to: 78
+
+  54:
+    title: Jeden but
+    effects:
+    - san: '+2'
+    text: |
+      Dyryguje butem. Pod koniec bardzo się przygląda piecowi.
+
+      — Dymi — mówi. — Cug do niczego. Wiecie, ze to było blisko melodyje? Twój dziadek nie trafiył w nute ani roz w zyciu. A duzo byk dała, coby go jesce usłyseć. — Szuka chustki. — No, pytojcie sie teroz o te buty.
+    choices:
+    - text: Zapytaj o buty.
+      to: 56
+
+  55:
+    title: Fałsz
+    effects:
+    - san: '-2'
+    text: |
+      — Fałsywie — ogłasza Wiktoria Mróz, kiedy skończyłaś.
+
+      — Przepraszam.
+
+      — Tyś sie juz z fałsem urodziła. Godałak to twojej matce. — Odsuwa śniegowce, żebyś się zmieściła przy piecu. — Siadoj. I pytoj sie.
+    choices:
+    - text: Zapytaj o buty.
+      to: 56
+
+  56:
+    title: Tysiąc sto czterdzieści
+    effects:
+    - hp: '+2'
+    text: |
+      — Gość mój, fto by inksy. Gwiazda wysła, zapukoł, dałak mu jeś. I do kogo, myślicie, był podobny?
+
+      Czekacie.
+
+      — Do wsyćkik — mówi. — Do kozdego, com go w te ręce chyciła. Tysiąc sto śtyrdzieści. Juz, juz miałak imie na języku. — Przeciera okulary. — I w drzwiak mi godo: *Jo bym ta dzisiok butów nie ściągoł, Wiktoryjo*. No to siedze jak paczka.
+    extra:
+    - text: — „Gwiazda wyszła” — mówi Pan Leon w przestrzeń i zapisuje.
+    choices:
+    - text: Zapytaj, kto we wsi spodziewa się dziecka.
+      to: 57
+    - text: Zapytaj, jaki był dziadek na kolędzie.
+      to: 58
+    - text: Życzcie butom powodzenia i z powrotem na pole.
+      requires:
+        any:
+        - no_note: SŁUŻBA
+        - no_note: WAJCHA
+      to: 167
+    - text: Życzcie butom powodzenia i z powrotem na pole.
+      requires:
+      - note: SŁUŻBA
+      - note: WAJCHA
+      to: 78
+
+  57:
+    title: Para za dużo
+    effects:
+    - gain: bootees
+    text: |
+      — U nos? Do kwietnia nikt. Wiedziałabyk. Jo przewaznie wiem przed niemi.
+
+      Patrzy spode łba na koszyk z włóczką.
+
+      — Na kozde dziecko jedne buciki. Taki mom porządek. A dzisiok po połedniu patrze: zrobione. Para. Nawet nie wiem kiedy.
+
+      Żółte, długie jak twój kciuk.
+
+      — Mnie na nic — mówi Wiktoria Mróz. — Tyś je pocta. Doręcyć.
+
+      — Ale komu?
+
+      — A to — mówi ona — juz nie mój wydział.
+    choices:
+    - text: Schowaj buciki do kieszeni i z powrotem na pole.
+      requires:
+        any:
+        - no_note: SŁUŻBA
+        - no_note: WAJCHA
+      to: 167
+    - text: Schowaj buciki do kieszeni i z powrotem na pole.
+      requires:
+      - note: SŁUŻBA
+      - note: WAJCHA
+      to: 78
+
+  58:
+    title: Gwiazda i skrzypce
+    effects:
+    - note: KAMRACI
+    text: |
+      — Jędrek? A fto go widzioł bez Ignaca Sowy? Gwiazda i skrzypce, śtyrdzieści roków. Do jednyj chałpy mnie nigdyk nie wołali, i to była Ignacowa. A radzi by byli zawołać. A potym mu Jadwiga umarła, jesieniom piyńdziesiąt jeden. I w te Wilije twój dziadek przeprowadziył kolyndników koło jego płota na palcak. Z szacunku.
+
+      — To ładnie z jego strony — mówisz.
+
+      — Ładnie? Ignac mioł nakryte. Skrzypce nastrojone. I słysoł, jak idziecie koło. — Patrzy na swoje buty. — I potym był rok, a potym piyńć. I zodyn nie pisnył. *Chłopy* — mówi Wiktoria Mróz, nawet nie bardzo zła.
+    choices:
+    - text: Wyjdźcie na pole i spójrz w górę wsi, na ostatnią chałupę.
+      requires:
+        any:
+        - no_note: SŁUŻBA
+        - no_note: WAJCHA
+      to: 167
+    - text: Wyjdźcie na pole i spójrz w górę wsi, na ostatnią chałupę.
+      requires:
+      - note: SŁUŻBA
+      - note: WAJCHA
+      to: 78
+
+  59:
+    title: Władza
+    portraits:
+    - kulig
+    text: |
+      Nad posterunkiem MO przy moście świeci niebieska lampa. Służbę ma sierżant Kulig. Co rok zgłasza się na Wigilię sam, żeby reszta mogła iść do domu.
+
+      Ma trzydzieści dziewięć lat i wąsy, których nie jest pewien. Patrzy na Niedźwiedzia, na Kozę, na turonia. I sięga po ołówek.
+    choices:
+    - text: Zaśpiewajcie mu.
+      roll:
+        skill: Śpiew
+        success: 61
+        failure: 60
+    - text: Daj mu babciny makowiec.
+      requires:
+        item: poppy-cake
+      effects:
+      - lose: poppy-cake
+      to: 62
+    - text: Zgłoś podejrzanego osobnika.
+      to: 69
+
+  60:
+    title: Mandat
+    effects:
+    - hp: '-1'
+    text: |
+      — Śpiew po zmroku bez zezwolenia — mówi sierżant.
+
+      Wertuje przepisy, od pierwszej strony. Wy stoicie na schodku. Przepisów jest dużo. Mróz włazi ci do butów i się tam urządza.
+
+      — Przewidziana jest kara — mówi w końcu i zamyka książkę. Lekko poróżowiał. — Jeszcze jedna zwrotka.
+    choices:
+    - text: Zapłaćcie i wejdźcie.
+      to: 61
+
+  61:
+    title: Wykroczenia nie stwierdzono
+    effects:
+    - note: SŁUŻBA
+    - hp: '+1'
+    text: |
+      Zdejmuje z biurka drugi talerz i obraca książkę służby, żeby Pan Leon mógł odczytać na głos.
+
+      — „*16.04. Wszedł obywatel. Dokumentów nie żądano z uwagi na wieczerzę. Obywatel zajął wolne krzesło. Obywatel spożył śledzia. Z wyglądu: moja matka. Wykroczenia nie stwierdzono.*”
+
+      — Z wąsami? — pyta Jasiek.
+
+      — Bez — mówi sierżant Kulig. — I to właśnie było najtrudniejsze.
+    extra:
+    - text: — Szesnasta zero cztery — mówi Pan Leon słabym głosem. Pierwszy raz ma godzinę co do minuty.
+    choices:
+    - text: Czytajcie dalej.
+      to: 63
+    - text: Zapytaj o matkę.
+      to: 66
+
+  62:
+    title: Łapówka
+    effects:
+    - note: SŁUŻBA
+    - note: CHAŁUPINA
+    - san: '+2'
+    text: |
+      — To jest łapówka — mówi sierżant Kulig.
+
+      — To jest mak — mówisz.
+
+      Kroi go linijką, na sześć równych. Na biurku stoją już dwa talerze. Bo był gość, mówi. Szesnasta zero cztery, jest w książce. I jakby matka siedziała naprzeciwko. A matka nie była u niego, odkąd włożył mundur.
+
+      — Tę waszą kolędę śpiewała — mówi z pełnymi ustami. — I koniec umiała. Kawałek. — I śpiewa, jak na władzę, bardzo cichutko:
+
+      *Albo się więc, mój panie, mój panie, wróć do twej dziedziny, / albo się zanieść pozwól, zanieść pozwól, do mej chałupiny…*
+
+      — Tu zawsze przestawała — mówi. — I patrzała na drzwi.
+    choices:
+    - text: Zostaw mu resztę makowca i z powrotem na pole.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Zostaw mu resztę makowca i z powrotem na pole.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  63:
+    title: Autobus nie przybył
+    effects:
+    - note: PEKAES
+    text: |
+      — „*14.50. Telefon głuchy. Śnieg na linii. 16.05. Obywatel prosił zostawić przy drzwiach latarnię i linę. Wykonano. Powodu nie podał. 16.20. Autobus nie przybył. 17.20. Autobus nie przybył.*” — I tak dalej, co godzinę.
+
+      — Nie puścili go z miasta, bo przełęcz — mówi sierżant. — Zadzwoniliby, że nie puścili. Tylko że telefon głuchy.
+
+      Kłóci się człowiek sam ze sobą i przegrywa. Latarnia stoi przy drzwiach, a na niej lina, zwinięta jak na defiladę.
+    choices:
+    - text: Poproś o pożyczenie latarni.
+      roll:
+        skill:
+        - Gadane
+        - Urok
+        success: 64
+        failure: 65
+    - text: Życzcie spokojnej służby i z powrotem na pole.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Życzcie spokojnej służby i z powrotem na pole.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  64:
+    title: Mienie państwowe
+    effects:
+    - gain: lantern
+    text: |
+      Wypisuje ci pokwitowanie: latarnia, sztuk jeden, lina, metrów dziewięć.
+
+      — Ja sam posterunku opuścić nie mogę — mówi. — Chyba że nastąpi zakłócenie porządku. — Odprowadza was do drzwi. — Gdyby ktoś na przykład zadzwonił w gong pożarowy, musiałbym się stawić. Natychmiast. Razem z całą wsią.
+
+      I patrzy na ciebie bardzo znacząco.
+
+      — Byłbym *wściekły* — mówi.
+    choices:
+    - text: Zasalutuj i z powrotem na pole.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Zasalutuj i z powrotem na pole.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  65:
+    title: Przepisy
+    effects:
+    - san: '-2'
+    text: |
+      — To mienie państwowe — mówi sierżant z rozpaczą. — Mogę wydać w razie pożaru, powodzi albo inwentarza.
+
+      Wszyscy patrzą na Kozę.
+
+      — Żywego inwentarza — mówi sierżant.
+    choices:
+    - text: Wyjdźcie na pole.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Wyjdźcie na pole.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  66:
+    title: Co niedzielę
+    text: |
+      Wiesz o tym więcej, niż mu się zdaje. Jesteś z poczty. Pisze do matki co niedzielę, a ty ani razu nie przyniosłaś mu odpowiedzi. Mundur jej się nie spodobał.
+
+      — Tę waszą kolędę śpiewała — mówi i prostuje śledzia na talerzu. — Koniec umiała, albo kawałek końca. Miałem może z pięć lat.
+    choices:
+    - text: Poproś, żeby zanucił.
+      roll:
+        skill: Słuch
+        success: 67
+        failure: 68
+    - text: Powiedz, że wąsy ma bardzo ładne, i z powrotem na pole.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Powiedz, że wąsy ma bardzo ładne, i z powrotem na pole.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  67:
+    title: Pół końca
+    effects:
+    - note: CHAŁUPINA
+    - san: '+1'
+    text: |
+      Najpierw nuci, potem mamrocze, a potem śpiewa, jak na władzę, bardzo cichutko.
+
+      *Albo się więc, mój panie, mój panie, wróć do twej dziedziny, / albo się zanieść pozwól, zanieść pozwól, do mej chałupiny…*
+
+      — Więcej nie mam — mówi sierżant Kulig. — Tu zawsze przestawała. I patrzała na drzwi.
+
+      Wszyscy patrzą na drzwi.
+    choices:
+    - text: Podziękujcie i wyjdźcie nimi.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Podziękujcie i wyjdźcie nimi.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  68:
+    title: Piecyk
+    effects:
+    - san: '-2'
+    text: |
+      Nuci. Nachylasz się. Może to kolęda. Może piecyk.
+
+      — To *był* piecyk — przyznaje po chwili. — Wyleciało mi.
+    choices:
+    - text: Powiedz, że jeszcze wleci, i wyjdźcie na pole.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: WAJCHA
+      to: 167
+    - text: Powiedz, że jeszcze wleci, i wyjdźcie na pole.
+      requires:
+      - note: BUTY
+      - note: WAJCHA
+      to: 78
+
+  69:
+    title: Druk numer jedenaście
+    text: |
+      — Obywatelka chce zgłosić — mówi sierżant Kulig — wieczerzę.
+
+      — Przyszedł do domu obcy człowiek.
+
+      — I jadł.
+
+      — Jak gwiazda wyszła. I nikt nie wie, kto to.
+
+      Na biurku sierżanta stoją dwa talerze, a na obu ości po śledziu. Jeden przykrywa teczką.
+
+      — To by szło na druku numer jedenaście — mówi. — W trzech egzemplarzach. I z rysunkiem.
+    choices:
+    - text: Wycofaj zgłoszenie.
+      to: 61
+    - text: Upieraj się. Porządek musi być.
+      to: 70
+
+  70:
+    title: Protokół
+    ending: scolded
+    text: |
+      O dziesiątej jesteście przy barszczu. Sierżant pisze z językiem między zębami. Kompania poddała się przy *Kolor oczu (jeśli znany)*.
+
+      O północy z zaspy na posterunek wchodzi starsza pani, siada na wolnym krześle i mówi sierżantowi, że schudł. Strony siódma i ósma są trochę rozmazane.
+
+      Za godzinę czy dwie przed oknem przechodzi cała wieś i śpiewa. Schodzi z hali długim sznurem latarń, za koniem i saniami. W saniach ktoś trzyma coś małego.
+
+      — Pójdziemy zobaczyć? — pyta sierżant.
+
+      — Dopiero dziewiąta strona — mówisz.
+    extra:
+    - text: Leży w archiwum do dziś, w teczce Osobnicy Podejrzani. Najlepszy człowiek, jakiego w życiu spotkałaś, a ty całą noc opisywałaś mu czapkę.
+
+  71:
+    title: Światło dla wsi
+    portraits:
+    - wilk
+    effects:
+    - note: WAJCHA
+    text: |
+      ŚWIATŁO DLA WSI NA 1 STYCZNIA, głosi transparent na wozie elektryków. Brygada pojechała do domów. Został inżynier Wilk, żeby pilnować wajchy. Na stole stoją dwie menażki, a on ma minę człowieka, który coś zepsuł.
+
+      — Miałem gościa — mówi. — Na pierwszą gwiazdkę. Przez moment myślałem, że to Krysia. — Krysia to narzeczona, z Krakowa. — I on mówi: *Może by tak spróbować dzisiaj?* No to spróbowałem. Tydzień przed terminem. Całą dolinę. — Macha ręką w ciemność. — I ani jednej żarówki.
+    extra:
+    - text: — Pierwsza gwiazdka — mówi Pan Leon. Głos poszedł mu trochę w górę.
+    choices:
+    - text: Niech przełoży wajchę jeszcze raz, a wy słuchajcie.
+      roll:
+        skill: Słuch
+        success: 72
+        failure: 73
+    - text: Poproś o plany.
+      roll:
+        skill: Spostrzegawczość
+        success: 74
+        failure: 75
+    - text: Wejdź na słup i się rozejrzyj.
+      to: 76
+
+  72:
+    title: A jednak idzie
+    effects:
+    - note: ŚWIATŁO
+    - san: '+1'
+    text: |
+      Pozwala Jaśkowi. *Łup.*
+
+      Przez chwilę nic. A potem, cichuteńko, drut nad waszymi głowami zaczyna mruczeć.
+
+      — Jest pod napięciem — szepcze Wilk. — To gdzieś *idzie*.
+
+      Idziecie za nim oczami, od słupa do słupa. Za ostatni dach, nad lasem. I wysoko, na czarnej hali, gdzie światła nie było nigdy, pali się jedno światełko.
+
+      — *Szymonie kochany* — mruczy Kuba, bo tak mu samo przyszło — *znak to niewidziany…*
+    choices:
+    - text: Zostawcie go z zadartą głową i idźcie dalej.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: SŁUŻBA
+      to: 167
+    - text: Zostawcie go z zadartą głową i idźcie dalej.
+      requires:
+      - note: BUTY
+      - note: SŁUŻBA
+      to: 78
+
+  73:
+    title: Łup
+    effects:
+    - hp: '-1'
+    text: |
+      Pozwala Jaśkowi. *Łup.*
+
+      I nic, tylko Kozie stają dęba wszystkie kłaki. Część z nich to kostium.
+
+      — To będzie uziemienie — mówi inżynier Wilk. — Proszę nie dotykać Kozy.
+
+      Już dotknęłaś Kozy.
+    choices:
+    - text: Pożegnajcie się ostrożnie, bez podawania rąk, i idźcie dalej.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: SŁUŻBA
+      to: 167
+    - text: Pożegnajcie się ostrożnie, bez podawania rąk, i idźcie dalej.
+      requires:
+      - note: BUTY
+      - note: SŁUŻBA
+      to: 78
+
+  74:
+    title: Owce
+    effects:
+    - note: ŚWIATŁO
+    - san: '+1'
+    text: |
+      Znasz tę dolinę, bo całą obchodzisz z torbą. Więc widzisz, co jest nie tak, zanim on dobrze przysunie lampę do papieru.
+
+      — To nie my — mówisz. — Główna linia nie idzie do wsi. Ktoś trzymał mapę do góry nogami. Ona idzie nad lasem, o, tutaj.
+
+      Kończy się małym kwadracikiem na gołej hali. Przy kwadraciku stoi: OWCE.
+
+      Wychodzicie wszyscy na pole. Wysoko, na czarnej hali, gdzie światła nie było nigdy, pali się jedno światełko.
+
+      — Zelektryfikowałem owce — mówi inżynier Wilk.
+    choices:
+    - text: Zostawcie go, jak się śmieje, czy co on tam robi, i idźcie dalej.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: SŁUŻBA
+      to: 167
+    - text: Zostawcie go, jak się śmieje, czy co on tam robi, i idźcie dalej.
+      requires:
+      - note: BUTY
+      - note: SŁUŻBA
+      to: 78
+
+  75:
+    title: Wnikliwa analiza
+    effects:
+    - san: '+1'
+    text: |
+      Pochylacie się nad planami w pięcioro, i to długo. Pan Leon znajduje szkołę. Kuba znajduje piekarnię. Tekla znajduje rzekę, której w życiu na oczy nie widziała.
+
+      — Dyć to je inkso wieś — mówi Tekla.
+
+      Inżynier Wilk odwija róg i czyta nagłówek. Siada.
+
+      — To kto — mówi — ma *nasze*?
+    choices:
+    - text: Zostawcie go z tym pytaniem i idźcie dalej.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: SŁUŻBA
+      to: 167
+    - text: Zostawcie go z tym pytaniem i idźcie dalej.
+      requires:
+      - note: BUTY
+      - note: SŁUŻBA
+      to: 78
+
+  76:
+    title: Na słupie
+    effects:
+    - note: ŚWIATŁO
+    - hp: '-2'
+    text: |
+      Na górze jest zimniej, i to porządnie. Cała wieś to garść żółtych okienek, a do każdego, do każdego jednego, idzie wydeptana ścieżka.
+
+      Liczysz światła, bo wiesz, ile ma być. Jest o jedno za dużo. Wysoko na czarnej hali, gdzie nie było nigdy żadnego. Małe i ani drgnie.
+
+      — I co? — krzyczy z dołu inżynier Wilk. — Pali się *cokolwiek*?
+
+      — Coś się pali! — odkrzykujesz.
+    choices:
+    - text: Zjedź na dół, pochuchaj w ręce i idźcie dalej.
+      requires:
+        any:
+        - no_note: BUTY
+        - no_note: SŁUŻBA
+      to: 167
+    - text: Zjedź na dół, pochuchaj w ręce i idźcie dalej.
+      requires:
+      - note: BUTY
+      - note: SŁUŻBA
+      to: 78
+
+  77:
+    title: Siódma
+    image: lane-seven
+    effects:
+    - hp: '-2'
+    text: |
+      Mróz już się na dobre wgryzł. Śnieg skrzypi pod dziesięcioma butami, a gwiazda chodzi w koło, czerwono i złoto, po sztachetach. Jedna strona wsi ośpiewana.
+    extra:
+    - requires:
+        no_note: WYGADANE
+      text: — Nie kciałak godać — mówi Tekla. — Ale u nos tyz gość był na wiecerzy. I z copkom robiył tak, jak ino mój Marcin robi. — Marcin stawia tamę, do wiosny. U Kuby siedział wykapany Emil, co mu jest winien cztery złote od trzydziestego dziewiątego. U Pana Leona śmiał się jak jego córka. No i, mówisz, był jeszcze ten wasz.
+    - requires:
+        note: WYGADANE
+      text: |-
+        — Zbieg okoliczności — mówi Pan Leon, jakby to było z obcego języka.
+
+        — To strasnie *gibko* zbiegły — mówi Jasiek.
+    - requires:
+      - note: GŁADKO
+      - no_note: WYGADANE
+      text: — A u nas na podwórku ani śladu — mówisz. To się już nikomu nie podoba.
+    - text: — Teroz drugo strona — mówi Tekla. — Do kogo nopiyrw?
+    choices:
+    - text: Do Wiktorii Mróz, starej akuszerki.
+      to: 52
+    - text: Na posterunek. Tam zawsze ktoś siedzi.
+      to: 59
+    - text: Do wozu elektryków, przy nowych słupach.
+      to: 71
+
+  78:
+    title: Dziewiąta
+    effects:
+    - hp: '-1'
+    text: |
+      Pod każdymi drzwiami to samo, a nikt o tym nie wie. Każdy zna tylko swoje. Tylko wy w całej Zimnej Woli byliście dzisiaj pod więcej niż jednymi.
+
+      — Czterdzieści jeden — mówi Pan Leon i zamyka notes. — To już wszyscy.
+
+      Nikt nie patrzy w górę wsi. Nikt nie mówi, że domów jest czterdzieści dwa.
+
+      Na grani widać trzy światła, jedno za drugim. Zjeżdżają bardzo szybko, a jedno z nich krzyczy.
+    choices:
+    - text: Zaczekajcie i zobaczcie, kto to.
+      to: 79
+    - text: Schowajcie się przed wiatrem pod daszek studni i pomyślcie.
+      to: 84
+    - text: Idźcie do ostatniej chałupy, tam gdzie słyszałaś skrzypce.
+      requires:
+        note: STROJENIE
+      to: 96
+
+  79:
+    title: Trzej z Krakowa
+    text: |
+      Zajeżdżają wam pod nogi, jeden na drugim. Jest ich trzech, na nartach, w zaszronionych okularach: docent Paluch, magister Rybka i student Kos, z obserwatorium w Krakowie. Wszystko niesie Kos.
+
+      — Tam jest światło! — mówi docent. Ma ze sześćdziesiąt lat i trzęsie się z zimna albo ze szczęścia. — Prowadziliśmy obserwacje z grani. Pojawiło się pięć po czwartej. Nie ma go w katalogu!
+
+      — Bardzo nisko — mówi magister Rybka.
+
+      — Bardzo *nowe* — mówi docent.
+    choices:
+    - text: Zapytaj, czy możesz popatrzeć.
+      to: 81
+    - text: Powiedz, że nie ucieknie, i najpierw ich nakarmcie.
+      to: 80
+
+  80:
+    title: Chleb dla trzech
+    effects:
+    - note: ŚWIATŁO
+    - note: NARCIARZE
+    - hp: '+1'
+    text: |
+      Kuba ma w turoniu bochenek. Kuba zawsze ma w turoniu bochenek. Nauka polska rzuca się na niego bez słowa, a w termosie jest kawa, prawdziwa, jakiej żadne z was nie wąchało od wiosny.
+
+      — Pięć po czwartej? — mówi Pan Leon. I to też zapisuje.
+
+      A potem przypinają narty. Sto kilometrów jechali, żeby znaleźć coś nowego, mówi docent, to się teraz nie spóźnią. Patrzysz tam, gdzie oni. Jest: nisko, nad samym lasem, jedno światełko. Trzy latarki ruszają w jego stronę, jedna za drugą.
+    choices:
+    - text: Idźcie na środek wsi, do studni, i pomyślcie.
+      to: 84
+
+  81:
+    title: Obiekt nieznanego typu
+    effects:
+    - note: ŚWIATŁO
+    text: |
+      Kos rozstawia lunetę. Zamykasz jedno oko.
+
+      Piękne. A poza tym nie jest na niebie, tylko na hali. Widać słup, na którym wisi.
+
+      — To jest żarówka — mówisz.
+
+      — Ha, ha — mówi docent. A potem patrzy sam, i to długo.
+
+      Tam na górze nie ma nic, tylko stara owczarnia.
+    extra:
+    - text: — Inżynier Wilk — mówi Jasiek — to sie *dopiyro* ucieszy.
+    choices:
+    - text: Powiedz mu, że światło to światło. Ktoś je przecież zapalił.
+      to: 82
+    - text: Trudno, pomóż mu wypełnić kartę do katalogu.
+      to: 83
+
+  82:
+    title: Czterdzieści watów
+    effects:
+    - note: NARCIARZE
+    - san: '+1'
+    text: |
+      Docent zdejmuje czapkę.
+
+      — Sto kilometrów na nartach — mówi — żeby odkryć żarówkę czterdziestkę.
+
+      — Tak, panie docencie — mówi Kos.
+
+      — W Wigilię.
+
+      — Tak, panie docencie.
+
+      Patrzy na nią z dołu. Ona na niego z góry. I powoli, powoli docent Paluch zaczyna się uśmiechać.
+
+      — W takim razie to musi być coś ważnego — mówi. — Narty, panowie!
+
+      I już ich nie ma: raz, dwa, trzy, pod czarną halę.
+    choices:
+    - text: Idźcie na środek wsi, do studni, i pomyślcie.
+      to: 84
+
+  83:
+    title: Obiekt Wrona-62
+    ending: bizarre
+    text: |
+      Ty trzymasz latarkę, docent dyktuje. *Jasność: stała. Barwa: ciepła. Ruch własny: brak, chyba że zawieje.* Schodzi wam do pierwszej w nocy, bo docent jest dokładny, a Kosowi zamarzł atrament.
+
+      Przez cały ten czas koło twojego obiektu coś się dzieje. Światełka przychodzą i odchodzą. Słychać jakby śpiew. Wpisujecie to w rubrykę *Uwagi*.
+
+      Wiosną idzie do druku. Obiekt Wrona-62 to do dziś jedyna pozycja w katalogu, na którą ktoś założył abażur.
+    extra:
+    - text: Przez całą noc nie spuściłaś go z oka. I ani razu nie przyszło ci do głowy sprawdzić, komu świeci.
+
+  84:
+    title: Trzy rubryki
+    image: well
+    effects:
+    - hp: '-2'
+    text: |
+      Studnia ma swój daszek i wszyscy się pod niego pchacie. Pan Leon podnosi notes do gwiazdy. Ma tam trzy rubryki: KIEDY, KTO i DZIWNE PROŚBY.
+
+      — Pytałem pod wszystkimi drzwiami, pod którymi śpiewaliśmy — przyznaje się. — Czterdzieści jeden razy. W rubryce KIEDY wszędzie mam jedno i to samo. W rubryce KTO nic mi się nie powtórzyło ani razu. A w DZIWNYCH PROŚBACH wyszła mi chyba lista zakupów wariata.
+
+      Patrzy na ciebie znad okularów. Ty niesiesz gwiazdę, więc widocznie ty zaczynasz.
+    extra:
+    - requires:
+        no_note: NARCIARZE
+      text: Końcem drogi przejeżdżają trzej panowie na nartach i kłócą się o jakąś jasność. Skręcają na grań, w złą stronę. Nikt nie ma siły pytać.
+    choices:
+    - text: Zacznij od KIEDY.
+      to: 88
+    - text: Zacznij od KTO.
+      requires:
+        note: TWARZE
+      to: 90
+    - text: Zacznij od KTO.
+      requires:
+        no_note: TWARZE
+      roll:
+        skill: Psychologia
+        success: 90
+        failure: 85
+    - text: Zacznij od DZIWNYCH PRÓŚB.
+      to: 92
+    - text: Przeczytaj, co jest w zeszycie dziadka.
+      requires:
+      - item: notebook
+      - no_note: RACHUNEK
+      to: 89
+    - text: Późno już i zimno, że strach. Powiedz dobranoc i idź do domu.
+      to: 86
+
+  85:
+    title: Dwie nogi
+    effects:
+    - san: '-1'
+    text: |
+      Myślisz, aż cię uszy bolą. Żołnierz, siostra, czyjaś narzeczona i chłop, co wisi Kubie cztery złote. Co oni mają wspólnego?
+
+      — Nogi — mówi po chwili Kuba. — Po dwie.
+
+      Pan Leon zapisuje. Taka to już noc.
+    choices:
+    - text: Spróbuj z KIEDY.
+      to: 88
+    - text: Spróbuj z DZIWNYMI PROŚBAMI.
+      to: 92
+
+  86:
+    title: Dobranoc
+    text: |
+      Mówisz dobranoc. Ładna była kolęda. Nogi znają drogę i są bardzo za.
+
+      Przy swojej furtce się oglądasz. Tamta czwórka ani kroku. Stoją przy studni plecami do wiatru: niedźwiedź, koza, turoń i kierownik szkoły. Czekają, aż powiesz, że żartowałaś.
+    choices:
+    - text: Wróć. Przeczytaj dziwne prośby.
+      to: 92
+    - text: Wejdź do domu i idź spać.
+      to: 87
+
+  87:
+    title: Kolęda niedokończona
+    ending: scolded
+    text: |
+      Spało ci się doskonale. Dopiero rano dowiadujesz się, do czego była ta lista.
+
+      W końcu doszli do tego bez ciebie. Zeszło im do wpół do jedenastej, a potem musieli iść na halę bez gwiazdy, bo gwiazdę zabrałaś ze sobą do łóżka. Słyszysz o autobusie i o dziecku, i o tym, kto tam jeszcze był. Słyszysz to od własnej mamy i od własnego taty, którzy siedzą ci w nogach.
+
+      — Wypatrywaliśmy światła — mówi mama. — Myśleliśmy: to będzie nasza Hania, idzie po nas.
+    extra:
+    - text: Zostały już tylko jedne drzwi, do których trzeba było zapukać. Bardzo łatwo się pomylić, jak człowiekowi zimno w nogi.
+
+  88:
+    title: Kiedy
+    effects:
+    - note: LISTA
+    text: |
+      — To była ta sama minuta — mówi Pan Leon. — W każdym domu. Żeby tak zdążyć, jeden człowiek musiałby lecieć przez wieś szybciej od dźwięku, i to z *barszczem*.
+
+      — A może on nie chodziył — mówi Jasiek. — Może on zapukoł do wsyćkik naroz.
+
+      Nikt nie ma lepszego pomysłu.
+
+      — Do *wsyćkik*? — mówi Kuba powoli. — Jednego to my sie nie pytali.
+
+      Patrzycie wszyscy w górę wsi, na ostatnie światło przed lasem. Na okno starego Ignacego Sowy. Kolędnicy do niego nie chodzą.
+    extra:
+    - requires:
+        note: ŚLADY
+      text: — Jeden trop tam szedł — mówisz. — Od naszej furtki. Te same buty co wszędzie.
+    choices:
+    - text: Przeczytaj przy gwieździe zeszyt dziadka.
+      requires:
+        item: notebook
+      to: 89
+    - text: Stań na chwilę i napraw gwiazdę. Ciągle się zacina przy ćwierć obrotu.
+      requires:
+        no_item: notebook
+      effects:
+      - gain: notebook
+      to: 89
+    - text: Idźcie do ostatniej chałupy i zapytajcie.
+      to: 96
+
+  89:
+    title: Liczenie drzwi
+    effects:
+    - note: RACHUNEK
+    text: |
+      Siedział zwinięty w kiju, gdzie zajrzy tylko ten, kto nosi gwiazdę. Na każdą Wigilię jedna linijka, ołówkiem, ręką dziadka.
+
+      *1912, wszystkie oprócz czterech. 1925, oprócz trzech. 1946, oprócz jednych.*
+
+      A na początku: *Drzwi, co by się obcemu otwarły. Starzy mówili, że jak przyjdzie taki rok, że WSZYSTKIE, to ktoś zapuka do wszystkich naraz. No to miej oczy otwarte.*
+
+      Ostatnia linijka jest sprzed roku: *1961. Oprócz geesu. I oprócz Ignaca, pewnie. (Nie wiem. Jedenaście lat chodzę koło i nie spytałem. To moja wina, nie jego.)*
+
+      — To po to była ta kolynda — mówi Tekla. — On *rachowoł*.
+    choices:
+    - text: Idźcie do Ignacego Sowy i zapukajcie.
+      to: 96
+    - text: Dla czegoś takiego budzi się całą wieś. Do gongu!
+      to: 108
+
+  90:
+    title: Kto
+    effects:
+    - note: TWARZE
+    text: |
+      — Nikt nie widział obcego — mówisz. — O to właśnie chodzi. Każdy widział kogoś, za kim mu się *cni*.
+
+      Pan Leon jedzie ołówkiem w dół rubryki. Mąż na tamie. Córka. Syn w wojsku. Kierowca autobusu. Dłużnik na cztery złote.
+
+      — To ka oni som? — pyta Jasiek. — Ci prowdziwi?
+
+      Takie pytanie mogła zadać tylko koza.
+
+      — Nie przijadom — mówi Tekla. — Zodyn. Wsyjscy majom robote. — I nagle staje. — Ale jakby *jechali*, toby jechali ostatnim autobusem.
+
+      Nasłuchujecie. Ostatni autobus zawsze trąbi przy moście. Nikt go dziś nie słyszał.
+    choices:
+    - text: Biegnijcie na przystanek.
+      to: 91
+    - text: Nie czekajcie, aż się wyjaśni. Prosto do gongu!
+      effects:
+      - note: PEKAES
+      to: 108
+
+  91:
+    title: '16.20'
+    effects:
+    - note: PEKAES
+    text: |
+      Na przystanku przy moście pusto. OSTATNI KURS 16.20, mówi tabliczka. Droga idzie od kolei przez przełęcz i schodzi aż tutaj, a na całej ani śladu kół.
+
+      Z posterunku wychodzi sierżant Kulig z postawionym kołnierzem. Po śniegu widać, że wychodzi tak co pół godziny.
+
+      — Pewnie nie puścili go z miasta — mówi, ale bez przekonania.
+
+      — Puścili — mówisz. — On tam jest. Pod przełęczą. A w nim oni wszyscy.
+
+      Sierżant zbladł pod wąsem.
+
+      — Gong — mówi. — Gdyby ktoś uderzył w gong, wolno by mi było opuścić posterunek.
+    choices:
+    - text: Uderz w gong pożarowy.
+      to: 108
+    - text: Zawołajcie Pyrków z saniami i jazda drogą.
+      requires:
+        note: SANIE
+      to: 130
+    - text: Idźcie drogą piechotą. Sierżant niech robi, co uważa.
+      to: 134
+
+  92:
+    title: Dziwne prośby
+    effects:
+    - note: PIELUCHY
+    text: |
+      Czytasz na głos, jak listę zakupów. *Naprawić kołyskę. Przetrzymać koce. Nie ściągać butów*, i to do akuszerki.
+
+      — Mój kcioł chleba — mówi Kuba. — Miynkigo. Bez skórki.
+
+      — A nom kozoł nolać wody do wsyćkik termoforów — mówi Tekla.
+
+      Pan Leon robi się czerwony.
+
+      — Pytał, czy w szkole jest jeszcze waga. Do… ważenia niemowląt.
+
+      — I pan nam tego *nie powiedział*?
+
+      — Sądziłem, że chodzi o fizykę!
+
+      — No dyć to widać — mówi Jasiek. Wszyscy patrzą na Kozę. — Fto sie bedzie rodziył.
+    extra:
+    - requires:
+        item: bootees
+      text: Wyjmujesz z kieszeni żółte buciki. Przez chwilę nikt nic nie mówi.
+    - requires:
+        note: ŚWIATŁO
+      text: — Ale ka? — pyta Tekla. I wszyscy się odwracacie, i patrzycie na to jedno światełko na hali.
+    - requires:
+        no_note: ŚWIATŁO
+      text: — Ale *ka*? — pyta Tekla. — We wsi zodno nie je przi nadziei.
+    choices:
+    - text: Idźcie po Wiktorię Mróz. Czterdzieści trzy lata odbierała tu dzieci.
+      to: 95
+    - text: Stań zupełnie cicho i słuchaj.
+      requires:
+        no_note: ŚWIATŁO
+      roll:
+        skill: Słuch
+        success: 93
+        failure: 94
+    - text: Idźcie prosto w górę, do światła.
+      requires:
+        note: ŚWIATŁO
+      to: 117
+    - text: Zawołajcie Pyrków z saniami i jazda drogą w górę, do światła.
+      requires:
+      - note: ŚWIATŁO
+      - note: SANIE
+      to: 130
+    - text: Uderz w gong i obudź wszystkich.
+      to: 108
+
+  93:
+    title: Pies na hali
+    effects:
+    - note: ŚWIATŁO
+    text: |
+      Słychać potok pod lodem. Słychać, jak Kuba oddycha. I bardzo, bardzo wysoko słychać psa, jak szczeka, równo, bez złości, jak na gości.
+
+      — To pies starego Gałki, z owczarni — mówi Tekla. — On po nocy nigdy nie hauko.
+
+      Odwracacie się wszyscy. Wysoko, na czarnej hali, nad lasem, pali się jedno światełko.
+    choices:
+    - text: Najpierw po akuszerkę.
+      to: 95
+    - text: Prosto w górę, ścieżką przez las.
+      to: 117
+
+  94:
+    title: Kubowa wieczerza
+    effects:
+    - san: '-1'
+    text: |
+      Stoisz bez ruchu. Gwiazdy ogromne. Skądś całkiem z bliska dobiega długi, niski, żałosny dźwięk.
+
+      — To jo — mówi Kuba. — Po tym grochu z kapustom.
+    choices:
+    - text: Daj spokój ze słuchaniem i idźcie po akuszerkę.
+      to: 95
+    - text: Daj spokój ze słuchaniem i uderz w gong. Gong będzie słychać nawet przez Kubę.
+      to: 108
+
+  95:
+    title: Buty na nogach
+    effects:
+    - note: AKUSZERKA
+    - san: '+1'
+    text: |
+      Jeszcze dobrze nie zapukałaś, a Wiktoria Mróz już wychodzi, z czarną torbą, i zatrzaskuje za sobą drzwi.
+
+      — *Wiedziałak* — mówi do swoich butów. — Fto, ka i co ile ma bóle?
+
+      — Nie wiemy — mówisz. — Ani fto, ani ka, ani co ile.
+
+      — Piyknie — mówi Wiktoria Mróz.
+
+      Z jej progu widać ponad dachami. Wysoko na czarnej hali, przy starej owczarni, gdzie nie świeciło się nigdy, świeci się. Patrzy na to i stawia kołnierz.
+    choices:
+    - text: Ścieżką przez las. Stromo, ale blisko.
+      to: 117
+    - text: Zawołajcie Pyrków z saniami i jazda drogą.
+      requires:
+        note: SANIE
+      to: 130
+    - text: Po drodze uderz w gong. Tu was trzeba więcej niż sześcioro.
+      to: 108
+
+  96:
+    title: Odmieciona ścieżka
+    image: sowa-house
+    text: |
+      Ostatnia chałupa przed lasem.
+
+      Ścieżka pod drzwi jest odmieciona. Odmieciona, zasypana i odmieciona drugi raz. Prosta i czysta jak przedziałek na zdjęciu szkolnym.
+    extra:
+    - requires:
+        note: STROJENIE
+      text: Stoisz tu dziś drugi raz. Skrzypce są już nastrojone.
+    - requires:
+        no_note: STROJENIE
+      text: Nosisz mu emeryturę, a on ją bierze przez szparę na szerokość koperty. Po ciemku nie przechodziłaś przez tę furtkę nigdy.
+    - requires:
+        note: JESZCZE
+      text: '*Jeszcze nie*, powiedziałaś mu o piątej. Lampa dalej się świeci.'
+    - requires:
+        note: KAMRACI
+      text: Czterdzieści lat gwiazda i skrzypce, a potem jedenaście na palcach.
+    - text: — On nie lubi, jak fto przidzie — szepcze Tekla. Ale patrzy na ścieżkę.
+    choices:
+    - text: Zapukaj.
+      to: 98
+    - text: Przejdźcie na palcach, jak kolędnicy co roku.
+      to: 97
+
+  97:
+    title: Na palcach
+    effects:
+    - note: ŚWIATŁO
+    - san: '-2'
+    text: |
+      Śnieg skrzypi, choćbyś i fruwała. Ze środka na pewno da się policzyć nogi.
+
+      Za wami rusza się firanka. Po chwili ktoś skręca lampę, aż zostaje prawie nic.
+
+      Nikt na nikogo nie patrzy. A przed wami, wysoko nad czarnymi drzewami, pali się na hali jedno światełko, które nie ma prawa się tam palić.
+    choices:
+    - text: Zawróćcie. Wróćcie i zapukajcie.
+      to: 98
+    - text: Idźcie dalej, w górę, do światła.
+      requires:
+        no_note: WSZYSCY
+      to: 117
+    - text: Idźcie dalej, a wieś niech idzie za wami.
+      requires:
+        note: WSZYSCY
+      to: 128
+
+  98:
+    title: Jedenaście lat spóźnienia
+    portraits:
+    - sowa
+    effects:
+    - note: SOWA
+    text: |
+      Drzwi otwierają się od pierwszego puknięcia, jakby stał za nimi od jedenastu lat.
+
+      Ignacy Sowa ma siedemdziesiąt siedem lat, jest malutki, wyszorowany do połysku i w muszce. Patrzy na Niedźwiedzia, Kozę, turonia. Najdłużej na gwiazdę.
+
+      Kuba zaczyna z rozpędu, tak jak się zaczyna u każdego:
+
+      — *Dobry wam dzień, gospodarzu nasz miły, już dzisiaj rok, jakeśmy tu nie byli…* — I gryzie się w język.
+
+      — Jedynoście — mówi Ignacy Sowa. Głos ma nie całkiem równy.
+
+      Za nim stół nakryty na dwoje. I z drugiego talerza ktoś jadł.
+    extra:
+    - requires:
+        note: JESZCZE
+      text: — *Jesce nie*, godo mi ta dziywcyna — tłumaczy reszcie. — To jo cołki wiecór na zegar pozierom.
+    - requires:
+        note: WSZYSCY
+      text: A potem patrzy za was, na czterdzieści jeden chałup ludzi, co mu stoją przed furtką. I łapie się framugi.
+    choices:
+    - text: Zapytaj, kto jadł z drugiego talerza.
+      to: 99
+    - text: Zapytaj, czemu nigdy nie otwierał.
+      to: 100
+    - text: Powiedz, że dziadek powinien był zapukać.
+      requires:
+        any:
+        - note: KAMRACI
+        - note: RACHUNEK
+      to: 101
+
+  99:
+    title: Nie ten gwóźdź
+    effects:
+    - hp: '+1'
+    text: |
+      — Twój dziadek — mówi Ignacy Sowa.
+
+      A że jest człowiekiem prawdomównym, zaraz dodaje:
+
+      — Nie on. Ale copke powiesiył nie na tyn gwóźdź, co trza, rychtyk jak Jędrek. I kozoł mi skrzypce nastroić, bo kolyndnicy przidom. Zodni nie przidom, godom mu. Jedynoście roków nakrywom, ścieżke zamiatom, a oni idom koło.
+
+      Zdejmuje skrzypce z kredensu.
+
+      — Nastrój, godo.
+    choices:
+    - text: Wchodźcie, ilu się zmieści.
+      to: 102
+
+  100:
+    title: Nikt nie pukał
+    effects:
+    - san: '-1'
+    text: |
+      — Jo? Nie otwiyroł? — mówi Ignacy Sowa.
+
+      Nie jest zły. I to jest w tym najgorsze.
+
+      — Jo co rok otwiyrom. Nakryje, odmiete. A potym siedze *sam jeden, jako palec goły*, tu, pod oknem, i słuchom, jak idziecie na palcak. — Patrzy na te palce, po kolei. — Myślołek: majom swoje powody. Ale dziś to choć *ftosi* zapukoł.
+
+      Tekla zdjęła łeb Niedźwiedzia. Trzyma go przed sobą obiema rękami.
+    choices:
+    - text: Przeproś. Powiedz, że teraz jesteście.
+      to: 102
+
+  101:
+    title: Dwóch starych głupków
+    effects:
+    - san: '+2'
+    text: |
+      Mówisz mu to. Że dziadek chodził na palcach, rok w rok, bo myślał, że pan woli mieć spokój. Że powinien był zapukać.
+
+      Ignacy Sowa dość długo wyciera nos.
+
+      — A jo myśloł, ze on o mnie zabocył — mówi. — Jedynoście roków! Dyć my sie przi studni widywali. „Dobry”, godoł, i jo: „Dobry”. — Składa chustkę na cztery, bardzo równiutko. — Dwók starych głupków.
+    extra:
+    - requires:
+        note: RACHUNEK
+      text: Pokazujesz mu ostatnią linijkę w zeszycie. *To moja wina, nie jego.* Czyta dwa razy i musi zacząć chustkę od początku.
+    - text: — Pódź, dziywce — mówi. — I tyn swój cyrk tyz bier.
+    choices:
+    - text: Zapytaj, jak się kończy kolęda. Nikt inny już tego nie wie.
+      to: 103
+    - text: Wchodźcie, ilu się zmieści.
+      to: 102
+
+  102:
+    title: Czterdzieści dwa
+    effects:
+    - note: LISTA
+    text: |
+      Pan Leon wyjął notes. Cały wieczór pytał pod każdymi drzwiami i odhaczał. Ołówek mu się trzęsie.
+
+      — Czterdzieści dwa — mówi. — Więcej domów tu nie ma. Zapukał do wszystkich i nikt go nie odprawił. Ani jedne drzwi.
+
+      Tak cicho, że słychać lampę.
+
+      — No? — mówi Ignacy Sowa ze skrzypcami pod brodą. — Ta wasa kolynda mo jesce kóniec, a wy cołki wiecór bez kóńca śpiywocie. Wiecie, jak to idzie, cy nie wiecie?
+    choices:
+    - text: Podaj mu to, co śpiewała matka sierżanta.
+      requires:
+        note: CHAŁUPINA
+      to: 103
+    - text: Dziadek tylko to nucił. Zanuć, co pamiętasz.
+      requires:
+        no_note: CHAŁUPINA
+      roll:
+        skill: Śpiew
+        success: 103
+        failure: 104
+    - text: Siądź z nim na chwilę, na pustym miejscu.
+      requires:
+        no_note: WSZYSCY
+      to: 105
+
+  103:
+    title: Garnuszek
+    effects:
+    - note: GARNUSZEK
+    - san: '+3'
+    text: |
+      Skrzypce trafiają na melodię wcześniej niż wy. A potem on śpiewa, głosem jak stara, dobra furtka, i okazuje się, że ten koniec cały czas gdzieś tu był.
+
+      *Albo się zanieść pozwól, zanieść pozwól, do mej chałupiny.*
+
+      *Będziesz się tam miał z pyszna, miał z pyszna, jako miałeś w niebie. / Mam ja mleka słodkiego, słodkiego garnuszek dla ciebie.*
+
+      Nikt nie klaszcze. Kuba musi zdjąć łeb.
+
+      — Jędrek mioł w głowie nute, a jo słowa — mówi Ignacy Sowa. — Piyńdziesiąt roków tako była umowa. Beze mnie by tego nie zaśpiywoł, stary cap.
+
+      — *Mee* — mówi Jasiek, bardzo cichutko.
+    extra:
+    - requires:
+        no_note: LISTA
+      text: — Czterdzieści dwa — mówi Pan Leon, też cichutko. Cały wieczór pytał pod każdymi drzwiami. — W tej samej minucie, w każdym domu, jaki tu jest. I ani jedne drzwi zamknięte.
+    choices:
+    - text: Podaj mu palto.
+      effects:
+      - note: LISTA
+      to: 107
+
+  104:
+    title: Prawie
+    effects:
+    - san: '+1'
+    text: |
+      Nucisz. Skrzypce idą obok i szukają razem z tobą. Dwa razy już, już to mają, jak nazwisko na końcu języka. I dwa razy im ucieka.
+
+      — Jedynoście roków tego nie śpiywołek — mówi Ignacy Sowa. — Dejcie mi luftu. Przidzie samo, jak bedzie trza.
+
+      Słowo w słowo dziadek.
+    choices:
+    - text: Podaj mu palto.
+      to: 107
+
+  105:
+    title: Skrzypiące krzesło
+    effects:
+    - hp: '+3'
+    text: |
+      Siadasz. Krzesło stało puste tak długo, że aż skrzypi ze zdziwienia.
+
+      Nalewa ci barszczu. Reszta stoi pod ścianą i paruje. On opowiada o tej zimie, kiedy dziadek wpadł do potoku razem z gwiazdą, a jak go wyciągnęli, świeczka się dalej paliła. Nie wiedziałaś. Pięćdziesiąt lat takich historii, o których nie miałaś pojęcia, a on pamięta wszystkie.
+
+      Bardzo tu ciepło. Można by siedzieć do rana.
+    choices:
+    - text: Zostań z nim. Niech tamci idą dalej.
+      to: 106
+    - text: Dojedz barszcz i powiedz mu, żeby brał skrzypce.
+      to: 107
+
+  106:
+    title: Drugie nakrycie
+    ending: tender
+    text: |
+      — Idźcie — mówisz im. — Bierzcie gwiazdę. Ja siedzę.
+
+      On gra, ty śpiewasz, on opowiada. Przez okno widzicie, jak gwiazda idzie lasem pod górę, malutka, czerwono-złota. Za nią inne światła, a o północy śpiew.
+
+      — Cosi sie tamok stało — mówi Ignacy Sowa. — Nie kces iść uźryć?
+
+      — Będą tędy wracać — mówisz.
+
+      I wracają. O drugiej w nocy schodzi z hali cała wieś, na przedzie twoja mama i twój tata, a w saniach czyjeś całkiem nowe dziecko. Tym razem nikt nie idzie na palcach. Pukają wszyscy.
+    extra:
+    - requires:
+        note: RACHUNEK
+      text: Wpisujesz to sama do zeszytu dziadka, pod spodem. *1962. Wszystkie.*
+    - text: Krzeseł nie starczyło. Przewidziane było jedno puste miejsce. Siedzieli na schodach i w balii.
+
+  107:
+    title: Świeci się u Gałki
+    text: |
+      Na podwórku staje, ze skrzypcami zapiętymi pod paltem, i patrzy na halę.
+    extra:
+    - requires:
+        no_note: ŚWIATŁO
+      text: — A fto to — mówi Ignacy Sowa — świyci u Gałki? — Wysoko nad lasem pali się jedno światełko, spokojne, tam gdzie go nigdy nie było.
+    - requires:
+        note: ŚWIATŁO
+      text: |-
+        Dalej tam jest, nad lasem, małe i spokojne.
+
+        — To u Gałki — mówi Ignacy Sowa.
+    - text: Maciej Gałka, baca, trzyma tam owce od listopada, w starej owczarni, bo przy domu dach mu się na stajni zawalił. Tylko że takiej lampy to on nie ma. I pies mu szczeka, i szczeka, jak na gości.
+    - requires:
+        no_note: WSZYSCY
+      text: |-
+        — Dyć u niego gości *ni ma* — mówi Tekla.
+
+        — Teroz juz som — mówi Ignacy Sowa.
+    - requires:
+        note: WSZYSCY
+      text: |-
+        Patrzy na tłum na swojej drodze.
+
+        — Zeby mioł telo kubków — mówi Ignacy Sowa.
+    - requires:
+        note: KOŁYSKA
+      text: |-
+        A potem widzi kołyskę. Podpis znajduje kciukiem, bez patrzenia, jak człowiek trafia do własnej kieszeni.
+
+        — Piyńdziesiąt jeden roków — mówi. — A jo myśloł, ka ona je.
+    choices:
+    - text: Idźcie w górę, ścieżką przez las.
+      requires:
+        no_note: WSZYSCY
+      effects:
+      - note: ŚWIATŁO
+      to: 117
+    - text: Zejdźcie i zawołajcie Pyrków z saniami.
+      requires:
+      - no_note: WSZYSCY
+      - note: SANIE
+      effects:
+      - note: ŚWIATŁO
+      to: 130
+    - text: Zejdźcie i uderz w gong. To powinni zobaczyć wszyscy.
+      requires:
+        no_note: WSZYSCY
+      effects:
+      - note: ŚWIATŁO
+      to: 108
+    - text: Idźcie w górę, a cała wieś za wami.
+      requires:
+        note: WSZYSCY
+      to: 128
+
+  108:
+    title: Gong
+    text: |
+      To kawałek szyny, powieszony przed remizą, i młotek na łańcuchu. Od ognia i od wody. Za uderzenie w innej sprawie jest dwieście złotych.
+
+      Więcej, niż ci poczta płaci przez tydzień.
+
+      — Moge go niechcący trącić — mówi Tekla. — W końcu jezdem niydźwiedź.
+    choices:
+    - text: Uderz sama.
+      to: 110
+    - text: 'Szkoda dwóch stówek. Masz swój rejon: obleć drzwi po kolei.'
+      to: 109
+
+  109:
+    title: Przesyłka ekspresowa
+    effects:
+    - hp: '-2'
+    text: |
+      Wiesz, która furtka się zacina. Wiesz, który pies mówi poważnie. Ale jeszcze nigdy nie obleciałaś rejonu tak szybko, i to po nocy, i z pustą torbą.
+
+      — To dziś — mówisz w każdych drzwiach. — Nie wiem co, ale dziś. Weźcie to, o co was prosił.
+
+      I w każdych drzwiach patrzą najpierw na ciebie, a potem na jakieś głupstwo, które stoi gotowe w kącie. I sięgają po kożuch.
+    extra:
+    - requires:
+        no_note: SOWA
+      text: Zostaje jedna lampa, w ostatniej chałupie pod lasem. Mówisz sobie, że już późno.
+    choices:
+    - text: Prowadź wszystkich do studni.
+      to: 115
+
+  110:
+    title: O co was prosił
+    effects:
+    - san: '+1'
+    text: |
+      Huk, jakby się pociąg wykoleił. Zapalają się lampy od mostu po las i wychodzą wszyscy, w nocnych koszulach i baranicach.
+
+      Każdy coś niesie i każdy udaje, że nie niesie. Jest drabina i jest sagan. Jest sterta szarych koców, a gdzieś pod nią kierowniczka Kania.
+    extra:
+    - requires:
+        no_note: KOŁYSKA
+      text: Stolarz ma kołyskę.
+    - requires:
+        no_note: SANIE
+      text: Z jednej strony drogi przychodzi koń, z drugiej sanie.
+    - requires:
+        note: SANIE
+      text: Bracia Pyrkowie przyjeżdżają jednymi saniami i obaj powożą.
+    - requires:
+        no_note: SOWA
+      text: Tylko ostatnia lampa, ta pod lasem, nie rusza się z miejsca.
+    - text: — *No?* — woła bardzo głośno sierżant Kulig, jak człowiek, któremu nikt o niczym nie mówił. — Gdzie się pali? — I wszyscy patrzą na ciebie.
+    choices:
+    - text: Przeczytaj im listę Pana Leona, od góry do dołu.
+      requires:
+        note: PIELUCHY
+      to: 111
+    - text: Powiedz, że ostatni autobus nie przyjechał. Zapytaj, kto by nim jechał.
+      requires:
+        note: PEKAES
+      to: 112
+    - text: Poproś Ignacego Sowę, żeby im zagrał.
+      requires:
+        note: SOWA
+      to: 113
+    - text: Stchórz i powiedz, że ci się młotek omsknął.
+      to: 114
+    - text: Opowiedz im o gościu, najlepiej jak umiesz.
+      requires:
+      - no_note: PEKAES
+      - no_note: PIELUCHY
+      - no_note: SOWA
+      roll:
+        skill:
+        - Gadane
+        - Urok
+        success: 115
+        failure: 116
+
+  111:
+    title: Sprawdzanie obecności
+    effects:
+    - san: '+1'
+    text: |
+      — Kołyska, naprawiona, sztuk jeden — czytasz.
+
+      — Je — mówi Antoni Gąsior i wyciąga rękę, żeby ją poklepać.
+
+      — Koce, wełniane.
+
+      — Są — mówi sterta głosem kierowniczki Kani.
+
+      Idzie jak z dziennikiem w szkole. Zgłaszają się po kolei: lina, chleb, termofory, koń. I im dalej, tym lepiej słyszą, co z tego wychodzi. Wiktoria Mróz zaczyna się śmiać.
+    choices:
+    - text: Przeczytaj ostatnie. Buty, jedna para, na nogach.
+      to: 115
+
+  112:
+    title: Kto by nim jechał
+    effects:
+    - san: '+1'
+    text: |
+      Nikt o tym nie pomyślał. No bo śnieg, mówią. Pewnie stoi w mieście.
+
+      — A jak *nie* stoi? — mówisz. — To kto by miał z niego wysiąść? Tak żebyście się najbardziej ucieszyli?
+
+      Słychać potok pod lodem.
+
+      — Nas Wojtek — mówi Hela Gąsior.
+
+      — Rozalka — mówią dwaj starsi panowie, obaj naraz.
+
+      — Nikt konkretny — mówi kierowniczka Kania i upuszcza koc.
+    choices:
+    - text: Zapytaj, kto u nich był na wieczerzy.
+      to: 115
+
+  113:
+    title: Na gwiazdę i skrzypce
+    effects:
+    - san: '+1'
+    text: |
+      Nic nie mówi. Staje koło twojej gwiazdy, wkłada skrzypce pod brodę i gra początek. *Oj, maluśki, maluśki.*
+
+      Lecą z głów czapki. Stoją tu dorosłe chłopy, które tych skrzypiec nie słyszały od szkoły.
+
+      — To on *zdrowy* — szepcze ktoś. — A my myśleli, ze on nie lubi, jak fto puko.
+
+      — Czterdzieści dwoje drzwi — mówisz im. — Był u wszystkich, w tej samej minucie. I wszyscy żeście go wpuścili.
+    choices:
+    - text: Zapytaj, co tam mają w rękach.
+      to: 115
+
+  114:
+    title: Omsknęło się
+    effects:
+    - san: '-2'
+    text: |
+      — Omsknęło jej się — tłumaczy ktoś czyjemuś dziadkowi, który przyszedł z puzonem.
+
+      — Dwieście złotych — mówi sierżant, ale nie zapisuje. Gwizdek ma już w ręce i widać, że liczył na więcej.
+
+      Rozchodzą się powoli, po jednemu. Nikt nie odstawia tego, co niesie. Przy każdej furtce ktoś przystaje i ogląda się na ciebie. A nad dachami, wysoko nad lasem, pali się na hali jedno światełko.
+    choices:
+    - text: Uderz jeszcze raz, ale tak naprawdę.
+      to: 115
+    - text: Niech śpią. Idźcie ścieżką przez las, we własnym gronie, i zobaczcie, co to za światło.
+      effects:
+      - note: ŚWIATŁO
+      to: 117
+
+  115:
+    title: Jo myśloł, ze ino u mnie
+    image: crowd
+    effects:
+    - note: WSZYSCY
+    - note: KOŁYSKA
+    - note: KOCE
+    - note: SANIE
+    - note: AKUSZERKA
+    - note: ŚWIATŁO
+    - san: '+2'
+    text: |
+      Przez chwilę nikt słowa. Każdy patrzy na to, co sam trzyma, a potem na to, co trzymają inni.
+
+      — Jo myśloł, ze ino u mnie — mówi ktoś z tyłu.
+
+      Wiktoria Mróz zatrzaskuje torbę.
+
+      — Kolybka — mówi. — Koce. Ciepło woda. No, *ludzie*. — I pokazuje brodą.
+
+      Wysoko na czarnej hali, przy starej owczarni, pali się jedno światełko. Cała wieś odwraca się w jego stronę.
+
+      — *Nie gore* — mówi Pan Leon, jakby do siebie — *lecz to rzecz nowa.*
+    choices:
+    - text: Prowadź drogą, z saniami na przedzie.
+      to: 130
+    - text: Prowadź ścieżką przez las, z gwiazdą na przedzie.
+      to: 128
+    - text: Po drodze stańcie przy ostatniej chałupie. Po Ignacego Sowę nikt nie poszedł.
+      requires:
+        no_note: SOWA
+      to: 96
+
+  116:
+    title: Chłop przyszedł na wieczerzę
+    effects:
+    - san: '-2'
+    text: |
+      — Chłop przyszedł na wieczerzę — mówi ktoś, kiedy skończyłaś. — I ty na to w *gong*.
+
+      Nie są źli. Śmieją się, życzą wesołych Godów i idą się grzać. Tylko widzisz, że bardzo długo im schodzi, zanim odstawią to, co przynieśli.
+
+      Wiktoria Mróz nie poszła. Stoi w palcie, w kapeluszu i z czarną torbą i patrzy na halę, na jedno światełko.
+
+      — Prosiył, cobyk butów nie ściągała — mówi. — No, pódźcie.
+    choices:
+    - text: Idźcie z nią, ścieżką przez las.
+      effects:
+      - note: AKUSZERKA
+      - note: ŚWIATŁO
+      to: 117
+    - text: Zawołajcie z powrotem Pyrków i zawieźcie ją saniami, drogą.
+      requires:
+        note: SANIE
+      effects:
+      - note: AKUSZERKA
+      - note: ŚWIATŁO
+      to: 130
+
+  117:
+    title: Ścieżka przez las
+    image: forest
+    effects:
+    - hp: '-2'
+    text: |
+      Za ostatnią chałupą ścieżka wchodzi między drzewa. Do starej owczarni godzina, jak się zna drogę i jak się droga nie przestawiła.
+
+      Wiatr wychodzi wam naprzeciw. Wciska się między rogi gwiazdy, ogarek kładzie się na płask i gwiazdy nie ma. Człowiek nie wie, jak jest ciemno, póki mu nie zgaśnie.
+    extra:
+    - requires:
+        item: lantern
+      text: Latarnia sierżanta robi w tym jedną małą, żółtą dziurę.
+    - requires:
+        note: KOŁYSKA
+      text: — Na kolybke uwozać — mówi gdzieś z tyłu Niedźwiedź.
+    - requires:
+        note: SOWA
+      text: Ignacy Sowa bierze pierwszą stromiznę jak kozica. Jasiek, który jest Kozą z zawodu, patrzy z uznaniem.
+    - requires:
+        note: AKUSZERKA
+      text: — Jo do kozdego jednego na nogak chodziyła — mówi Wiktoria Mróz. — I teroz mom stanąć, bo duje?
+    choices:
+    - text: Włóż długą świecę.
+      requires:
+        item: long-candle
+      to: 118
+    - text: Szukaj drogi po ciemku. Całe lato nosiłaś tędy pocztę.
+      roll:
+        skill: Orientacja
+        success: 119
+        failure: 120
+    - text: Rozejrzyj się za śladami, co się zaczęły od waszej furtki.
+      requires:
+        note: ŚLADY
+      to: 122
+
+  118:
+    title: Długa świeca
+    effects:
+    - san: '+2'
+    text: |
+      Łapie od pierwszej zapałki. Płomień staje na baczność, jakby ktoś z wiatrem porozmawiał.
+
+      Kręcisz korbką. Rogi idą po śniegu, czerwono i złoto, czerwono i złoto, a drzewa robią krok w tył. I jest ścieżka, jak chodnik w sieni. A na jej końcu, u góry, drugie światło, i czeka na twoje.
+
+      — To nie je zodno zwykło świyca — mówi Kuba.
+
+      — Trzymała ją na coś — mówisz.
+    choices:
+    - text: Idźcie do światła.
+      to: 139
+
+  119:
+    title: Rozdwojony buk
+    effects:
+    - san: '+1'
+    text: |
+      Przy rozdwojonym buku w lewo, przez kładkę, a potem wiatr ma być od tej nogi, co boli na pogodę. Nogi szły tędy ze sto razy, z gazetą dla bacy.
+
+      Wychodzicie nad las, cali i w komplecie, pod tyloma gwiazdami, że to już rozrzutność. Światło jest prosto przed wami. A w dole na prawo, gdzie droga schodzi z przełęczy, stoi w śniegu coś ciemnego i kanciastego.
+
+      — Dyć to je autobus — mówi Tekla.
+    choices:
+    - text: Zejdźcie zobaczyć autobus.
+      to: 135
+    - text: Idźcie prosto do światła.
+      to: 139
+
+  120:
+    title: Droga się przestawiła
+    effects:
+    - hp: -1D3
+    text: |
+      Przed chwilą ścieżka tu była. Teraz w tym miejscu stoi świerk, a za nim drugi świerk, i obydwa udają niewiniątka.
+
+      — Już go mijaliśmy — mówi Pan Leon.
+
+      — Nie mijali my — mówi świerk. A nie, to Kuba.
+    choices:
+    - text: Stań i słuchaj, gdzie pies.
+      roll:
+        skill: Słuch
+        success: 121
+        failure: 125
+    - text: Idźcie pod górę. Góra to też kierunek.
+      to: 125
+
+  121:
+    title: Burek
+    effects:
+    - san: '+1'
+    text: |
+      Długo słuchać nie trzeba. Coś wielkiego i białego schodzi między drzewami i staje przed wami. Pies pasterski, rozmiar: kanapa. Ogląda was po kolei, jakby sprawdzał z listą.
+
+      A potem bierze cię za rękaw, całkiem delikatnie, i rusza.
+    choices:
+    - text: Daj mu kiełbasę Kozy i idźcie za nim.
+      requires:
+        item: sausage
+      effects:
+      - lose: sausage
+      - san: '+2'
+      - hp: '+1'
+      to: 139
+    - text: Idź za swoim rękawem.
+      requires:
+        no_item: sausage
+      to: 139
+
+  122:
+    title: Trop
+    text: |
+      Są, obok ścieżki: czyste, głębokie, jakby je ktoś łyżką powyciskał. Te buty spod waszej furtki.
+
+      — Na co ty sie dziwos? — pyta Tekla, i wtedy do ciebie dociera, że ona ich nie widzi.
+
+      Idą razem ze ścieżką do rozdwojonego buka. Tam ścieżka skręca w lewo. A ślady idą prosto, między dwa drzewa, gdzie, o ile pamiętasz, nie ma nic.
+    choices:
+    - text: Skręć w lewo, ze ścieżką i z resztą.
+      to: 119
+    - text: Powiedz, że ich dogonisz, i idź po śladach.
+      to: 123
+
+  123:
+    title: Twój numer
+    text: |
+      Głosy za tobą robią się malutkie. Ślady są akurat na ciebie. Dopiero teraz to widzisz. Stawiasz w jednym nogę i pasuje.
+
+      A potem kończą się drzewa, i jest droga, furtka i podwórko pełne gładkiego śniegu. W oknie lampa. Nie znasz tego domu, a przecież znasz wszystkie.
+
+      Powinno być dobrze po dziesiątej. Ale niebo dopiero granatowieje i wyszła jedna gwiazda: malutka, a pewna siebie jak sołtysowa.
+    choices:
+    - text: Wejdź przez furtkę i zapukaj.
+      to: 124
+    - text: Zawróć i biegiem, dogoń resztę przy rozdwojonym buku.
+      to: 119
+
+  124:
+    title: Ten, co puka
+    ending: wonder
+    text: |
+      Otupujesz buty ze śniegu, grzecznie. Drzwi się otwierają.
+
+      Stół, lampa, stary człowiek i kobieta z chochlą. Patrzą na ciebie, jakby znali tę twarz, tylko za nic nie wiedzieli skąd.
+
+      — Miejsce jest — mówi kobieta. — Siednijcie.
+
+      Wieszasz czapkę. Widać trafiłaś na jakiś nie byle jaki gwóźdź, bo stary wstrzymuje oddech. Siadasz przy pustym talerzu i dmuchasz na barszcz.
+
+      Bardzo dobry barszcz. O imię nie pytają. Rozglądasz się po kuchni, po drabinie za drzwiami, po butach przy piecu, i nagle wiesz dokładnie, o co ich poprosić. Zabrzmi to bardzo dziwnie.
+    extra:
+    - text: Do północy będziesz w domu. Raczej na pewno. Chałup jest tylko czterdzieści, może pięćdziesiąt, a jak się okazuje, da się wszystkie naraz.
+
+  125:
+    title: Remanent na przełęczy
+    effects:
+    - hp: '-1'
+    text: |
+      Pod górę to poszliście, nie ma co. Minęliście owczarnię i wyszliście na samą przełęcz. Tu jest już tylko droga, strasznie dużo nieba i schronisko.
+
+      Na drzwiach wisi tabliczka: REMANENT. Ale w jednym oknie się świeci. A drugie światło, to małe, na słupie, widać stąd jak na dłoni, dziesięć minut w dół.
+    choices:
+    - text: I tak zapukaj.
+      to: 126
+    - text: Jak remanent, to remanent. Schodźcie do światła.
+      effects:
+      - hp: '-1'
+      to: 139
+
+  126:
+    title: Dwieście łyżek
+    effects:
+    - hp: '+3'
+    text: |
+      — Proszę, proszę bardzo — mówi pan Dudek, kierownik schroniska. — Tu nikt nigdy nie puka. — Od południa liczy łyżki. — Powinno być sto dziewięćdziesiąt dziewięć. Miałem gościa, jak gwiazda wyszła. Dałem mu zupy, pozmywałem i od tamtej pory mam dwieście.
+
+      — A ktoś jeszcze był? — pytasz.
+
+      — Głosy jakieś, koło dziewiątej. Zanim doszedłem do drzwi, przeczytali tabliczkę i poszli. — Patrzy na tabliczkę. Długo na nią patrzy. — Ja ją tylko przez te *łyżki* wywiesiłem — mówi.
+    choices:
+    - text: Powiedz mu, żeby brał łyżki i szedł z wami.
+      effects:
+      - note: ŁYŻKI
+      to: 139
+    - text: Zaproponuj, że policzycie razem. Tylko raz.
+      requires:
+      - no_note: AKUSZERKA
+      - no_note: SOWA
+      to: 127
+
+  127:
+    title: Stan na dzień
+    ending: bizarre
+    text: |
+      Wychodzi dwieście. Dla pewności liczysz jeszcze raz i wychodzi dwieście jeden.
+
+      Pan Leon uważa, że błąd tkwi w metodzie. Układa je według długości. Kuba układa według tego, jak leżą w gębie. O północy gdzieś niżej słychać śpiew, jakieś światło chodzi tam i z powrotem, i na moment wszyscy podnoszą głowy.
+
+      — Sto czterdzieści — mówi pan Dudek. — Proszę do mnie nic nie mówić.
+
+      Kończycie, jak się robi jasno. Dwieście sześć. I nikt nie umie tego wytłumaczyć.
+    extra:
+    - text: O sześć więcej niż przez cały dzień, a was jest pięcioro i kierownik. Ktoś wam całą noc dostawiał nakrycia. Ani razu nie podnieśliście nosa znad łyżek.
+
+  128:
+    title: Lampy w lesie
+    image: procession
+    effects:
+    - hp: '-1'
+    - san: '+2'
+    text: |
+      Ty idziesz pierwsza, z gwiazdą, a za tobą cała wieś z latarniami. Wije się to między czarnymi drzewami jak korale, które ktoś wyciąga z kieszeni.
+
+      Daleko z tyłu ktoś zaintonował „Północ już była”, choć do północy jeszcze kawałek. Dochodzi to do was z opóźnieniem. Kiedy wy budzicie Szymona, ogon wypędza już barany i capy.
+
+      Mniej więcej w połowie sznura idzie twoja babka, w butach dziadka.
+    extra:
+    - requires:
+        note: SOWA
+      text: Na każdą chałupę jedna latarnia. Liczysz. Czterdzieści dwie. Z przodu słychać skrzypce.
+    - requires:
+        no_note: SOWA
+      text: Na każdą chałupę jedna latarnia, oprócz jednej. Starasz się nie liczyć.
+    choices:
+    - text: Zostań trochę z tyłu i przejdź się z babką.
+      to: 129
+    - text: Zostań na przedzie i kręć gwiazdą.
+      to: 139
+
+  129:
+    title: Co wiedziała babka
+    effects:
+    - gain: long-candle
+    - hp: '+1'
+    text: |
+      — Wiedziałaś? — pytasz. — O *nim*?
+
+      — Piyńdziesiąt roków twój dziadek przichodziył w te noc do dom, pisoł w tym swoim zesyciku i myśloł, ze jo śpie. — Nawet się nie zadyszała. — Wiym tela. Swojigo puścić to zodno śtuka, to i gupi potrafi. Śtuka je puścić *nopiyrw*, a dopiyro potym patrzeć, fto to. I dziś wsyjscy tak puściyli, w jednej minucie. To musi być strasnie duzo ciepła naroz na pole.
+
+      Sprawdza, czy masz tę długą woskową świecę. I popycha cię do przodu.
+
+      — No, idźze. Dyć oni nie widzom, ka idom.
+    choices:
+    - text: Biegnij z powrotem na przód.
+      to: 139
+
+  130:
+    title: Po równo
+    effects:
+    - note: DZWONKI
+    - hp: '-1'
+    text: |
+      Franek Pyrka trzyma lewy lejc, jego brat Stach prawy. Inaczej się nie dało dogadać. Dzwonią dzwonki, a droga idzie przed wami w górę, biała, pusta, zakręt za zakrętem.
+
+      — Wiśta! — mówi Franek.
+
+      — Hetta! — mówi Stach.
+
+      Koń, który duchem jest starszy od nich obu, ogląda się na ciebie.
+    extra:
+    - requires:
+        note: WSZYSCY
+      text: Za wami idzie cała reszta, na piechotę, z latarniami. Słychać, jak śpiewają o zakręt niżej.
+    - requires:
+      - note: AKUSZERKA
+      - no_note: WSZYSCY
+      text: Z tyłu siedzi Wiktoria Mróz z torbą i radzi koniowi, żeby parł.
+    - requires:
+      - note: SOWA
+      - no_note: WSZYSCY
+      text: Ignacy Sowa wyjął skrzypce. Koń wolałby coś skoczniejszego.
+    choices:
+    - text: Weź obydwa lejce sama.
+      roll:
+        skill: Powożenie
+        success: 131
+        failure: 133
+    - text: Niech koń zdecyduje.
+      to: 132
+
+  131:
+    title: Obydwa lejce
+    effects:
+    - san: '+2'
+    text: |
+      Wozem pocztowym jeździsz od piętnastego roku życia. To jest wóz pocztowy, tylko z dzwonkami.
+
+      Koń stawia uszy. Zakręty idą jeden za drugim, a płozy śpiewają. Po obu twoich stronach siedzi starszy pan i trzyma się kapelusza oraz, choć nigdy się do tego nie przyzna, brata.
+
+      — Rozalce by sie podobało! — krzyczy Stach.
+
+      — Rozalka by kciała *powozić*! — krzyczy Franek.
+    choices:
+    - text: Jedźcie dalej, na przełęcz.
+      to: 135
+
+  132:
+    title: Koń decyduje
+    effects:
+    - san: '+1'
+    text: |
+      Wychylasz się i zdejmujesz mu z grzbietu oba lejce.
+
+      Koń się namyśla. A potem, na czwartym zakręcie, schodzi z drogi. Idzie dróżką, którą nikt nie jechał od lata, między dwa kamienie i przez czyjąś bramkę.
+
+      — On tyndy po syr jeździył — mówi Franek.
+
+      — Do Gałki — mówi Stach.
+
+      — Na *owcarnie*! — mówią obaj i gapią się na siebie. A prosto przed wami, między końskimi uszami, świeci na słupie żarówka.
+    choices:
+    - text: Niech was zawiezie pod same drzwi.
+      to: 139
+
+  133:
+    title: Krótki postój
+    effects:
+    - hp: -1D3
+    text: |
+      Koń idzie w lewo. Droga idzie w prawo. Sanie się zastanawiają i kładą na boku.
+
+      — No, jo byk to zrobiył inacy — mówi Franek z zaspy.
+
+      — Jo tyz — mówi Stach.
+
+      Patrzą na siebie w osłupieniu. A potem, kiedy sanie dawno już stoją na płozach, dalej się ze sobą zgadzają, serdecznie i punkt po punkcie, co do tego, co zrobiłaś źle.
+    choices:
+    - text: Jedźcie dalej, na przełęcz.
+      to: 135
+
+  134:
+    title: Kontrola drogi
+    effects:
+    - note: KULIG
+    - hp: -1D3
+    text: |
+      — Kontroluję stan drogi — mówi sierżant Kulig, kiedy się orientujesz, że idzie obok. — Mieści się w obowiązkach.
+
+      Zakrętami jest siedem kilometrów. Sierżant tnie między nimi prosto pod górę, skrótem, który nazywa służbowym. Ubija wam ślad. Za nim Niedźwiedź, za Niedźwiedziem turoń, a na turoniu Koza. Kiedy ktoś zwalnia, Pan Leon gra polkę.
+
+      Prawdziwy kulig, mówi Kuba, tylko że pieszo. Sierżant słyszał to już w życiu jakieś tysiąc razy.
+
+      Przy piątym zakręcie odzywa się sam.
+
+      — Powie, że schudłem.
+
+      — Kto?
+
+      — Nikt — mówi sierżant i przyspiesza.
+    choices:
+    - text: Idźcie dalej, na przełęcz.
+      to: 135
+
+  135:
+    title: Ostatni autobus
+    effects:
+    - note: PEKAES
+    text: |
+      Siedzi w zaspie tuż pod przełęczą, po same reflektory, w czapie ze śniegu. Drogę wykopał sobie sam: za nim ciągnie się rów, z samego dołu po tamtej stronie, a w śniegu stoi rząd łopat. W środku nikogo.
+
+      Za szybą wetknięty pasek biletów, a na odwrocie ołówkiem: *POSZLIŚMY DO STAREJ OWCZARNI. JEDNA PANI JUŻ, JUŻ. Za opóźnienie przepraszam. Z. Bąk, kierowca.*
+
+      W bok, przez halę, idzie wydeptany ślad. Na jego drugim końcu, dziesięć minut stąd, świeci na słupie żarówka.
+    choices:
+    - text: Idźcie śladem do światła.
+      to: 139
+    - text: Najpierw przejrzyj półkę na bagaże.
+      roll:
+        skill: Spostrzegawczość
+        success: 136
+        failure: 137
+    - text: Siądź za kierownicą i połóż się na klaksonie.
+      requires:
+        no_note: WSZYSCY
+      to: 138
+
+  136:
+    title: Węzeł
+    effects:
+    - note: WĘZEŁ
+    - san: '+2'
+    text: |
+      Z tyłu stoi tekturowa walizka, przewiązana niebieskim sznurkiem. Znasz ten sznurek. A ten węzeł poznałabyś po ciemku. Dłubiesz w nim paznokciem, odkąd skończyłaś cztery lata.
+
+      Na nalepce: WRONA, ZIMNA WOLA.
+
+      Musisz usiąść na stopniu.
+
+      — Co je? — pyta Tekla.
+
+      — Piec nie gaśnie — mówisz, całkiem bez sensu. — Na święta *nigdy* nie gaśnie.
+    choices:
+    - text: Biegiem!
+      to: 139
+
+  137:
+    title: Guziki
+    effects:
+    - gain: buttons
+    text: |
+      Znajdujesz jeden kalosz, siatkę ze śledziem i płaską walizeczkę obitą skórą. Walizeczka otwiera się na siedzeniu.
+
+      Pełna guzików. Mosiężne, kościane i takie małe, szklane, jak krople konfitury, wszystkie poprzyszywane do kartoników. GUZIK, mówi nalepka. ŁÓDŹ.
+
+      — Ftosi bedzie tego sukoł — mówi Tekla.
+    choices:
+    - text: Weź ją ze sobą i idźcie śladem do światła.
+      to: 139
+
+  138:
+    title: Dwadzieścia po czwartej
+    effects:
+    - hp: '-1'
+    - san: '+2'
+    text: |
+      *Tu-tuu!*
+
+      Leci to w dół doliny, obiega ją dookoła i wraca. Nie ma w Zimnej Woli domu, w którym nie czekaliby na ten klakson od dwudziestu po czwartej. Po drugiej stronie hali ktoś otwiera drzwi i zaraz zamyka. Pewnie myślą, że to kierowca.
+
+      Daleko w dole otwierają się drzwi, a potem drugie. Widzisz, jak latarnie schodzą się przy studni i ruszają w górę. Zajmuje im to prawie godzinę. Przytupujesz i mrugasz reflektorami, żeby mieli na co iść.
+    extra:
+    - requires:
+        note: DZWONKI
+      text: Franek ze Stachem zawracają sanie i jadą po tych, co wolniej chodzą. Wracają z kompletem i pokłócili się tylko dwa razy.
+    - requires:
+        no_note: DZWONKI
+      text: Pierwsze przyjeżdżają sanie. Bracia Pyrkowie powożą, każdy swoją połową konia, a pod nimi góra koców.
+    - requires:
+        no_note: KOŁYSKA
+      text: Antoni Gąsior niesie na ramieniu kołyskę.
+    - requires:
+        note: AKUSZERKA
+      text: — No, nareście — mówi obok ciebie Wiktoria Mróz. — Ka ona je?
+    - requires:
+        no_note: AKUSZERKA
+      text: |-
+        Z sań złazi z torbą Wiktoria Mróz.
+
+        — No? — mówi. — Ka ona je?
+    choices:
+    - text: Prowadź wszystkich śladem do światła.
+      effects:
+      - note: WSZYSCY
+      - note: KOŁYSKA
+      - note: KOCE
+      - note: SANIE
+      - note: AKUSZERKA
+      - note: ŚWIATŁO
+      to: 139
+
+  139:
+    title: Światło na hali
+    image: fold
+    text: |
+      No i jesteście. Długa, niska szopa ze starych desek, w śniegu po sam okap. Przed nią słup, nowiutki, a na słupie goła żarówka. Świeci na kawałek udeptanego śniegu, jakby się tam miało zaraz coś zacząć.
+
+      Przez szpary wychodzi ciepło, zapach owiec i głosy.
+    extra:
+    - requires:
+        no_item: long-candle
+      text: Obcinasz knot ogarka w gwieździe. Niewiele go zostało.
+    - requires:
+        note: NARCIARZE
+      text: W zaspie przy drzwiach stoją trzy pary nart. Właściciele są za rogiem i mierzą cień słupa.
+    - requires:
+        note: WSZYSCY
+      text: Za tobą cała wieś przestała śpiewać. Każdy trzyma, co przyniósł, i nikt nie chce być tym, co zapuka.
+    - text: |-
+        Od drzwi odchodzi szeroki, wydeptany ślad, naokoło, w dół, do potoku.
+
+        — Siedmioro ik śło — mówi Jasiek. Jest kozą, ziemię ma pod nosem. — Jedno mo strasnie małe buty.
+    - text: Ty niesiesz gwiazdę. No to ty.
+    choices:
+    - text: Zapukaj.
+      to: 143
+    - text: Zaśpiewaj.
+      roll:
+        skill: Śpiew
+        success: 140
+        failure: 141
+    - text: Najpierw zajrzyj przez szparę.
+      to: 142
+
+  140:
+    title: Nie dociąga
+    effects:
+    - san: '+3'
+    text: |
+      Kręcisz gwiazdą i śpiewasz pierwszą zwrotkę, sama. *Oj, maluśki, maluśki, maluśki, jako rękawicka…*
+
+      W środku wszystko cichnie. A potem gdzieś z głębi dołącza męski głos. Przy wysokiej nucie trochę nie dociąga. Przy wysokiej nucie nie dociągał zawsze, całe twoje życie.
+
+      Przestajesz śpiewać. Nie da się inaczej.
+
+      Drzwi otwierają się tak, że walą o ścianę.
+    choices:
+    - text: Wejdź.
+      to: 143
+
+  141:
+    title: Owce też znają
+    effects:
+    - san: '-1'
+    text: |
+      Śpiewasz. Z nosa ci leci, wargi masz zdrętwiałe i wychodzi z tego głównie para.
+
+      Sześćdziesiąt owiec dołącza, z uczuciem.
+
+      — To je *naso*! — krzyczy ktoś w środku, przez te owce. — Ino u nos tak ciągnom! Otwórz fto, dyć to *nasi*!
+    choices:
+    - text: Wejdź.
+      to: 143
+
+  142:
+    title: Rachunek
+    effects:
+    - note: CZAPKA
+    text: |
+      Latarnia, siano i owce, owiec bez liku. Na samym końcu jest komórka z piecykiem, a przy piecyku siedzą chłopy, plecami do ciebie, same kołnierze i czapki. Liczysz czapki, bo jesteś Wrona. Baca i jeszcze czterech.
+
+      Ten czwarty siedzi trochę osobno, pod samą ścianą. Powiesił czapkę na gwoździu. Dmucha na łyżkę.
+
+      Podnosi oczy, prosto na szparę, prosto na ciebie. I kładzie palec na ustach.
+
+      Mrugasz. Liczysz jeszcze raz. Baca i jeszcze trzech. Czapka dalej wisi na gwoździu.
+    choices:
+    - text: Zapukaj.
+      to: 143
+
+  143:
+    title: Piec
+    image: furnace
+    effects:
+    - hp: '+3'
+    - san: '+3'
+    text: |
+      W środku ciepło jak w piekarni, a oddycha tu sześćdziesiąt owiec, i na początku widzisz tylko owce. A potem spomiędzy nich zrywa się człowiek w hutniczej kurtce, tak szybko, że spada mu kapelusz.
+
+      — Hania? — mówi tata.
+
+      — Piec im *zgasł* — mówi mama i już ci dopina guzik pod szyją. — Osiem lat, i nigdy nie zgasł. Całą zmianę puścili do domu! Od czwartej ten autobus łopatami pod górę odkopujemy. No pokażże się. Patrzcie na nią, z gwiazdą. — I ścisza głos. — My byśmy z resztą poszli na dół. Tylko tam leży dziewczyna, co nie da rady iść, i złapała mnie za rękę.
+    extra:
+    - requires:
+        note: WĘZEŁ
+      text: Odkąd zobaczyłaś węzeł, miałaś dziesięć minut, żeby się przygotować. Nic to nie dało.
+    - text: |-
+        Więcej nikogo nie widać. Chłopów mama wsadziła do bacy, do komórki, i kazała im grzać wodę.
+
+        — Przynajmniej się nie plączą — mówi. — Ojca jednego zostawiłam. Owce go lubią.
+    choices:
+    - text: Złap się ich obojga i zapytaj, co to za reszta.
+      to: 144
+    - text: Wytrzyj nos i zajrzyj do komórki. Zapytaj bacę, jak to było.
+      to: 145
+    - text: Idź do tej dziewczyny, za owce.
+      to: 146
+
+  144:
+    title: Ci, do których był podobny
+    effects:
+    - note: SWOI
+    - san: '+2'
+    text: |
+      — Siedmioro — mówi tata i liczy na palcach. — Poszli naokoło, potokiem, bo jedna starsza pani. Ona na przedzie. Żołnierz, z takimi brwiami. Wielki chłop, co tamę stawia. Pani z Gdyni, w ładnym kapeluszu. Jakaś Krysia, co się martwi o czyjeś żarówki. Dziewczyna, która mi poprawiała rachunki. I taki chudy, co jedzie tylko po to, żeby komuś oddać cztery złote.
+
+      W drzwiach nikt się nie odzywa.
+    extra:
+    - requires:
+        no_note: WSZYSCY
+      text: — Klucz znojdzie — mówi wreszcie Tekla. Do domu ma godzinę i jest przebrana za niedźwiedzia. — Wisi tam, ka zawse.
+    - requires:
+      - no_note: WSZYSCY
+      - note: DZWONKI
+      text: |-
+        — *Na nogak* posła? — mówi Franek Pyrka.
+
+        — *Zaś?* — mówi Stach. Są już w połowie drogi do sań, kiedy tata ich dogania i tłumaczy, że potokiem sanie nie przejadą.
+    - requires:
+      - no_note: WSZYSCY
+      - note: KULIG
+      text: — Starsza pani — mówi sierżant Kulig. — Na przedzie. — I musi iść skontrolować słup.
+    - requires:
+        note: WSZYSCY
+      text: |-
+        Na polu idzie to przez cały tłum, od latarni do latarni. Połowa chce lecieć do domu.
+
+        — Nie dogonicie — mówi mama. — O północy będą na miejscu i siądą do stołu. Światło żeście zostawili? I nakryte?
+
+        Na to nikt nie musi odpowiadać.
+    - text: — To *oni* — mówi Jasiek. — To ci, do ftoryk był podobny.
+    choices:
+    - text: Idź do tej dziewczyny, za owce.
+      to: 146
+    - text: Zajrzyj do komórki i zapytaj bacę, skąd się tu wszyscy wzięli.
+      requires:
+        no_note: CZTERNASTU
+      to: 145
+
+  145:
+    title: Jedno nakrycie
+    portraits:
+    - galka
+    effects:
+    - note: CZTERNASTU
+    - note: CZAPKA
+    text: |
+      U bacy Macieja Gałki w komórce kierowca autobusu grzeje wodę, jakiś młody przeszkadza, a w kącie siedzi mały człowieczek z kapeluszem. Nikt go chyba nie zna.
+
+      — Jo nakrył jedno — mówi baca. — Jak co rok. A o dziewiątej pukanie, otwiyrom, a tu *autobus*. Trzynostu. A jo byk przisiąg, ze puściyłek śtyrnostu. — Drapie psa za uchem. — I ta copka nie je moja.
+
+      Pod ścianą szopy wisi na gwoździu czapka, a pod nią nikogo.
+
+      — Twój dziadek godoł, ze je taki jedyn, co zapuko do wsyćkik drzwi naroz, jak przidzie rok, ze zodne nie bedom zamknione. A wtedy, godoł, trza sie odsunąć. — Rozgląda się po swojej szopie, po wszystkim po kolei. — Mnie sie widzi, ze mu o to śło.
+    extra:
+    - requires:
+        note: LISTA
+      text: — W tej samej minucie — mówi za tobą Pan Leon. Zamyka notes. Ma minę człowieka, który dostał pomarańczę.
+    - requires:
+        item: sausage
+      text: Burek zwąchał kiełbasę Kozy. Oddajesz mu całą. Sprawiedliwość musi być.
+    choices:
+    - text: Wróć i zapytaj tatę, kto jeszcze jechał autobusem.
+      requires:
+        no_note: SWOI
+      effects:
+      - lose: sausage
+      to: 144
+    - text: Powiedz kierowcy, że ma pocztę.
+      requires:
+        item: letter
+      effects:
+      - lose: sausage
+      to: 150
+    - text: Zagadaj do małego człowieczka z kapeluszem.
+      requires:
+        no_note: KAPELUSZ
+      effects:
+      - lose: sausage
+      to: 151
+    - text: Idź do tej dziewczyny, za owce.
+      effects:
+      - lose: sausage
+      to: 146
+
+  146:
+    title: Już, już
+    text: |
+      Mama ustawiła wokół niej owce w kółko, jak parawan.
+
+      — Nie ma to jak owca — mówi. — Grzeje i nie podgląda.
+
+      W środku, na sianie, leży dziewczyna. Na imię ma Basia, lat dwadzieścia dwa, i jechali tylko do jej mamy. Staszek, jej mąż, patrzy na nią ponad owcami i trzyma w rękach jej czapkę. Sam jest blady jak świeca.
+    extra:
+    - requires:
+        note: AKUSZERKA
+      text: |-
+        Wiktoria Mróz ma już podwinięte rękawy. I teraz, nareszcie, zdejmuje buty.
+
+        — Dobry wiecór, kochanie — mówi. — Cekałak na ciebie.
+    - requires:
+        no_note: AKUSZERKA
+      text: — Ja miałam tylko jedno — mówi mama i podwija rękawy — i wyszło nogami do przodu. To jakie to może być trudne?
+    - requires:
+        item: orange
+      text: — Dziewięć miesięcy chce mi się pomarańczy — mówi Basia przez zęby. Jasiek szturcha cię w bok. Kładziesz jej pomarańczę na dłoni, a ona się śmieje, dopóki może.
+    - requires:
+        item: lantern
+      text: Wieszasz latarnię sierżanta na linie sierżanta. Pomaga. Ale nie starcza.
+    - requires:
+        note: WSZYSCY
+      text: Na polu stoi cała wieś z latarniami i nikogo z nich nie wolno puścić za owce.
+    - text: Ta z podwiniętymi rękawami własnych rąk nie widzi. Pyta, czy naprawdę nie ma tu *żadnego* światła.
+    choices:
+    - text: Potrzymaj nad nimi gwiazdę. Długa świeca starczy na parę godzin.
+      requires:
+        item: long-candle
+      effects:
+      - lose: orange
+      to: 147
+    - text: Potrzymaj nad nimi gwiazdę, jak długo ręce dadzą radę.
+      requires:
+      - item: star
+      - no_item: long-candle
+      effects:
+      - lose: orange
+      roll:
+        skill:
+        - STR
+        - CON
+        success: 147
+        failure: 148
+    - text: Powieś gwiazdę na belce, a Staszka i resztę niepotrzebnych zabierz na pole.
+      requires:
+        item: star
+      effects:
+      - lose: orange
+      to: 149
+    - text: Zostaw im gwiazdę, pożycz od bacy sanki i jedź po wieś.
+      requires:
+        no_note: WSZYSCY
+      effects:
+      - lose: orange
+      to: 152
+
+  147:
+    title: Czerwono i złoto
+    effects:
+    - san: '+2'
+    text: |
+      Podnosisz ją i kręcisz korbką. Światło chodzi po starych deskach, czerwono i złoto, po sianie, po krokwiach i po długich, poważnych twarzach owiec. Nie zacina się. Odkąd żyjesz, zacinała się przy ćwierć obrotu, a dziś chodzi jak planeta.
+
+      — Nie przestawaj — mówi Basia.
+
+      No to nie przestajesz.
+
+      Ile to trwa, nie masz pojęcia. Gdzieś za tobą tata nuci i fałszuje, a mama mówi mu, żeby był cicho.
+    choices:
+    - text: Kręć.
+      to: 153
+
+  148:
+    title: Trzy pary rąk
+    effects:
+    - san: '+2'
+    text: |
+      Podnosisz ją i kręcisz korbką. Światło chodzi, czerwono i złoto, po sianie, po krokwiach i po długich, poważnych twarzach owiec.
+
+      Za dwadzieścia dwunasta wysiadają ci ręce. Gwiazda leci w dół, a ty zamykasz oczy.
+
+      Nie spada. Na kiju, nad twoją ręką, jest duża ręka z blizną od oparzenia. A pod twoją jest mała, w baranim mankiecie.
+
+      — Mamy ją — mówi tata. — Ty tylko kręć.
+
+      — Jo nie patrze — mówi Jasiek z zamkniętymi oczami.
+    choices:
+    - text: Kręć.
+      to: 153
+
+  149:
+    title: Niepotrzebni
+    effects:
+    - note: ŻARÓWKA
+    - hp: '-1'
+    text: |
+      Chłopy stoją w śniegu pod żarówką i przytupują. Staszek co dwie minuty pyta, co to było. Zawsze owca.
+
+      Zenon Bąk, kierowca autobusu, cztery razy przepraszał już za rozkład jazdy. Żeby zatrąbić po pomoc, w ogóle nie przyszło mu do głowy. Trąbi się przy moście.
+    extra:
+    - requires:
+        note: WSZYSCY
+      text: Stoi tu też cała wieś, z latarniami i z drabiną. W życiu nie słyszałaś, żeby była tak cicho.
+    - requires:
+        note: NARCIARZE
+      text: Trzej astronomowie badają żarówkę. — Czterdzieści watów — szepcze docent Paluch. — *Równiutko* czterdzieści.
+    - requires:
+        note: KAPELUSZ
+      text: Pan Guzik przyszywa komuś guzik.
+    - requires:
+        no_note: KAPELUSZ
+      text: Trochę z boku stoi mały człowieczek w cienkim palcie i obraca kapelusz za rondo, w koło i w koło. Wszyscy inni się tu z kimś znają. On patrzy przez szpary na gwiazdę, jak chłopak na wystawę sklepu.
+    choices:
+    - text: Powiedz kierowcy, że ma pocztę.
+      requires:
+        item: letter
+      to: 150
+    - text: Podejdź do małego człowieczka z kapeluszem.
+      requires:
+        no_note: KAPELUSZ
+      to: 151
+    - text: Ucz Staszka kolędy, aż się otworzą drzwi i mama kiwnie ręką.
+      to: 153
+
+  150:
+    title: Poczta
+    effects:
+    - lose: letter
+    - note: POCZTA
+    - san: '+3'
+    text: |
+      — Zenon Bąk?
+
+      — No?
+
+      — Poczta.
+
+      Otwiera tam, gdzie pada światło. Są tylko dwie linijki. Czyta je ze cztery minuty. Odwraca kartkę, może na odwrocie jest trzecia.
+
+      — A ja myślałem, że jej się *miasto* podoba — mówi wreszcie. A potem, w rozpaczy: — I co człowiek ma powiedzieć?
+
+      Wszyscy myślą z całej siły.
+
+      — *W jedną stronę cy powrotny* — mówi Kuba.
+
+      Zenon Bąk zaczyna się śmiać, a potem musi usiąść i ktoś go klepie po plecach.
+    extra:
+    - requires:
+        note: WSZYSCY
+      text: Niedaleko stąd kierowniczka Kania ma nagle bardzo dużo roboty z kocami.
+    choices:
+    - text: Podejdź do małego człowieczka z kapeluszem.
+      requires:
+        no_note: KAPELUSZ
+      to: 151
+    - text: Niech czyta jeszcze raz, a ty idź do tej dziewczyny, za owce.
+      requires:
+        no_note: ŻARÓWKA
+      to: 146
+    - text: Stój i szczerz zęby, aż się otworzą drzwi i mama kiwnie ręką.
+      requires:
+        note: ŻARÓWKA
+      to: 153
+
+  151:
+    title: W guzikach
+    portraits:
+    - guzik
+    effects:
+    - note: KAPELUSZ
+    text: |
+      — A na pana kto czeka? — pytasz.
+
+      — A nikt — mówi. — Ja robię w guzikach. — Nazywa się Guzik, jest z Łodzi i do trzeciego stycznia nikt się go nigdzie nie spodziewa. Przysnął i przespał swój przystanek. Obudził się na krańcówce, jak to się u nich mówi, tylko że krańcówka była w zaspie. — Taki miły wieczór — mówi. — Zupy mi dali. Mówię, że to pomyłka, a oni, że żadna pomyłka.
+    extra:
+    - requires:
+        item: buttons
+      text: Oddajesz mu walizeczkę ze wzorami. Otwiera, wybiera mosiężny guzik z gwiazdką i przyszywa ci go do płaszcza, od ręki.
+    - text: |-
+        Obraca kapelusz za rondo, w koło i w koło.
+
+        — A po wszystkim to gdzie się idzie? — pyta pan Guzik.
+    choices:
+    - text: Powiedz, że u was w domu jest dla niego nakryte. I idź do tej dziewczyny, za owce.
+      requires:
+        no_note: ŻARÓWKA
+      effects:
+      - note: GUZIK
+      - lose: buttons
+      - san: '+2'
+      to: 146
+    - text: Powiedz, że u was w domu jest dla niego nakryte. U was zawsze jest.
+      requires:
+        note: ŻARÓWKA
+      effects:
+      - note: GUZIK
+      - lose: buttons
+      - san: '+2'
+      to: 153
+    - text: Powiedz, że rano autobus już pewnie pojedzie, i idź do tej dziewczyny, za owce.
+      requires:
+        no_note: ŻARÓWKA
+      effects:
+      - lose: buttons
+      - san: '-1'
+      to: 146
+    - text: Powiedz, że rano autobus już pewnie pojedzie.
+      requires:
+        note: ŻARÓWKA
+      effects:
+      - lose: buttons
+      - san: '-1'
+      to: 153
+
+  152:
+    title: Trzy kilometry w cztery minuty
+    effects:
+    - note: WSZYSCY
+    - note: KOŁYSKA
+    - note: KOCE
+    - note: SANIE
+    - note: ŚWIATŁO
+    - hp: -1D3
+    text: |
+      Sankami od bacy się nie kieruje. Na nich się siedzi i obiecuje poprawę.
+
+      Mija cię las. Mija cię płot, a w każdym razie jego część. Wpadasz do wsi z prędkością, jakiej poczta jeszcze nie rozwinęła, i wrzeszczysz:
+
+      — Autobus! To *autobus*! U Gałki na hali dziecko się rodzi!
+
+      I otwierają się wszystkie drzwi w Zimnej Woli naraz, jakby za każdymi stali w kożuchach i czekali.
+
+      Bo stali.
+
+      Z powrotem pod górę jest godzina, z latarniami, a ty na czele. Niosą to, o co ich prosił. Ktoś za tobą dźwiga sagan, a ktoś inny puzon.
+    extra:
+    - requires:
+        no_note: SOWA
+      text: |-
+        Najpierw mijałaś ostatnią chałupę. Otwarło się okno.
+
+        — Kolyndnicy? — zawołał stary głos.
+
+        — *Tak!* — wrzasnęłaś, jadąc na jednej płozie. — Niech pan bierze skrzypce!
+    - requires:
+        note: SWOI
+      text: — I światło zostawcie! — wrzeszczałaś pod siedmioma drzwiami. — I nakryte! Nie pytajcie!
+    - requires:
+        no_note: AKUSZERKA
+      text: Przy tobie wyrasta Wiktoria Mróz, w butach. Pierwszemu nigdy się nie spieszy, mówi, i przyspiesza.
+    - text: Pod szopą jesteście za pięć dwunasta.
+    choices:
+    - text: Wejdź, ze wszystkimi.
+      requires:
+        note: SOWA
+      effects:
+      - note: AKUSZERKA
+      to: 153
+    - text: Wejdź, pod rękę ze starym Ignacym Sową.
+      requires:
+        no_note: SOWA
+      effects:
+      - note: SOWA
+      - note: AKUSZERKA
+      to: 153
+
+  153:
+    title: Północ
+    image: midnight
+    effects:
+    - san: '+3'
+    text: |
+      O północy wszystko w szopie staje, nawet żucie. Gwiazda chodzi w koło.
+
+      A potem rozlega się wrzask, mały i wściekły, i sześćdziesiąt owiec odpowiada na niego chórem.
+
+      — Dziewczynka — mówi mama. — Trzy kilo dziesięć. Tę wagę poznam zawsze.
+
+      — Oj, maluśka — mówi Kuba. — Jako rękawicka.
+    extra:
+    - requires:
+        note: KOŁYSKA
+      text: Kładą ją do kołyski. Buja się i nawet nie skrzypnie. Kołyska jest w sam raz, a mała też.
+    - requires:
+        no_note: KOŁYSKA
+      text: Kołyski nie ma, więc wykładają skrzynkę po paszy czystym sianem i tam ją kładą. Mała jest zdania, że lepszych łóżek nie robią.
+    - requires:
+        item: bootees
+      text: Doręczasz żółte buciki. Pasują. No jasne, że pasują.
+    - requires:
+        note: KOCE
+      text: Koce są dla małej, są dla jej mamy, a potem są dla owiec.
+    - requires:
+        note: NARCIARZE
+      text: 'Trzej astronomowie wchodzą z czapkami w rękach. Przynieśli, co mieli: mosiężną soczewkę, paczkę prawdziwej kawy i słoik maści kamforowej.'
+    - text: — Nie mamy imienia — mówi Staszek i siada, bo nogi się pod nim ugięły. — Mieliśmy tylko dla chłopaka.
+    choices:
+    - text: Poszukaj Ignacego Sowy. Odszedł na bok i stoi do wszystkich plecami.
+      requires:
+        note: SOWA
+      effects:
+      - note: JADWIGA
+      - lose: bootees
+      to: 154
+    - text: Niech sobie na nią popatrzą. Nie pali się.
+      effects:
+      - lose: bootees
+      to: 155
+
+  154:
+    title: Pięćdziesiąt jeden lat
+    effects:
+    - san: '+2'
+    text: |
+      W rękach trzyma kapelusz, a łzy lecą mu ciurkiem prosto w muszkę.
+
+      — My z Jadwigom tyz mieli kolybke narychtowanom — mówi. — I nik nie prziseł. — Kiwa głową w stronę tego wrzasku. — Zawse byłek ciekawy, jak by to brzmiało.
+
+      Mała drze się wniebogłosy. On nie wie, co się na to robi, więc robi jedyne, co umie. Gra. Mała milknie i słucha.
+
+      Basia patrzy na Staszka, a Staszek kiwa głową.
+
+      — Jadwiga — mówi Basia i przymierza. — Jeśli pan może pożyczyć.
+
+      Dobra chwila mija, zanim Ignacy Sowa daje radę powiedzieć, że może.
+    extra:
+    - requires:
+        note: KOŁYSKA
+      text: I wtedy widzi, w czym ona leży. Wysuwa nogę i zaczyna bujać.
+    choices:
+    - text: Niech mu ją dadzą potrzymać.
+      to: 155
+
+  155:
+    title: Co mówią zwierzęta
+    text: |
+      W Wigilię o północy zwierzęta gadają ludzkim głosem. To wie każdy. Więc cała szopa czeka, z szacunkiem, co powiedzą.
+
+      Najstarsza owca długo patrzy na małą.
+
+      — *Be* — mówi.
+
+      — Kwestia interpretacji — mówi Pan Leon.
+
+      I wtedy już wszyscy się śmieją, a w koło idzie chleb i czyjaś śliwowica.
+    extra:
+    - requires:
+        note: JADWIGA
+      before: true
+      text: Ignacy Sowa trzyma ją jak cudze skrzypce. Mała łapie go porządnie za muszkę i zasypia.
+    - requires:
+        item: poppy-cake
+      text: Babciny makowiec obchodzi szopę dwa razy.
+    - requires:
+        note: ŁYŻKI
+      text: Pan Dudek rozdaje łyżki. Wychodzi co do jednej. Liczy drugi raz, dla porządku.
+    - requires:
+        item: buttons
+      text: Znalazł się właściciel guzików. To mały człowieczek, nazywa się Guzik i uparł się, że przyszyje ci jeden do płaszcza.
+    - requires:
+        item: letter
+      text: Za pazuchą masz jeszcze list. Wciskasz go kierowcy autobusu w rękę, a on idzie czytać na pole, pod żarówkę.
+    - text: Ktoś ci z powrotem wetknął gwiazdę do ręki. Ta noc jeszcze się całkiem nie skończyła.
+    choices:
+    - text: Zaśpiewaj koniec, ze wszystkimi.
+      requires:
+      - note: GARNUSZEK
+      - note: WSZYSCY
+      to: 157
+    - text: Zaśpiewaj koniec, dla tych, co tu są.
+      requires:
+      - note: GARNUSZEK
+      - no_note: WSZYSCY
+      to: 158
+    - text: Zacznij kolędę i podaj im to, co śpiewała matka sierżanta.
+      requires:
+      - note: CHAŁUPINA
+      - no_note: GARNUSZEK
+      - note: SOWA
+      - note: WSZYSCY
+      to: 157
+    - text: Zacznij kolędę i podaj Ignacemu Sowie to, co pamiętał sierżant.
+      requires:
+      - note: CHAŁUPINA
+      - no_note: GARNUSZEK
+      - note: SOWA
+      - no_note: WSZYSCY
+      to: 158
+    - text: Zacznij kolędę ze wszystkimi, a nuż przypomni się koniec.
+      requires:
+      - no_note: CHAŁUPINA
+      - no_note: GARNUSZEK
+      - note: SOWA
+      - note: WSZYSCY
+      roll:
+        skill: Śpiew
+        success: 157
+        failure: 159
+        bonus: 1
+    - text: Zacznij kolędę z Ignacym Sową, a nuż przypomni się koniec.
+      requires:
+      - no_note: CHAŁUPINA
+      - no_note: GARNUSZEK
+      - note: SOWA
+      - no_note: WSZYSCY
+      roll:
+        skill: Śpiew
+        success: 158
+        failure: 163
+        bonus: 1
+    - text: Zacznij kolędę, z całą wsią.
+      requires:
+      - no_note: SOWA
+      - note: WSZYSCY
+      to: 159
+    - text: Wyjdź do inżyniera Wilka, który stoi pod swoją żarówką z kluczem francuskim.
+      requires:
+      - note: WAJCHA
+      - note: WSZYSCY
+      to: 160
+    - text: Znajdź pana Guzika i powiedz mu, że czas na wieczerzę.
+      requires:
+        note: GUZIK
+      to: 161
+    - text: Poszukaj czapki na gwoździu.
+      requires:
+        note: CZAPKA
+      to: 156
+    - text: Idź do domu, w dół, między mamą a tatą.
+      to: 163
+
+  156:
+    title: Gwóźdź
+    text: |
+      Gwóźdź jest. Czapki nie ma.
+
+      Na samym końcu, pod ścianą, stoi miska wyskrobana do czysta, a w niej łyżka. Małe tylne drzwiczki szopy są uchylone, na szerokość dłoni. Za nimi idą ślady, w poprzek hali. Te same buty.
+
+      Nikt inny nie zauważył. Wszyscy patrzą na małą, i tak ma być.
+    choices:
+    - text: Wymknij się i idź po śladach, dokąd sięga światło.
+      to: 162
+    - text: Niech idzie. Umyj po nim miskę i wracaj do domu z mamą i tatą.
+      to: 163
+
+  157:
+    title: Wszystkie drzwi
+    ending: joy
+    text: |
+      Zaczynają skrzypce, a potem już wszyscy, a owce robią za basy. Kończą się kukiełki z miodem i nikt nie staje. Ten koniec cały czas w nich siedział. Trzeba ich tylko było zebrać w jednej izbie.
+
+      *Albo się zanieść pozwól, zanieść pozwól, do mej chałupiny.*
+
+      *Będziesz się tam miał z pyszna, miał z pyszna, jako miałeś w niebie. / Mam ja mleka słodkiego, słodkiego garnuszek dla ciebie.*
+
+      O pierwszej w nocy schodzą na dół, dużo szybciej, niż wchodzili. Każda lampa się pali, tak jak ją zostawili. A przy siedmiu stołach na pustym miejscu ktoś już siedzi, w samych skarpetach, jakby nigdy nie wyjeżdżał.
+    extra:
+    - text: Żołnierz pada pod szóstką małych Gąsiorów. Chłop od tamy podnosi Niedźwiedzia z ziemi. — *Na nogakeś* posła? — mówią dwaj starzy bracia do pani z Gdyni. — Schudłeś — mówi starsza pani na posterunku.
+    - requires:
+        note: RACHUNEK
+      text: Wpisujesz to do zeszytu dziadka. *1962. Wszystkie.*
+    - requires:
+        any:
+        - note: POCZTA
+        - item: letter
+      text: '— Poproszę *w jedną stronę* — mówi na ostatnim zakręcie Zenon Bąk. Kierowniczka Kania mówi: tak.'
+    - requires:
+        note: JADWIGA
+      text: Jak skrzypce milkną, zaczyna mała Jadwiga. Więc Ignacy Sowa gra przez całą drogę.
+    - text: Kto to był? Jest na to czterdzieści dwie odpowiedzi i słyszałaś wszystkie. I tak sobie myślisz, że chyba wszystkie są dobre.
+
+  158:
+    title: Koniec kolędy
+    ending: joy
+    text: |
+      Was jest parę osób, a owiec mnóstwo. Ignacy Sowa wsuwa skrzypce pod brodę.
+
+      *Albo się zanieść pozwól, zanieść pozwól, do mej chałupiny.*
+
+      *Będziesz się tam miał z pyszna, miał z pyszna, jako miałeś w niebie. / Mam ja mleka słodkiego, słodkiego garnuszek dla ciebie.*
+
+      — To *tak* to idzie — mówi mama, kiedy się kończy.
+
+      — Jeszcze raz — mówi Basia.
+
+      Rano śpiewacie to przez całą drogę w dół. Tamtych siedmioro weszło do wsi o północy i nikt w Zimnej Woli nie kładł się spać. U Gąsiorów na podwórku stoi żołnierz i na każdej ręce ma po dziecku. Na schodkach kuźni siedzi chłop od tamy i czeka na niedźwiedzia. Nim dojdziecie do mostu, śpiewa cała wieś. Mówią, że zawsze umieli.
+    extra:
+    - requires:
+        note: RACHUNEK
+      text: 'Wpisujesz to do zeszytu dziadka, żeby gdzieś było zapisane. A potem piszesz: *1962. Wszystkie.*'
+    - requires:
+        note: JADWIGA
+      text: Mała Jadwiga śpi tylko wtedy, kiedy Ignacy Sowa gra. On mówi, że mu się nie spieszy.
+    - requires:
+        any:
+        - note: POCZTA
+        - item: letter
+      text: Najgłośniej śpiewa Zenon Bąk, w kierunku geesu.
+    - requires:
+        note: GUZIK
+      text: Pan Guzik nuci pod nosem. Do Łodzi to w drugą stronę i wcale mu to nie przeszkadza.
+    - text: Na drugi rok, postanawiasz, zaczniecie od ostatniej chałupy.
+
+  159:
+    title: Tam i z powrotem
+    ending: joy
+    text: |
+      Śpiewacie pierwszą zwrotkę, a potem drugą, tę o jedzeniu. I wtedy komuś się przypomina, że jedzenie *jest*, i cała wieś śpiewa z pełnymi ustami.
+
+      O pierwszej w nocy schodzą na dół, z małą w saniach i z gwiazdą na przedzie. *Za kolędę dziękujemy, zdrowia, szczęścia wam życzymy!* Każda lampa się pali, tak jak ją zostawili. A przy siedmiu stołach na pustym miejscu ktoś już siedzi, w samych skarpetach, jakby nigdy nie wyjeżdżał. Zuzia Gąsior, lat sześć, ogląda swojego dokładnie.
+
+      — To tyn som — mówi. — Ino teroz je Wojtek.
+    extra:
+    - requires:
+        note: ŁYŻKI
+      text: Na hali wszyscy mieli czym jeść. Pan Dudek płacze ze wzruszenia.
+    - requires:
+        any:
+        - note: POCZTA
+        - item: letter
+      text: Zenon Bąk idzie koło kierowniczki Kani i nie mówi ani słowa. To najlepsza rozmowa, jaką każde z nich w życiu miało.
+    - requires:
+      - note: CHAŁUPINA
+      - no_note: SOWA
+      text: Podałaś im te dwie linijki od sierżanta. — A dalej? — zapytali wszyscy.
+    - requires:
+        no_note: SOWA
+      text: |-
+        Po drodze, zanim ktokolwiek siądzie do stołu, jest ostatnia chałupa, gdzie dalej świeci się lampa. Cały pochód staje. Tym razem idziesz odmiecioną ścieżką i pukasz.
+
+        — Spóźniyni — mówi Ignacy Sowa, w muszce, i otwiera drzwi tak szeroko, jak się tylko da.
+    - requires:
+        note: SOWA
+      text: — Przidzie samo — mówi o ostatniej zwrotce Ignacy Sowa, a na każdej ręce śpi mu jedno cudze dziecko. — Ka wom tak pilno? Za rok tyz je Wilijo.
+    - requires:
+        note: RACHUNEK
+      text: Wpisujesz to do zeszytu dziadka. *1962. Wszystkie.*
+    - requires:
+        note: GUZIK
+      text: Pan Guzik niesie przez kawałek drogi twoją gwiazdę. Nic lepszego nikt mu jeszcze nie powierzył.
+    - text: Miałaś dziewiętnaście lat i niosłaś gwiazdę. Opowiadasz to każdemu, do końca życia.
+
+  160:
+    title: Plan właściwej wsi
+    ending: joy
+    text: |
+      Latarkę trzyma mu sierżant.
+
+      — To rozdzielnia — mówi Wilk ze słupa. — Podłączyli nas tyłem do przodu. Jak to przełożę *stąd* *tutaj*…
+
+      — To ma być dopiero na pierwszego stycznia — mówi sierżant.
+
+      — *Łup* — mówi Wilk.
+
+      Żarówka nad wami gaśnie. Przez chwilę są tylko gwiazdy.
+
+      A potem na samym dole zapala się most. Potem gees, kuźnia i szkoła. Idzie to w górę wsi, do was, dom po domu, okno po oknie, aż cała Zimna Wola leży w śniegu, jakby ktoś wysypał szkatułkę z koralami. I z siedmiorga drzwi ktoś wybiega na śnieg i patrzy w górę.
+    extra:
+    - text: |-
+        Przy wozie elektryków ktoś skacze z radości.
+
+        — To *Krysia* — mówi Wilk i złazi ze słupa dużo szybciej, niż wchodził.
+    - requires:
+        note: NARCIARZE
+      text: — Schowaj ołówek, Kos — mówi cicho docent Paluch. — Po prostu patrz.
+    - text: |-
+        Po ciemku za tobą trzaska zapałka i ktoś na nowo zapala ci świecę.
+
+        — Ta sie tyz jesce przido — mówi babka.
+
+  161:
+    title: Miejsce dla pana Guzika
+    ending: tender
+    text: |
+      Mówi, że absolutnie nie może. Mówi to cztery razy, przez całą drogę w dół, a twój tata steruje nim za łokieć.
+
+      W kuchni u babki na pustym miejscu czeka talerz. Babka nalewa barszczu.
+
+      — Z daleka jedziecie — mówi. Nie pyta, kto to. — Siednijcie.
+
+      Pan Guzik wiesza kapelusz na trzecim gwoździu. Nikt mu tego nie mówił.
+
+      Zostaje do trzeciego stycznia. Przyszywa guziki do wszystkiego, co się w Zimnej Woli nie rusza. Przyjeżdża za rok na Wigilię i za dwa lata też, a gwóźdź nazywa się już po prostu guzikowy.
+    extra:
+    - requires:
+        note: JADWIGA
+      text: Co rok przywozi małej Jadwidze kartonik szklanych guzików.
+    - text: Puste miejsce oczywiście dalej nakrywacie. Tylko teraz koło niego.
+
+  162:
+    title: Gdzie kończy się światło
+    ending: wonder
+    text: |
+      Stoi akurat tam, gdzie kończy się światło, w czapce, z postawionym kołnierzem, i patrzy w dół, na drugą dolinę. Ciemno tam. A kominów bardzo dużo.
+
+      Odwraca się.
+
+      Przez chwilę jest dziadkiem. Potem twoim tatą, i Ignacym Sową, i czyjąś siostrą, i marynarzem, i bardzo starym psem. A potem jest już tylko człowiekiem w wielkim kożuchu, którego twarz poznałabyś na końcu świata.
+
+      Chcesz go zapytać. Masz już całe pytanie.
+
+      Patrzy na gwiazdę w twojej ręce. Kręci się dalej. Ty jej nie kręcisz. Kiwa głową, jak się kiwa komuś z tej samej branży, i dotyka czapki.
+    extra:
+    - text: I schodzi na tamtą stronę. Gdzieś na dole ktoś bardzo grzecznie otupuje buty, potem puka, i po całej dolinie, jedne po drugich, zaczynają się otwierać drzwi.
+
+  163:
+    title: Trzy pary butów
+    ending: home
+    text: |
+      Schodzicie przez las nad ranem, mama po jednej stronie, tata po drugiej, a gwiazda na twoim ramieniu. Mama chucha w ręce. Dokładnie tak, jak dziś ktoś dmuchał na barszcz.
+
+      — A wiesz, że my na ten autobus nie zdążyliśmy? — mówi. — Tylko że przed maską stał jakiś człowiek i wiązał but i nie szło ruszyć. Taką miał dobrą twarz. Cały czas myślę, do kogo on był podobny.
+    extra:
+    - requires:
+        no_note: SOWA
+      text: W ostatniej chałupie świeci się lampa. Jedenaście lat kolędnicy przechodzą tędy na palcach. — Poczekajcie — mówisz, idziesz odmiecioną ścieżką i pukasz.
+    - requires:
+        note: JADWIGA
+      text: Daleko za wami, na hali, skrzypce grają komuś, kto się nazywa Jadwiga, ma trzy godziny i inaczej nie zaśnie.
+    - requires:
+        note: WSZYSCY
+      text: Babka pojechała przodem, saniami. Mówiła, że zostawiła coś na piecu.
+    - requires:
+        note: GUZIK
+      text: Za wami idzie pan Guzik i mówi, że absolutnie nie może.
+    - requires:
+      - note: SOWA
+      - note: RACHUNEK
+      text: Masz jeszcze coś wpisać do zeszytu dziadka. *1962. Wszystkie.*
+    - text: W całej wsi jasno w oknach, a w siedmiu przy stole siedzi ktoś nowy i nie może się nagadać. Mijacie ich na palcach. Raz na jedenaście lat tak właśnie trzeba.
+    - text: W domu, w babcinym oknie, pali się lampa. Na stole już na nowo nakryte. Cztery talerze i jeden jeszcze.
+
+  164:
+    title: Odtajała
+    ending: home
+    text: |
+      Ostatnie, co do ciebie dociera, to czyjś głos:
+
+      — Dyć to dziecko je *sine*.
+
+      Potem są trzy pierzyny, piec i gorąca cegła w nogach. Śpisz jak kartofle w kopcu.
+
+      Kiedy się budzisz, jest jasno, a o łóżko stoi oparta gwiazda z nową świeczką. Na krześle śpi mama. Na podłodze śpi tata, w płaszczu całym w sianie. W kuchni jest chyba cała Zimna Wola i wszyscy naraz opowiadają o jakimś dziecku.
+
+      — Ani słowa, póki barscu nie zje — mówi głos babki.
+    extra:
+    - text: Byłaś tam, jak długo się dało. Miejsce ci trzymali.
+
+  165:
+    title: Wcześniej do domu
+    ending: home
+    text: |
+      I nagle nie masz w sobie już ani jednej zwrotki. Zdarza się. Noc długa, gwiazda ciężka, i w ogóle to była zawsze dziadka.
+
+      Ktoś cię odprowadza do domu. Jesteś za bardzo zmęczona, żeby patrzeć kto. Ma wielki kożuch, niesie za ciebie gwiazdę i nic nie mówi.
+
+      Siadasz w kuchni przy stole, koło pustego miejsca. Widocznie położyłaś głowę na rękach. Kiedy ją podnosisz, jest po północy, a na polu słychać hałas, jakby bardzo dużo ludzi starało się być cicho.
+    extra:
+    - text: Otwierasz drzwi. To oni. To cała wieś, z latarniami, a na przedzie twoja własna mama i twój własny tata. Przyszli po kolędzie. Do ciebie.
+
+  166:
+    title: Czterdzieści dwoje drzwi
+    effects:
+    - hp: '-1'
+    text: |
+      No to dalej przez wieś, od jednego żółtego okna do drugiego.
+    extra:
+    - requires:
+        any:
+        - - note: WIÓRY
+          - no_note: WIADRA
+          - no_note: ŚCIANA
+        - - note: WIADRA
+          - no_note: WIÓRY
+          - no_note: ŚCIANA
+        - - note: ŚCIANA
+          - no_note: WIÓRY
+          - no_note: WIADRA
+      text: 'Domów w Zimnej Woli jest czterdzieści dwa, a kolędnicy obchodzą czterdzieści jeden. Te mniejsze robicie po drodze: zwrotka na progu, po orzechu na głowę i uwaga na psa. — Gościa my mieli! — mówią pod pierwszymi drzwiami. Pod drugimi mówią to samo.'
+    - requires:
+        any:
+        - - note: WIÓRY
+          - note: WIADRA
+        - - note: WIÓRY
+          - note: ŚCIANA
+        - - note: WIADRA
+          - note: ŚCIANA
+      text: Jeszcze dziewięć progów. Jasiek zdechł na każdym. I na każdym Pan Leon wtyka głowę do środka, cicho o coś pyta i zapisuje. Przestał przy tym podnosić wzrok.
+    choices:
+    - text: Do Gąsiorów, gdzie dzieci jak maku.
+      requires:
+        no_note: WIÓRY
+      to: 21
+    - text: Do sklepu geesu, na dole przy moście.
+      requires:
+        no_note: WIADRA
+      to: 32
+    - text: Do braci Pyrków, co mieszkają w jednym domu i dwóch połówkach.
+      requires:
+        no_note: ŚCIANA
+      to: 42
+
+  167:
+    title: Uwaga na psa
+    effects:
+    - hp: '-1'
+    text: |
+      No to dalej, drugą stroną.
+    extra:
+    - requires:
+        any:
+        - - note: BUTY
+          - no_note: SŁUŻBA
+          - no_note: WAJCHA
+        - - note: SŁUŻBA
+          - no_note: BUTY
+          - no_note: WAJCHA
+        - - note: WAJCHA
+          - no_note: BUTY
+          - no_note: SŁUŻBA
+      text: Próg, zwrotka, orzech. Da się to robić przez sen i Kuba już prawie śpi. U wdowy Kupcowej gość był jak jej syn, co pływa po morzach, i prosił, żeby przewietrzyć pierzynę na wolnym łóżku. U leśniczego był jak brat leśniczego. Prosił o drabinę.
+    - requires:
+        any:
+        - - note: BUTY
+          - note: SŁUŻBA
+        - - note: BUTY
+          - note: WAJCHA
+        - - note: SŁUŻBA
+          - note: WAJCHA
+      text: — Puzon — mówi Pan Leon, kiedy odchodzicie od przedprzedostatniego okna. — Prosił człowieka, żeby naoliwił *puzon*. — Zapisuje. Z ołówka został mu ogryzek.
+    choices:
+    - text: Do Wiktorii Mróz, starej akuszerki.
+      requires:
+        no_note: BUTY
+      to: 52
+    - text: Na posterunek. Tam zawsze ktoś siedzi.
+      requires:
+        no_note: SŁUŻBA
+      to: 59
+    - text: Do wozu elektryków, przy nowych słupach.
+      requires:
+        no_note: WAJCHA
+      to: 71
