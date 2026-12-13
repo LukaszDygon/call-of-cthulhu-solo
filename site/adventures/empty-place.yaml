@@ -22,6 +22,8 @@ blurb: |
 
   Tonight somebody did. He came when the first star was out, and he was lovely, and he asked for one small odd thing. Every house will tell you so. It takes a band of carolers, going door to door with a paper star, to notice that he was in all of them at once.
 investigator_intro: There's only one of you for this. The star is heavy, the night is cold, and everybody is going to try to feed you.
+# Taken from the paintings: snow in shadow, lamplit limewash, the night sky, brick red and straw.
+theme: {page: "#a9b6bb", paper: "#f1ebdc", panel: "#dedccf", ink: "#1f2828", main: "#2b4a56", accent: "#8a3325", calm: "#4c6f5c", gold: "#c4954a", night: "#1b303a"}
 # Shape this story is held to by `gamebook stats` and the test suite.
 targets:
   sections: [150, 175]

@@ -305,8 +305,18 @@
     return [asked, kept, ...browser].find((l) => l && STRINGS[l]) ?? 'en';
   })();
 
-  /** The words around the player: the masthead and the footer. */
-  function dressPage(l) {
+  const COLOURS = ['page', 'paper', 'panel', 'ink', 'main', 'accent', 'calm', 'gold', 'night'];
+  /** Give an element a story's own colours, from its optional `theme:` map, or put back the house ones from style.css. */
+  function paint(node, a) {
+    for (const c of COLOURS) {
+      if (a?.theme?.[c]) node.style.setProperty(`--gb-${c}`, a.theme[c]); else node.style.removeProperty(`--gb-${c}`);
+    }
+  }
+
+  /** The page around the player: its colours, the masthead and the footer. */
+  function dressPage(l, a = null) {
+    paint(document.body, a);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--gb-main').trim());
     const { masthead, footer } = STRINGS[l];
     const parts = { '.gb-masthead .gb-kicker': masthead.kicker, '.gb-masthead p:last-child': masthead.intro, '.gb-footer': footer };
     document.documentElement.lang = l;
@@ -358,6 +368,7 @@
             <button type="button" class="gb-btn" data-act="source">${esc(s.readFile)}</button>
           </div>
         </article>`);
+      paint(card, a);
       card.querySelector('[data-act="begin"]').addEventListener('click', () => {
         if (story.length > 1) setLang(langOf(a)); // so that the cover can offer to continue this game later
         use(entry);
@@ -389,7 +400,7 @@
 
   function renderInvestigators() {
     applyImmersive(false);
-    dressPage(langOf(adv));
+    dressPage(langOf(adv), adv);
     root.innerHTML = '';
     const screen = el(`<div class="gb-pick" lang="${langOf(adv)}">
       <div class="gb-pick-head">
@@ -427,7 +438,7 @@
   function renderPlay(scroll = false, animate = false) {
     const sec = section(state.section);
     if (!sec) { renderTitle(); return; }
-    dressPage(langOf(adv));
+    dressPage(langOf(adv), adv);
     const prevScroll = root.querySelector('.gb-page')?.scrollTop ?? 0;
     root.innerHTML = '';
     const s = ui();
@@ -645,10 +656,11 @@
         </summary>
         <div class="gb-sheet-body">
           <div class="gb-sheet-a">
-            ${block('gb-block-vitals', '', `${bar(esc(label('hp')), state.hp, inv.hp, 'gb-bar-hp')}
+            ${block('gb-block-vitals', '', `${picture(inv.portrait, 'gb-pic-portrait')}
+              <div class="gb-vitals">${bar(esc(label('hp')), state.hp, inv.hp, 'gb-bar-hp')}
               ${bar(esc(label('san')), state.san, inv.san, 'gb-bar-san')}
               ${bar(esc(statName('Luck')), state.luck, 99, 'gb-bar-luck')}
-              ${state.penalty ? `<p class="gb-warn">${esc(ui().shaken)}</p>` : ''}`)}
+              ${state.penalty ? `<p class="gb-warn">${esc(ui().shaken)}</p>` : ''}</div>`)}
             ${block('gb-block-chars', ui().characteristics, `<dl class="gb-chars">${CHARACTERISTICS.map((c) => `<div><dt>${esc(statName(c))}</dt><dd>${inv.characteristics[c]}</dd></div>`).join('')}</dl>`)}
             ${block('gb-block-skills', ui().skills, `<ul class="gb-skill-list" role="list">${skills.map(([k, v]) => `<li><span>${esc(k)}</span><b>${v}%</b></li>`).join('')}
               <li class="gb-skill-base"><span>${esc(statName('Dodge'))}</span><b>${skillValue('Dodge')}%</b></li></ul>`)}

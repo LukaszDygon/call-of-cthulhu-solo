@@ -6,6 +6,7 @@ been told) needs a reader: see docs/story-craft.md and the continuity-auditor ag
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -29,6 +30,15 @@ from gamebook.adventure import (
 DIFFICULTIES = {"regular", "hard", "extreme"}
 STATUSES = {"with", "broken", "lost", "dead"}
 LABELS = {"hp", "san", "investigator", "farewell"}
+# What each `theme` colour is written on, so a theme that can't be read is caught here: {colour: its backgrounds}
+THEME_TEXT = {
+    "ink": ("page", "paper", "panel", "gold"),
+    "main": ("page", "paper"),
+    "accent": ("paper", "panel"),
+    "paper": ("main", "accent", "night"),
+    "panel": ("main", "night"),
+}
+THEME = {"page", "paper", "panel", "ink", "main", "accent", "calm", "gold", "night"}  # COLOURS in site/app.js
 LANGUAGES = {"en", "pl"}  # the word sets in site/strings.js
 WORDING = {"title", "series", "subtitle", "blurb", "investigator_intro", "lang", "translation_of"}
 PROSE = {"title", "text", "name", "alt", "bio", "occupation", "role", "breaks", "short"}
@@ -49,6 +59,7 @@ def check(adv: Adventure) -> list[Finding]:
     found: list[Finding] = []
     for rule in (
         _top_level,
+        _theme,
         _links,
         _shape,
         _reachability,
@@ -145,6 +156,40 @@ def _top_level(adv: Adventure) -> list[Finding]:
         elif not isinstance(label, str) or not label.strip():
             found.append(_err("top level", f"`labels.{key}` must be some text"))
     return found
+
+
+def _theme(adv: Adventure) -> list[Finding]:
+    theme = adv.get("theme")
+    if not theme:
+        return []
+    found = [_err("theme", f"missing `{c}`") for c in sorted(THEME - set(theme))]
+    found += [_err("theme", f"unknown colour {c!r}") for c in sorted(set(theme) - THEME)]
+    found += [
+        _err("theme", f"`{c}` must be a colour like '#2b4a56'")
+        for c, v in theme.items()
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v))
+    ]
+    if found:
+        return found
+    for words, backgrounds in THEME_TEXT.items():
+        for behind in backgrounds:
+            if (ratio := _contrast(theme[words], theme[behind])) < 4.5:
+                found.append(
+                    _err("theme", f"`{words}` is hard to read on `{behind}`: contrast {ratio:.1f}, needs 4.5")
+                )
+    return found
+
+
+def _contrast(a: str, b: str) -> float:
+    """The WCAG contrast ratio between two "#rrggbb" colours, from 1 to 21."""
+
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    dark, light = sorted((luminance(a), luminance(b)))
+    return (light + 0.05) / (dark + 0.05)
 
 
 def _art(adv: Adventure) -> list[Finding]:

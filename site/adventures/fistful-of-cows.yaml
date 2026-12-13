@@ -27,6 +27,8 @@ blurb: |
 
   Then the cows began to behave strangely. On Wednesday the district vet comes to inspect them, because your neighbour says they are diseased. That gives you three days. And three nights.
 investigator_intro: Four people could have bought the farm called U Snílku. Each of them came to the valley to rest. Choose the one who will have to stay awake.
+# Hay, meadow green and red-pied cows.
+theme: {page: "#c8c99c", paper: "#f5efda", panel: "#e6dfbe", ink: "#1d1f18", main: "#2f4a2c", accent: "#87361f", calm: "#3f7a63", gold: "#c2952f", night: "#18251b"}
 # Shape this story is held to by `gamebook stats` and the test suite. Its rhythm (few short beats, many long
 # set pieces) and its low death rate are deliberate: see docs/story-log.md before changing them.
 targets:

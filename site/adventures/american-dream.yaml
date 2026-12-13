@@ -30,6 +30,8 @@ blurb: |
 
   The city seems to want him found too. The phone rings with wrong numbers that are right. An ice-cream truck is always parked where you need to go. Strangers know your name. You could fight it. Everyone who has tried says it goes badly.
 investigator_intro: Four detectives in Los Angeles, of four different kinds. Choose the one Marian Voss walks in on at half past nine on Wednesday morning.
+# Los Angeles, 1970: smog at sunset, burnt orange, brown and avocado.
+theme: {page: "#e0b684", paper: "#fbf1de", panel: "#f1ddba", ink: "#241a17", main: "#5c3421", accent: "#a83a19", calm: "#66752a", gold: "#dba22f", night: "#2b1a17"}
 # Shape this story is held to by `gamebook stats` and the test suite.
 targets:
   sections: [380, 420]

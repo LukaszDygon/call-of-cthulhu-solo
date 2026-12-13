@@ -10,6 +10,16 @@ blurb: |
 
   Dziś się trafił. Przyszedł na pierwszą gwiazdę, był przemiły i poprosił o jedną małą, dziwną rzecz. Powiedzą ci to w każdym domu. Ale trzeba dopiero kolędników z papierową gwiazdą, co chodzą od drzwi do drzwi, żeby się wydało, że był we wszystkich naraz.
 investigator_intro: Do tej roboty jesteś tylko ty. Gwiazda ciężka, noc zimna i każdy będzie cię chciał nakarmić.
+theme:
+  page: '#a9b6bb'
+  paper: '#f1ebdc'
+  panel: '#dedccf'
+  ink: '#1f2828'
+  main: '#2b4a56'
+  accent: '#8a3325'
+  calm: '#4c6f5c'
+  gold: '#c4954a'
+  night: '#1b303a'
 targets:
   sections:
   - 150

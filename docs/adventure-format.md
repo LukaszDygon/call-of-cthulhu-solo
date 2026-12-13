@@ -18,6 +18,7 @@ Keep this document, the engine and `gamebook/simulate.py` in step: they describe
 | `fates` | Optional wording for each companion's fate at an ending, by status (below) |
 | `lang`, `translation_of` | Optional: the language of the file, and the story it translates (below) |
 | `labels` | Optional wording for the sheet and its messages (below) |
+| `theme` | Optional colours for the story (below) |
 | `art`, `cover` | Optional pictures, and which one the cover shows (below) |
 | `skills` | Base chance for every skill the story rolls (untrained value) |
 | `investigators` | The playable characters (below) |
@@ -117,6 +118,31 @@ pictures must match, and `gamebook check` reports any that don't. So change both
 
 To add a language, add its set to `site/strings.js` and its code to `LANGUAGES` in `gamebook/checks.py`.
 
+### Colours
+
+Optional. The fonts and the layout are the same in every story. `theme:` changes the colours of its cover card, and of
+the whole page while it's being played. Without it a story gets the house colours from `site/style.css`.
+
+```yaml
+theme: {page: "#a9b6bb", paper: "#f1ebdc", panel: "#dedccf", ink: "#1f2828", main: "#2b4a56", accent: "#8a3325",
+  calm: "#4c6f5c", gold: "#c4954a", night: "#1b303a"}
+```
+
+| Colour | Where it goes |
+| :--- | :--- |
+| `page` | Around everything |
+| `paper`, `panel` | The page of text and the sheet; choices, buttons and boxes |
+| `ink` | Text, borders and shadows |
+| `main` | Headers, the section number and titles |
+| `accent` | The main button, drop caps, headings on the sheet and the hit points bar |
+| `calm` | The Sanity bar and the keyboard focus line |
+| `gold` | The Luck bar, tags and the dice |
+| `night` | The panel where dice are rolled |
+
+Give all nine, in quotes. If the story has pictures, take the colours from them: the shade that covers most of each
+picture makes a good `page` or `main`, and its one warm spot makes a good `accent`. `gamebook check` reports a missing
+colour, and any text that would be hard to read (contrast under 4.5).
+
 ### Pictures
 
 Optional. Files live beside the adventures, in `site/adventures/art/<id>/`, as WebP.
@@ -129,7 +155,7 @@ cover: set-out            # shown on the cover screen
 ```
 
 - `alt` is required: it's what a reader who can't see the picture gets. `name` is an optional caption.
-- An investigator can have `portrait: <id>`.
+- An investigator can have `portrait: <id>`. It shows on their card at the start, and on the sheet in play.
 - A section can have `image: <id>` (16:9, across the page, under the title) and `portraits: [<id>, ...]` (3:4, beside
   the text). Give a place its picture, and a character their portrait, the first time the reader meets them.
 

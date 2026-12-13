@@ -1,12 +1,14 @@
 """The checker accepts a clean adventure and catches each kind of mistake we have actually made."""
 
 import copy
+import re
 from pathlib import Path
 
 import pytest
 
 from gamebook import adventure as A
-from gamebook.checks import check, errors, missing_art, translation_drift
+from gamebook.checks import THEME as COLOURS
+from gamebook.checks import _theme, check, errors, missing_art, translation_drift
 from gamebook.simulate import simulate
 
 TINY = Path(__file__).parent / "fixtures" / "tiny.yaml"
@@ -110,6 +112,36 @@ def test_fates_must_name_companion_statuses(tiny):
     found = messages(tiny, "error")
     assert "top level: `fates` has unknown companion status 'eaten'" in found
     assert not any("fates.lost" in m for m in found)
+
+
+THEME = {
+    **{"page": "#a9b6bb", "paper": "#f1ebdc", "panel": "#dedccf", "ink": "#1f2828", "main": "#2b4a56"},
+    **{"accent": "#8a3325", "calm": "#4c6f5c", "gold": "#c4954a", "night": "#1b303a"},
+}
+
+
+def test_a_readable_theme_passes(tiny):
+    tiny["theme"] = dict(THEME)
+    assert not any(m.startswith("theme") for m in messages(tiny, "error"))
+
+
+def test_a_theme_must_be_whole_and_readable(tiny):
+    tiny["theme"] = {**THEME, "main": "#8fa0a8"}
+    assert any("theme: `main` is hard to read on `page`" in m for m in messages(tiny, "error"))
+    tiny["theme"] = {**THEME, "gold": "gold", "sky": "#ffffff"}
+    del tiny["theme"]["calm"]
+    found = messages(tiny, "error")
+    assert "theme: missing `calm`" in found
+    assert "theme: unknown colour 'sky'" in found
+    assert "theme: `gold` must be a colour like '#2b4a56'" in found
+
+
+def test_the_player_and_the_checker_know_the_same_colours():
+    site = Path(__file__).parents[1] / "site"
+    names = re.search(r"const COLOURS = \[(.*?)\]", (site / "app.js").read_text(encoding="utf-8"))[1]
+    house = dict(re.findall(r"--gb-(\w+): (#\w{6});", (site / "style.css").read_text(encoding="utf-8")))
+    assert set(re.findall(r"\w+", names)) == COLOURS == house.keys()
+    assert not _theme({"theme": house})
 
 
 def test_labels_must_be_known_and_worded(tiny):

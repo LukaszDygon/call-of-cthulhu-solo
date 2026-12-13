@@ -30,6 +30,8 @@ blurb: |
 
   One bus a day goes there, and one comes back. The last one out leaves the Square at eight. Innsmouth is polite to strangers who look at the steeples and catch it. It is not polite to strangers who ask questions.
 investigator_intro: Four strangers came to Newburyport on the same July morning, each with a reason to go south. Choose the one who will still be in Innsmouth when the sun goes down.
+# Salt marsh, wet slate, rust, and gold that no mine produced.
+theme: {page: "#b1baa6", paper: "#eeeadb", panel: "#d8d8c4", ink: "#191d1c", main: "#2a4645", accent: "#78381d", calm: "#357573", gold: "#c39a35", night: "#121f20"}
 # Shape this story is held to by `gamebook stats` and the test suite.
 targets:
   sections: [215, 250]

@@ -140,7 +140,8 @@ The user has approved these, but look at every one yourself. A goat cap with thr
 
 ### 8. Put them in the story
 In the adventure (see "Pictures" in `docs/adventure-format.md`): the `art:` map with `file`, `alt` and, for portraits,
-`name`; `cover:`; `portrait:` on the investigator; `image:` on scenes; `portraits:` where readers first meet someone.
+`name`; `cover:`; `theme:` with colours from the finished pictures; `portrait:` on the
+investigator; `image:` on scenes; `portraits:` where readers first meet someone.
 - Find that section with the simulator: play a few thousand runs and count which section names each person first.
 - Alt text says what is seen, in one plain sentence. A caption mustn't give away a name the reader hasn't heard.
 - Edit the numbered file. Don't re-assemble from drafts, which would drop the pictures.
