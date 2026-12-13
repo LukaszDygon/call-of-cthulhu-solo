@@ -13,6 +13,11 @@ passed it, then a human playtester found work that never paid off where they rea
 would act on, a key that opened nothing until the final night, and a charm that only helped if a roll failed.
 Every one of those hooks technically had a payoff.
 
+*The Last Bus from Innsmouth* (241 sections) gave §1 its rule on screen length. Its first draft averaged 130 words
+a screen, and many ran to 300 before a choice. After playing it, the author called the text "way too long", with a
+description of the surroundings on almost every early screen. Halving the text, and splitting nine long scenes
+with decisions, made it read better and play longer.
+
 The skills (`/new-story`, `/new-path`, `/verify-story`) and the `continuity-auditor` agent all work from this
 document. Deliberate exceptions for one story go in `docs/story-log.md`.
 
@@ -21,9 +26,27 @@ document. Deliberate exceptions for one story go in `docs/story-log.md`.
 - **Size:** about 120-140 sections for the main line, with an average playthrough of 20-30 sections. Side quests
   and quick endings (§2) can take it to 150-180. Paths branch and then reconverge. Set these as `targets:` so they
   are tested.
-- **Rhythm:** about 30% short beats under 60 words (fight turns, roll outcomes, transitions). Add 5-8 long set
-  pieces of 250-500 words, where a new place is described or a whole conversation happens. The rest sit around
-  80-200 words.
+- **Screen length:** a screen is everything the reader reads before choosing: the main text plus the extras that
+  show.
+  - Aim for 50-100 words.
+  - It should be rare for a reader to meet more than 100 words on one screen: a handful of set pieces (a reveal, the
+    climax, a few endings), never more than about 200.
+  - Around 40% of screens can be short beats under 60 words: roll outcomes, transitions, hubs.
+- **Beautiful, but brief.** We want beautiful descriptions, and they work best when they're short.
+  - Give a place one or two concrete, striking sentences the first time the reader sees it, then get to the person,
+    the choice or the danger.
+  - On a revisit, a clause is enough.
+  - Cut the inventory of features, the second simile, the weather report, and anything the last screen already
+    showed.
+- **Break up long scenes with decisions.** If a scene needs more than about 100 words, split it at a natural fork
+  into two screens, with a real decision between them (§2):
+  - what to ask someone
+  - go closer, or hang back
+  - take a risk now, or the safe way without the payoff
+
+  A plain "continue" is fine where nothing natural fits. Don't invent a fake choice.
+- **Extras count too.** Keep each conditional extra to one or two sentences, and merge extras that say the same
+  thing. An ending must stay readable with its worst combination of extras switched on.
 - **Acts and hubs:** each act opens at a convergence section. Inside an act, offer 2-3 routes. A "night" hub
   where the reader picks one activity is a cheap way to add variety. A hub must never be a bottleneck that every
   playthrough walks through: give each act a route around it (§2).
@@ -198,7 +221,8 @@ The reader walks one path, but you are writing a graph. Read each edge (choice �
 
 ## 9. Style
 
-- Vivid pulp, in the second person and present tense. Short sentences, with no run-ons. Use concrete sensory
+- Vivid pulp, in the second person and present tense. Short sentences, with no run-ons. Short screens too (§1).
+  Most screens run 50-100 words. Use concrete sensory
   detail rather than piling up adjectives, and save words like "eldritch" and "cyclopean" for when they land.
 - Dialogue in period voice. Isolated communities speak an older English.
 - No emojis.
@@ -231,6 +255,8 @@ The reader walks one path, but you are writing a graph. Read each edge (choice �
 - [ ] Each noted word and each item changes something later. Each character promise pays off.
 - [ ] Everything the reader works for works where they would reach for it, and the endings respect it.
 - [ ] Set pieces are physically possible, and their counts agree.
+- [ ] Few screens show more than 100 words (main text plus the extras that show), and none more than about 200.
+  Places get one or two vivid sentences, not a paragraph.
 - [ ] Each convergence section reads right from every way in (`gamebook edges`).
 - [ ] No place, person or object is named before every path has introduced it.
 - [ ] Time of day is continuous across every edge.

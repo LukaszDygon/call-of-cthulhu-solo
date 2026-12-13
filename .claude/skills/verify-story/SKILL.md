@@ -31,6 +31,10 @@ uv run pytest -q
   comes back changed, or a quick ending (story-craft §2). If more than one or two fixes are needed, plan them with
   `/new-path` instead of patching one by one. Twins inside a decision that also has a real alternative can stay.
 - If a **bottleneck** after the opening is listed, the act around it needs a route that skips it.
+- **Screen length (story-craft §1):** trim or split any screen that runs past about 200 words, counting the
+  extras that show. Do the same for runs of screens past 100, and for scenery repeated across an edge, unless the
+  story log records an exception. When cutting, keep every fact a later screen relies on: cuts are where
+  introductions get lost, so tell the auditor which sections you trimmed.
 
 ### 2. Continuity audit, pass 1
 Launch the `continuity-auditor` agent (Agent tool, `subagent_type: continuity-auditor`) with the file path. If that

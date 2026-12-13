@@ -74,8 +74,13 @@ Report anything a reader would trip over:
     or a decision made only of approaches (two skills, same outcome) with no option that goes elsewhere
   - an act with no side quest and no quick ending, where every reader walks the same scenes
 - **Prose carrying game logic** ("…or a boat of their own if you had none").
+- **Overlong screens** (story-craft §1). Report as LOW, with the section and its rough word count, unless the
+  story log records an exception:
+  - any screen whose main text plus the extras that show runs past about 200 words
+  - the same place described again on a later screen
+  - a run of screens that each open on a paragraph of scenery
 
-Don't report style preferences.
+Don't report other style preferences.
 
 ## Output
 

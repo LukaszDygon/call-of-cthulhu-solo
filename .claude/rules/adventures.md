@@ -37,6 +37,10 @@ rules people break most often:
 - **Do the arithmetic** on ages and dates in the story year.
 - **Style:** pulp, second person, present tense, short sentences, no emojis. Choice text is one quoted imperative
   line.
+- **Short screens:** beautiful descriptions, but a reader should rarely meet more than 100 words on one screen
+  (main text plus the extras that show), and never more than about 200.
+  - Give a place one or two vivid sentences, not a paragraph.
+  - Split a long scene at a natural fork into two screens with a real decision.
 - **After editing:** run `uv run gamebook check` (0 errors, 0 warnings), `uv run gamebook choices` and
   `uv run pytest -q`. For anything beyond a typo, run `/verify-story`. To add a branch to a finished story, use
   `/new-path`.

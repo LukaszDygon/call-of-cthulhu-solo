@@ -68,6 +68,8 @@ Write a short plan, and get the user's approval before writing prose:
   be present (`with`, `broken`, `gone`).
 - Style as in story-craft §9. In a scolding ending, the narrator names the reckless thing plainly, and the last line
   lands.
+- Keep screens short (story-craft §1). Most run 50-100 words, counting the extras that show, and places get one or
+  two vivid sentences. Split a long scene at a natural fork into two screens with a real decision.
 - If existing sections now read wrongly from the new route (they name a place this route never saw), fix them in
   the same patch.
 - If the branch takes the story past its `targets:` (sections, endings reached), update them and tell the user.

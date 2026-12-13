@@ -88,7 +88,10 @@ with its side quests and quick endings, and get approval.
   (`to: the-reef`).
 - Write one act per pass. Before writing each section, list its ways in from the map, and write for all of them
   (story-craft §5). Keep companion dialogue out of shared text once they can break.
-- Mix short beats with 5-8 long set pieces (story-craft §1).
+- Keep screens short (story-craft §1).
+  - Most screens run 50-100 words, counting the extras that show. Over 100 should be rare, and over 200 never.
+  - Give a place one or two vivid sentences when it is first seen, not a paragraph.
+  - Where a scene runs long, split it at a natural fork into two screens with a real decision between them.
 - In any section with extras, and in every ending, put the closing line in a final always-on extra.
 - YAML: write any `text:` that contains `: ` as a block scalar (`text: |`), and keep one `extra:` key per section.
   If the default companion fates (came through, broken in mind, lost, dead) don't fit, set `fates:` in the header.
@@ -106,6 +109,8 @@ uv run gamebook choices site/adventures/<slug>.yaml   # no cosmetic decisions; b
 - If `choices` lists a bottleneck after the opening, give that act a route around it.
 - Add `- file: <slug>.yaml` to `site/adventures/index.yaml`.
 - Iterate on the drafts and re-assemble until check and stats are clean. Then run `uv run pytest -q`.
+- Read the longest screens again, the shared hubs and the early game above all, and trim or split any that run
+  past 100 words without earning it.
 - The tests check `targets:` with 300 runs per investigator, while `stats` uses 400. Leave a margin (a section or
   two of average path, a few points of companion breaks) so the tests don't fail at random.
 

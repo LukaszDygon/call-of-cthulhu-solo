@@ -134,9 +134,10 @@ All `targets:` were met.
 with scenery on almost every early screen. The story was trimmed from about 28,000 words of main text to 17,500, and
 nine long scenes were split into two screens with a decision between them. Don't grow the descriptions back.
 
-- **Rhythm (story-craft §1):** about 44% of sections are short beats under 60 words, against the guide's ~30%. No
-  set piece runs past about 230 words, against the guide's 250-500. A place gets a sentence or two the first time
-  you see it, and the scene then moves on to the person, the choice or the danger.
+- **Rhythm:** about 44% of sections are short beats under 60 words, and no screen runs past about 230 words. A
+  place gets a sentence or two the first time you see it, and the scene then moves on to the person, the choice or
+  the danger. On 2026-10-10 the author made this the rule for every story (story-craft §1, screen length), so it is
+  no longer an exception.
 - Numbers after the trim: 241 sections, about 80 seen words per screen (72 in the early game), and an average
   playthrough of about 34 sections, or roughly 2,900 words.
 
