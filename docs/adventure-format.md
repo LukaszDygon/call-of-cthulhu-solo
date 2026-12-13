@@ -16,6 +16,7 @@ Keep this document, the engine and `gamebook/simulate.py` in step: they describe
 | `on_death`, `on_madness` | Ending sections the engine jumps to when HP or Sanity reaches 0 |
 | `bouts` | Short lines picked at random for a bout of madness (losing 5+ Sanity at once) |
 | `fates` | Optional wording for each companion's fate at an ending, by status (below) |
+| `lang`, `translation_of` | Optional: the language of the file, and the story it translates (below) |
 | `labels` | Optional wording for the sheet and its messages (below) |
 | `art`, `cover` | Optional pictures, and which one the cover shows (below) |
 | `skills` | Base chance for every skill the story rolls (untrained value) |
@@ -99,6 +100,22 @@ labels:
   investigator: Caroler      # sheet heading, cover and picker ("Meet your caroler" when there is only one)
   farewell: Every other path is still out there in the snow.   # the closing line at an ending
 ```
+
+### Languages
+
+A story can exist in several languages, one file each. Both files are listed in `index.yaml`; the cover shows one card
+with a button per language, and remembers the choice. `?lang=pl` in the address opens the Polish versions.
+
+```yaml
+lang: pl                         # the player's own words come from this set in site/strings.js. Default: en
+translation_of: empty-place.yaml # leave out for an original
+```
+
+Only words may differ from the original: prose, choice text, titles, captions, `labels`, and the names of skills and
+journal words (list both in the same order as the original). Sections, links, conditions, effects, rolls, items and
+pictures must match, and `gamebook check` reports any that don't. So change both files together.
+
+To add a language, add its set to `site/strings.js` and its code to `LANGUAGES` in `gamebook/checks.py`.
 
 ### Pictures
 

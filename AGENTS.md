@@ -31,9 +31,10 @@ node tools/smoke.mjs http://127.0.0.1:8000/              # headless Chrome playt
 | Path | Purpose |
 | :--- | :--- |
 | `site/app.js` | The engine: rolls, Sanity, Luck, companions, conditions, saving, full screen |
+| `site/strings.js` | Every word the player itself says, in English and Polish |
 | `site/style.css`, `site/index.html` | The 1920s campaign-book look and the page shell |
 | `site/favicon.svg` | The icon: a Choir torch. `favicon-32.png` and `apple-touch-icon.png` are rendered from it |
-| `site/adventures/` | `index.yaml` plus one YAML file per adventure |
+| `site/adventures/` | `index.yaml` plus one YAML file per adventure, and one per translation (`<slug>.pl.yaml`) |
 | `gamebook/adventure.py` | Strict loader (duplicate keys fail) and helpers to walk sections, links and state |
 | `gamebook/checks.py` | Structural checks |
 | `gamebook/simulate.py` | Random playthroughs mirroring the engine's rules, and `targets:` |
@@ -63,6 +64,7 @@ node tools/smoke.mjs http://127.0.0.1:8000/              # headless Chrome playt
 - Simplicity first: stdlib before packages, plain browser JavaScript, no build step for the site.
 - The engine (`site/app.js`), the simulator (`gamebook/simulate.py`) and `docs/adventure-format.md` describe the
   same rules. Change them together.
+- A change to a translated story's structure goes into every language file. `gamebook check` fails when they differ.
 - Python: type hints on public functions, `from __future__ import annotations`, no `print` outside `gamebook/cli.py`.
   New behaviour gets a test.
 - Commits: `story(<slug>): ...` for adventures, `feat:`, `fix:`, `test:`, `docs:`, `chore:` otherwise.

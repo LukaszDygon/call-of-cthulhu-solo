@@ -11,7 +11,7 @@ import yaml
 
 from gamebook import adventure as A
 from gamebook.assemble import AssembleError, assemble, draft_parts
-from gamebook.checks import check, missing_art
+from gamebook.checks import check, missing_art, translation_drift
 from gamebook.simulate import simulate, target_failures, word_profile
 from gamebook.variety import KINDS, analyse
 
@@ -40,6 +40,8 @@ def cmd_check(args: argparse.Namespace) -> int:
             failed = True
             continue
         findings = check(adv) + missing_art(adv, path.parent)
+        if adv.get("translation_of"):
+            findings += translation_drift(adv, A.load(path.parent / adv["translation_of"]))
         errors = [f for f in findings if f.level == "error"]
         warnings = [f for f in findings if f.level == "warning"]
         print(f"{path}: {len(errors)} error(s), {len(warnings)} warning(s)")

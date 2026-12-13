@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from gamebook.adventure import (
     TRAINED,
@@ -28,6 +29,9 @@ from gamebook.adventure import (
 DIFFICULTIES = {"regular", "hard", "extreme"}
 STATUSES = {"with", "broken", "lost", "dead"}
 LABELS = {"hp", "san", "investigator", "farewell"}
+LANGUAGES = {"en", "pl"}  # the word sets in site/strings.js
+WORDING = {"title", "series", "subtitle", "blurb", "investigator_intro", "lang", "translation_of"}
+PROSE = {"title", "text", "name", "alt", "bio", "occupation", "role", "breaks", "short"}
 
 
 @dataclass(frozen=True)
@@ -67,6 +71,52 @@ def missing_art(adv: Adventure, folder: Path) -> list[Finding]:
     ]
 
 
+def translation_drift(adv: Adventure, original: Adventure) -> list[Finding]:
+    """Where a translation plays differently from its original. Only words may differ: the skills, journal words,
+    prose, labels and fates. The sections, links, conditions, effects, rolls, items and pictures must match."""
+    found = []
+    renamed: dict[str, dict[str, str]] = {}
+    for key in ("skills", "journal"):
+        ours, theirs = list(adv.get(key) or {}), list(original.get(key) or {})
+        if len(ours) != len(theirs):
+            found.append(
+                _err("translation", f"`{key}` has {len(ours)} entries, the original has {len(theirs)}")
+            )
+        renamed[key] = dict(zip(ours, theirs, strict=False))  # the same order, under other names
+
+    def plain(value: Any, key: str = "") -> Any:
+        """The value without its words, with skills and journal words under their original names."""
+        if isinstance(value, dict):
+            names = renamed.get(key, {})
+            return {names.get(k, k): plain(v, k) for k, v in value.items() if k not in PROSE}
+        if isinstance(value, list):
+            return [plain(v, key) for v in value]
+        if key in ("note", "no_note", "unnote"):
+            return renamed["journal"].get(value, value)
+        if key in ("skill", "bonus"):
+            return renamed["skills"].get(value, value)
+        return value
+
+    skip = WORDING | {"sections", "labels", "fates", "bouts", "journal"}
+    for key in sorted((set(adv) | set(original)) - skip):
+        if plain(adv.get(key), key) != plain(original.get(key), key):
+            found.append(_err("translation", f"`{key}` differs from the original"))
+    ours, theirs = sections(adv), sections(original)
+    for sid in sorted(set(ours) | set(theirs), key=int):
+        if sid not in ours or sid not in theirs:
+            found.append(
+                _err(f"section {sid}", "is only in the " + ("translation" if sid in ours else "original"))
+            )
+            continue
+        a, b = plain(ours[sid]), plain(theirs[sid])
+        found += [
+            _err(f"section {sid}", f"`{key}` differs from the original")
+            for key in sorted(set(a) | set(b))
+            if a.get(key) != b.get(key)
+        ]
+    return found
+
+
 def errors(adv: Adventure) -> list[Finding]:
     return [f for f in check(adv) if f.level == "error"]
 
@@ -82,6 +132,8 @@ def _warn(where: str, message: str) -> Finding:
 def _top_level(adv: Adventure) -> list[Finding]:
     missing = [k for k in ("title", "start", "sections", "skills", "investigators") if not adv.get(k)]
     found = [_err("top level", f"missing `{k}`") for k in missing]
+    if adv.get("lang", "en") not in LANGUAGES:
+        found.append(_err("top level", f"`lang` {adv['lang']!r} has no words in site/strings.js"))
     for status, label in (adv.get("fates") or {}).items():
         if status not in STATUSES:
             found.append(_err("top level", f"`fates` has unknown companion status {status!r}"))

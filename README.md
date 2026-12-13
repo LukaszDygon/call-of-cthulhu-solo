@@ -29,7 +29,7 @@ Every push to `main` re-checks the adventures and republishes `site/` to GitHub 
 
 | Path | What |
 | :--- | :--- |
-| `site/index.html`, `site/app.js`, `site/style.css` | The player: a YAML-driven engine with no build step |
+| `site/index.html`, `site/app.js`, `site/strings.js`, `site/style.css` | The player: a YAML-driven engine with no build step |
 | `site/adventures/` | `index.yaml` lists the adventures; one `<slug>.yaml` per story |
 | `gamebook/` | Python toolkit: `adventure.py` (strict loader), `checks.py`, `simulate.py`, `variety.py`, `assemble.py`, `cli.py` |
 | `tests/` | pytest: the checker against `fixtures/tiny.yaml`, and every published adventure against its `targets:` |

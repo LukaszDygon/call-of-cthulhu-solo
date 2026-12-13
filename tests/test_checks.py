@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from gamebook import adventure as A
-from gamebook.checks import check, errors, missing_art
+from gamebook.checks import check, errors, missing_art, translation_drift
 from gamebook.simulate import simulate
 
 TINY = Path(__file__).parent / "fixtures" / "tiny.yaml"
@@ -134,6 +134,43 @@ def test_pictures_need_files_alt_text_and_a_place(tiny, tmp_path):
     assert any("no picture 'nobody'" in m for m in found)
     assert "art: mute is never shown" in messages(tiny, "warning")
     assert [f.message for f in missing_art(tiny, tmp_path)] == ["ghost: no file ghost.webp"]
+
+
+def test_a_translation_may_change_words_but_not_the_game(tiny):
+    polish = copy.deepcopy(tiny)
+    polish |= {"title": "Maleńka", "lang": "pl", "translation_of": "tiny.yaml"}
+    for sec in polish["sections"].values():
+        sec["text"] = "Po polsku."
+        for choice in sec.get("choices") or []:
+            choice["text"] = "Dalej."
+    assert translation_drift(polish, tiny) == []
+
+    sid, sec = next((s, x) for s, x in polish["sections"].items() if x.get("choices"))
+    sec["choices"].pop()
+    assert [str(f) for f in translation_drift(polish, tiny)] == [
+        f"ERROR   section {sid}: `choices` differs from the original"
+    ]
+
+
+def test_renamed_skills_and_journal_words_are_followed():
+    english = {
+        "skills": {"Listen": 20},
+        "journal": {"BELL": "It rang."},
+        "sections": {1: {"effects": [{"note": "BELL"}], "choices": [{"roll": {"skill": "Listen"}}]}},
+    }
+    polish = {
+        "skills": {"Słuch": 20},
+        "journal": {"DZWON": "Dzwonił."},
+        "sections": {1: {"effects": [{"note": "DZWON"}], "choices": [{"roll": {"skill": "Słuch"}}]}},
+    }
+    assert translation_drift(polish, english) == []
+    polish["sections"][1]["effects"][0]["note"] = "BELL2"
+    assert len(translation_drift(polish, english)) == 1
+
+
+def test_a_language_needs_its_words(tiny):
+    tiny["lang"] = "xx"
+    assert "top level: `lang` 'xx' has no words in site/strings.js" in messages(tiny, "error")
 
 
 def test_a_solo_story_needs_no_companions(tiny):
